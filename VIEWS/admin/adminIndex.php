@@ -6,6 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-    PAGE 2 OUAIS
+    ADMIN INDEX
 </body>
 </html>

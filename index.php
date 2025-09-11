@@ -1,17 +1,20 @@
 <?php
     require_once "./CONTROLLERS/mainController.php";
+    require_once "./CONFIG/connection.php";
 
-    $c = new CMainController("pdo");
+    $pdo = getPDO();
+
+    $c = new CMainController($pdo);
 
     $action = $_GET["action"] ?? "";
 
     switch($action)
     {
-        case "2":
-            $c->showPage2();
+        case "admin":
+            $c->AdminIndex();
             break;
         default :
-            $c->pub();
+            $c->index();
     }  
 
     /**Résumer en un tableau l'ensemble des grilles à remplir par l'ensemble des profs */

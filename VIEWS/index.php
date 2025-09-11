@@ -7,5 +7,6 @@
 </head>
 <body>
     SALUT
+    <a href="/index.php?action=admin">Go to admin</a>
 </body>
 </html>

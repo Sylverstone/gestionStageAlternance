@@ -1,25 +1,29 @@
 <?php
 
-    require_once "./MODELS/Model.php";
+    require_once "./MODELS/EnseignantModel.php";
 
     class CMainController
     {
 
-        private CModel $model;
+        private CEnseignantModel $model;
 
-        public function __construct(string $pdo)
+        public function __construct(PDO $pdo)
         {
-            $this->model = new CModel($pdo);
+            $this->model = new CEnseignantModel($pdo);
         }
-        public function pub() 
+        public function index() 
         {
 
             include __DIR__ . "/../VIEWS/index.php";
         }
 
-        public function showPage2()
+        public function AdminIndex()
         {
-            include __DIR__ . "/../VIEWS/page2.php";
+            $rows = $this->model->GetGrilleOfProf();
+
+            echo "ROWSSSSSSSS<br>";
+            print_r($rows);
+            include __DIR__ . "/../VIEWS/admin/adminIndex.php";
         }
     }
 ?>
