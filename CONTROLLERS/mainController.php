@@ -21,5 +21,16 @@
         {
             include __DIR__ . "/../VIEWS/page2.php";
         }
+
+        public function planNewDefense() {
+            if (!empty($_POST["defenseType"])) {
+                $defenseType = htmlspecialchars($_POST["defenseType"]);
+                if ($defenseType = "stage") {
+                    $model->addStageDefense();
+                } else {
+                    $model->addEnglishDefense();
+                }
+            }
+        }
     }
 ?>
