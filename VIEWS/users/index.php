@@ -8,6 +8,6 @@
 <body>
     SALUT
     <a href="/index.php?action=admin">Go to admin</a>
-    <a href="/index.php?action=destroySession">Kill session</a>
+    <a href="/index.php?action=logout">Kill session</a>
 </body>
 </html>

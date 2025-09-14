@@ -1,0 +1,117 @@
+
+html,body 
+{
+    width: 99%;
+    height: 99%;
+}
+body {
+    background-color: #232f3e;
+    text-align: center; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+form 
+{
+    display: flex;
+    flex-direction: column;
+}
+
+#titre-form
+{
+    font-weight: bold;
+}
+
+main{
+    background-color : white;
+    width: 320px;
+    height: auto;
+    padding: 10px;
+    border: 2px solid #0c1014;
+    border-radius : 20px;
+}
+
+p#error
+{
+    color: rgb(139, 32, 32);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+#password-field, #mail-field
+{
+    width: 80%;
+    display: flex;
+    align-self: center;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid black;
+    border-radius: .5em;
+    height: 2em;
+    margin-bottom: 1em;
+}
+
+#password-field button, #mail-field button
+{
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+#password-field input, #mail-field input
+{
+    all :unset;
+    text-align: start;
+    font-size: .8rem;
+    width: 80%;
+    margin-right: .2em;
+}
+
+#password-field input::placeholder, #mail-field input::placeholder
+{
+    font-size: .8em;
+    opacity: 0.5;
+}
+
+#password-field img 
+{
+    width: 20px;
+}
+
+
+p{
+    color : #0c1014;
+    font-size: 20px;
+}
+
+
+
+input[type=submit]{
+    background-color: #0c1014;
+    border: none;
+    border-radius : 10px;
+    color: white;
+    padding: 14px 25px;
+    margin: 4px 2px;
+    cursor: pointer;
+  }
+
+
+input[type=text], input[type=password] {
+    width: 70%;
+    box-sizing: border-box;
+    border: 1px solid #6e7073;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #f5faff;
+    padding: 12px 10px 12px 10px;
+    margin: 4px 2px;
+}
+
+
+
+
+

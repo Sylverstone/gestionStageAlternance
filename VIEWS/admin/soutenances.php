@@ -34,5 +34,5 @@
         </main>
         <?php include __DIR__ . "/../Template/popup_detail_couleur.html" ?>
     </body>
-    <script src="./../../SCRIPTS/popup.js" type="module"></script>
+    <script src="/SCRIPTS/JS/popup.js" type="module"></script>
 </html>
