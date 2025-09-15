@@ -1,0 +1,206 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: white;
+  
+}
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e2a38;
+  padding: 20px 20px;
+  color: white;
+}
+
+.home-icone {
+  width: 45px;
+  height: auto;
+}
+
+.home-icone:hover {
+  transform: scale(1.09);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.prof-name {
+  font-weight: bold;
+  font-size: xx-large;
+}
+
+.student-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: auto auto 10px auto;
+  border: 2px solid black;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 90%;
+  text-align: center;
+}
+
+.student-table th {
+  border: 1px solid black;
+  padding: 10px;
+}
+
+
+.details-link {
+  text-align: right;
+  font-size: 0.85rem;
+  margin-right: 2em;
+  
+}
+
+.details-link a {
+  color: gray;
+  text-decoration: none;
+}
+
+.details-link a:hover {
+  text-decoration: underline;
+}
+
+
+.buttons-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+  gap: 15px;
+}
+
+.action-btn {
+  display: block;
+  padding: 10px 20px;
+  border: 2px solid black;
+  border-radius: 10px;
+  text-decoration: underline;
+  font-weight: bold;
+  color: blue;
+  background: #f2f2f2;
+  width: fit-content;
+  text-align: center;
+  transition: background-color 0.2s, transform 0.1s;
+  font-size: x-large;
+}
+
+.action-btn:hover {
+  background-color: lightgray;
+  transform: scale(1.02);
+}
+
+
+.popup {
+  display: none; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center; 
+  z-index: 1000;
+}
+
+.popup-content {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 12px;
+  max-width: 800px;
+  width: 90%;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  text-align: left;
+  animation: fadeIn 0.3s ease;
+}
+
+.popup-content.wide {
+  max-width: 800px;
+}
+
+.popup-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.popup-table td {
+  border: 1px solid black;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+/*Appliquer a toutes les class qui commence par cell*/
+[class^="cell"]
+{
+  font-size: clamp(1rem, calc(1vw + 5px), 2rem);
+  font-weight: 100;
+}
+
+.help-champ [class^="cell"]
+{
+    font-size: clamp(.8rem, calc(.5vw + 2.5px), 1.2rem) !important
+}
+
+.cell-green {
+  background-color: #c9f9c9;
+}
+.cell-lightgray {
+  background-color: #f2f2f2;
+}
+
+.cell-yellow {
+  background-color: #fff8b3;
+}
+
+.cell-lightblue {
+  background-color: #bde3fa;
+}
+.cell-blue {
+  background-color:blue;
+}
+
+.cell-green-light {
+  background-color: #d6ffd6;
+}
+
+.cell-orange {
+  background-color: #f8b46e;
+}
+
+.text-red {
+  color: red;
+  font-weight: bold;
+}
+.text-blue {
+  color: blue;
+  font-weight: bold;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h3 {
+  font-size: xx-large;
+}
+
+.text-green 
+{
+  color: #4fe377;
+}
+
+.text-blue2
+{
+  color: #1679eb;
+}
