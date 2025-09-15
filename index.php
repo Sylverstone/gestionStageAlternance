@@ -11,8 +11,15 @@
     require_once "./CONFIG/connection.php";
     require_once "./Utils/admin.php";
 
+    try
+    {
+        $pdo = getPDO();
+    }
+    catch(Exception $e)
+    {
+        exit;
+    }
     
-    $pdo = getPDO();
 
     $userController = new CUserController($pdo);
     $adminController = new CAdminController($pdo);
@@ -26,7 +33,15 @@
         exit;
     }
     else if(session_is_valid())
-        echo "Session is valid" . print_r($_SESSION);
+    {
+        if(time() - $_SESSION["start_time"] > 18000 && $action != "logout")
+        {
+            //connecté depuis 5h, session expiré, on QUIT
+            header("Location:?action=logout");
+            exit;
+        }
+    }
+        
 
     switch($action)
     {
@@ -36,10 +51,6 @@
 
         case "login":
             $userController->login();
-            break;
-
-        case "test":
-            echo $_POST["date_h"];
             break;
 
         case "logout":

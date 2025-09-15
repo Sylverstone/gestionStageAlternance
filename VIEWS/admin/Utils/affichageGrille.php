@@ -24,8 +24,7 @@
         <th class="cell-yellow" abbr="Candidat"><?=$soutenance["candidat"]?></th>
         <th class="cell-lightblue" abbr="Type de grille"><?=$soutenance["type"]?></th>
         <th class="cell-lightgray" abbr="Entreprise du stage"><?=$soutenance["Entreprise"]?></th>
-        <th class="cell-lightgray text-blue" abbr="Enseignant"><?=$soutenance["enseignant"]?></th>
-        <th class="cell-lightgray" abbr="Rôle de l'enseignant"><?=$soutenance["role"]?></th>
+        <th class="cell-lightgray" abbr="Enseignant"><?=$soutenance["enseignant"]?> (<?=$soutenance["role"]?>)</th>
         <th class="cell-lightgray <?=$soutenance["maitreStagePresent"] ? "text-green" : "text-red"?>" abbr="Nom du maitre de stage et sa présence à la soutenance"><?php echo $soutenance["maitreStage"] . " : "?><?=$soutenance["maitreStagePresent"] ? "Présent" : "Absent" ?></th>
         <th class="cell-lightgray" abbr="Date"><?=$Date?></th>
         <th class="cell-lightgray" abbr="Heure"><?=$hour?></th>

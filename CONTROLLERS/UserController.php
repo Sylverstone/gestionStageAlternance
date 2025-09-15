@@ -38,6 +38,7 @@
                 $_SESSION["nom"] = $UserData["nom"] ?? "Inconnu";
                 $_SESSION["mail"] = $UserData["mail"] ?? "Inconnu@hotmail.com";
                 $_SESSION["role"] = $status->value;
+                $_SESSION["start_time"] = time();
             }
         }
 
