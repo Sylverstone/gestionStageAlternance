@@ -5,7 +5,7 @@
     class CControllerDefense
     {
 
-        private CModel $m_model;
+        private CModelDefenseScheduling $m_model;
 
         public function __construct(PDO $pdo)
         {
