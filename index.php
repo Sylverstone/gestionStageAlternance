@@ -7,11 +7,7 @@
 
     switch($action)
     {
-        case "2":
-            $c->showPage2();
-            break;
-        default :
-            $c->pub();
+        
     }  
 
     /**Résumer en un tableau l'ensemble des grilles à remplir par l'ensemble des profs */

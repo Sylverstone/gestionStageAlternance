@@ -1,7 +1,7 @@
 <?php
 
 //Model de planification des soutenances (ajout, modif, suppr)
-    class CModelDefense
+    class CModelDefenseScheduling
     {
         private PDO $m_pdo;
 
@@ -80,29 +80,40 @@
             $stmt->execute();
         }
 
-//recherche des soutenances (stage & anglais) prévues pour une date
-        public function getDefensesByDate() {
-            //récupération infos soutenance (nom/prenom étudiant & enseignant tuteur + heure et salle)
-            if (!empty($_POST['date_h']))
+//modifier des soutenances de stage
+        public function modifyStageDefense() {
+            //récupération infos soutenance
+            if (!empty($_POST['id']) && !empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date_h']))
             {
-                $data = htmlspecialchars($_POST["date_h"]);
+                $data = array("id"=htmlspecialchars($_POST["id"]), "presenceMaitreStageApp" => htmlspecialchars($_POST["presenceMaitreStageApp"]),
+                      "confidentiel" => htmlspecialchars($_POST["confidentiel"]),
+                      "date_h" => htmlspecialchars($_POST["date_h"]));
             }
             //préparation requête
-            //TODO - REQUÊTE DANS UNE PROCÉDURE
-            $stmt = $this->m_pdo->prepare("(SELECT EtudiantsBUT2ou3.nom, EtudiantsBUT2ou3.prenom, Enseignants.nom, Enseignants.prenom, IdSalle FROM EtudiantsBUT2ou3
-                                                NATURAL JOIN EvalStage NATURAL JOIN Salles INNER JOIN Enseignants ON IdEnseignantTuteur=Enseignants.IdEnseignant WHERE EvalStage.date_h = ?)
-                                            UNION
-                                            (SELECT nom,prenom FROM EtudiantsBUT2ou3, Enseignants.nom, Enseignants.prenom, IdSalle
-                                                NATURAL JOIN EvalAnglais NATURAL JOIN Salles NATURAL JOIN Enseignants WHERE EvalAnglais.date_h = ?)");
+            $stmt = $this->m_pdo->prepare("UPDATE EvalStage SET 'presenceMaitreStageApp'=?, 'confidentiel'=?, 'date_h'=? WHERE 'id' = ?");
             //binding des paramètres de la requête                        
-            $stmt->bindParam(1, $data);
-            $stmt->bindParam(2, $data);
-            //isolement de l'heure dans date_h
-            $time = new DateTime($data);
-            $hour = $time->format('H:i');
+            $stmt->bindParam(1, $data["presenceMaitreStageApp"]);
+            $stmt->bindParam(2, $data["confidentiel"]);
+            $stmt->bindParam(3, $data["date_h"]);
+            $stmt->bindParam(4, $data["id"]);
             //exécution de la requête
             $stmt->execute();
-            return $stmt->fetchAll();
+        }
+
+//modifier des soutenances d'anglais
+        public function modifyStageDefense() {
+            //récupération infos soutenance
+            if (!empty($_POST['id']) && !empty($_POST['date_h']))
+            {
+                $data = array("id"=htmlspecialchars($_POST["id"]), "date_h" => htmlspecialchars($_POST["date_h"]));
+            }
+            //préparation requête
+            $stmt = $this->m_pdo->prepare("UPDATE EvalAnglais SET 'date_h'=? WHERE 'id' = ?");
+            //binding des paramètres de la requête
+            $stmt->bindParam(1, $data["date_h"]);
+            $stmt->bindParam(2, $data["id"]);
+            //exécution de la requête
+            $stmt->execute();
         }
     }
 
