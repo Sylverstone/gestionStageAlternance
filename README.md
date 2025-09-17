@@ -1,3 +1,4 @@
 # GestionStageAlternance
 
-Readme bien chargé !
+Readme vide !
+
