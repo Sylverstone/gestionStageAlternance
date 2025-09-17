@@ -8,9 +8,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="VIEWS/CSS/style.css">
     <title>Document</title>
 </head>
 <body>
+    <header>
+        <?php include __DIR__ . "/../Template/nav.php" ?>
+    </header>
     <h1>BONJOUR <?=$_SESSION["nom"]?></h1>
     <a href="/index.php?action=Soutenances">Voir soutenances</a>
     <a href="/index.php?action=logout">Kill session</a>

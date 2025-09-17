@@ -43,6 +43,7 @@ p#error
 
 #password-field, #mail-field
 {
+    position: relative;
     width: 80%;
     display: flex;
     align-self: center;
@@ -52,6 +53,27 @@ p#error
     border-radius: .5em;
     height: 2em;
     margin-bottom: 1em;
+}
+
+input
+{
+    &:focus + label,  &:not(:placeholder-shown) + label
+    {
+        top: -10px;
+        font-size: .5em;
+    }
+}
+
+input + label
+{
+    font-size: .8em;
+    position: absolute;
+    left: 5px;
+    color: #6e7073;
+    opacity: .5;
+    top : 50%;
+    transform: translateY(-50%);
+    transition: top 1s ease, font-size 100ms ease;
 }
 
 #password-field button, #mail-field button

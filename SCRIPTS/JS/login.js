@@ -11,19 +11,18 @@ function toggleButton(button)
     if(!(passwordInput instanceof HTMLInputElement))
         return;
 
-    if(img.getAttribute("src") === "VIEWS/Images/closedEye.png")
+    if(img.getAttribute("src") === "VIEWS/Images/closedEye.svg")
     {
         passwordInput.type = "text";
-
         //Set les attribut de l'img
-        img.setAttribute("src","VIEWS/Images/openEye.png");
+        img.setAttribute("src","VIEWS/Images/openEye.svg");
         img.setAttribute("alt","Oeil ouvert");
         img.setAttribute("id","openEye");
     }
     else
     {
         passwordInput.type = "password";
-        img.setAttribute("src","VIEWS/Images/closedEye.png");
+        img.setAttribute("src","VIEWS/Images/closedEye.svg");
         img.setAttribute("alt","Oeil fermé");
         img.setAttribute("id","closedEye");
     }
