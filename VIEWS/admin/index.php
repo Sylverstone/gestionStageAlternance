@@ -18,5 +18,6 @@
     <h1>BONJOUR <?=$_SESSION["nom"]?></h1>
     <a href="/index.php?action=Soutenances">Voir soutenances</a>
     <a href="/index.php?action=logout">Kill session</a>
+    <a href="/index.php?action=planifierSoutenances">Planifier soutenances</a>
 </body>
 </html>

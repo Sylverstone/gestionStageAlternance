@@ -18,6 +18,7 @@
     }
     catch(Exception $e)
     {
+        echo $e;
         exit;
     }
     
@@ -63,6 +64,9 @@
         case "Switch":
             $adminController->Switch();
             break;
+
+        case "planifierSoutenances":
+            $adminController->planifierSoutenances();
 
         default :
             if($_SESSION["mode"] == "Admin")

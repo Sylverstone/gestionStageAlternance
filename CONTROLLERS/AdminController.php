@@ -65,5 +65,13 @@
                 header("Location: /");
 
         }
+
+        public function planifierSoutenances() {
+            if(canAccessAdmin()) {
+                include __DIR__ . "/../VIEWS/admin/planifierSoutenances.php";
+            } else {
+                header("Location: /");
+            }
+        }
     }
 ?>
