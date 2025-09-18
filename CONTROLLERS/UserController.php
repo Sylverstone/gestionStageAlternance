@@ -19,7 +19,7 @@
         }
         public function index() 
         {
-            if(can_access_user())
+            if(canAccessUser())
                 include __DIR__ . "/../VIEWS/users/index.php";
             else
                 header("Location: /");
@@ -39,6 +39,7 @@
                 $_SESSION["mail"] = $UserData["mail"] ?? "Inconnu@hotmail.com";
                 $_SESSION["role"] = $status->value;
                 $_SESSION["start_time"] = time();
+                $_SESSION["mode"] = $status == Status::Enseignant ? "Enseignant" : "Admin";
             }
         }
 
@@ -97,7 +98,7 @@
             }
             else
             {
-                if(!(can_access_user() || can_access_admin()))
+                if(!(canAccessUser() || canAccessAdmin()))
                 {
                     // l'utilisateur se connecte                
                     $mail = $_GET["mail"] ?? "";

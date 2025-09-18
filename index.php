@@ -10,6 +10,7 @@
     require_once "./CONTROLLERS/UserController.php";
     require_once "./CONFIG/connection.php";
     require_once "./Utils/admin.php";
+    require_once "./Utils/Status.php";
 
     try
     {
@@ -34,9 +35,9 @@
     }
     else if(session_is_valid())
     {
-        if(time() - $_SESSION["start_time"] > 18000 && $action != "logout")
+        if(time() - $_SESSION["start_time"] > 7200 && $action != "logout")
         {
-            //connecté depuis 5h, session expiré, on QUIT
+            //connecté depuis 2h, session expiré, on QUIT
             header("Location:?action=logout");
             exit;
         }
@@ -59,8 +60,12 @@
             header("Location: ?action=login");
             break;
             
+        case "Switch":
+            $adminController->Switch();
+            break;
+
         default :
-            if(can_access_admin())
+            if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();
             else
                 $userController->index();
