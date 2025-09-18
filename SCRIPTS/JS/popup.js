@@ -16,3 +16,24 @@ window.addEventListener("click", (e) => {
         popup.style.display = "none";
     }
 });  
+
+
+const filtre = document.getElementById("filtre");
+const openFiltre = document.getElementById("openFiltre");
+const closeFiltre = document.querySelector(".close-filtre");
+
+openFiltre.addEventListener("click", (e) => {
+    e.preventDefault();
+    console.log("clic");
+    filtre.style.display = "flex";
+});
+
+closeFiltre.addEventListener("click", () => {
+    filtre.style.display = "none";
+});
+
+window.addEventListener("click", (e) => {
+    if (e.target === filtre) {
+        filtre.style.display = "none";
+    }
+});  
