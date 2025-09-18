@@ -56,10 +56,10 @@
             $stmt->bindParam(1, $data['presenceMaitreStageApp']);
             $stmt->bindParam(2, $data['confidentiel']);
             $stmt->bindParam(3, $data['date_h']);
-            $stmt->bindParam(3, $data['IdSalle']);
-            $stmt->bindParam(3, $data['IdEnseignantTuteur']);
-            $stmt->bindParam(3, $data['IdSecondEnseignant']);
-            $stmt->bindParam(3, $data['IdEtudiant']);
+            $stmt->bindParam(4, $data['IdSalle']);
+            $stmt->bindParam(5, $data['IdEnseignantTuteur']);
+            $stmt->bindParam(6, $data['IdSecondEnseignant']);
+            $stmt->bindParam(7, $data['IdEtudiant']);
             //exécution de la requête
             $stmt->execute();
         }
@@ -82,8 +82,8 @@
             //binding des paramètres de la requête                        
             $stmt->bindParam(1, $data['dateS']);
             $stmt->bindParam(2, $data['IdSalle']);
-            $stmt->bindParam(2, $IdEnseignant);
-            $stmt->bindParam(3, $IdEtudiant);
+            $stmt->bindParam(3, $IdEnseignant);
+            $stmt->bindParam(4, $IdEtudiant);
             //exécution de la requête
             $stmt->execute();
         }
@@ -91,12 +91,12 @@
 //suppression d'une soutenance de stage
         public function removeStageDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['id']))
+            if (!empty($_POST['IdEvalStage']))
             {
-                $data = htmlspecialchars($_POST["id"]);
+                $data = htmlspecialchars($_POST["IdEvalStage"]);
             }
             //préparation requête
-            $stmt = $this->m_pdo->prepare("DELETE FROM EvalStage WHERE 'id' = ?");
+            $stmt = $this->m_pdo->prepare("DELETE FROM EvalStage WHERE 'IdEvalStage' = ?");
             //binding des paramètres de la requête                        
             $stmt->bindParam(1, $data);
             //exécution de la requête
@@ -106,12 +106,12 @@
 //suppression d'une soutenance d'anglais
         public function removeEnglishDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['id']))
+            if (!empty($_POST['IdEvalAnglais']))
             {
-                $data = htmlspecialchars($_POST["id"]);
+                $data = htmlspecialchars($_POST["IdEvalAnglais"]);
             }
             //préparation requête
-            $stmt = $this->m_pdo->prepare("DELETE FROM EvalAnglais WHERE 'id' = ?");
+            $stmt = $this->m_pdo->prepare("DELETE FROM EvalAnglais WHERE 'IdEvalAnglais' = ?");
             //binding des paramètres de la requête                        
             $stmt->bindParam(1, $data);
             //exécution de la requête
@@ -121,7 +121,7 @@
 //modifier des soutenances de stage
         public function modifyStageDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date_h']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignantTuteur"]) && !empty($_POST["prenomEnseignantTuteur"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
+            if (!empty($_POST['IdEvalStage']) && !empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date_h']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignantTuteur"]) && !empty($_POST["prenomEnseignantTuteur"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
             {
                 $data = ['IdEvalStage'=>htmlspecialchars($_POST["IdEvalStage"]), "presenceMaitreStageApp" => htmlspecialchars($_POST["presenceMaitreStageApp"]), "confidentiel" => htmlspecialchars($_POST["confidentiel"]),
                         "date_h" => htmlspecialchars($_POST["date_h"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
@@ -138,10 +138,10 @@
             $stmt->bindParam(1, $data["presenceMaitreStageApp"]);
             $stmt->bindParam(2, $data["confidentiel"]);
             $stmt->bindParam(3, $data["date_h"]);
-            $stmt->bindParam(3, $data["IdSalle"]);
-            $stmt->bindParam(3, $data["IdEnseignantTuteur"]);
-            $stmt->bindParam(3, $data["IdSecondEnseignant"]);
-            $stmt->bindParam(3, $data["IdEtudiant"]);
+            $stmt->bindParam(4, $data["IdSalle"]);
+            $stmt->bindParam(5, $data["IdEnseignantTuteur"]);
+            $stmt->bindParam(6, $data["IdSecondEnseignant"]);
+            $stmt->bindParam(7, $data["IdEtudiant"]);
             $stmt->bindParam(8, $data["IdEvalStage"]);
             //exécution de la requête
             $stmt->execute();
@@ -150,15 +150,22 @@
 //modifier des soutenances d'anglais
         public function modifyEnglishDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['id']) && !empty($_POST['date_h']))
+            if (!empty($_POST['IdEvalAnglais']) && !empty($_POST['dateS']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignant"]) && !empty($_POST["prenomEnseignant"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
             {
-                $data = ["id"=>htmlspecialchars($_POST["id"]), "date_h" => htmlspecialchars($_POST["date_h"])];
+                $data = ["IdEvalAnglais"=>htmlspecialchars($_POST["IdEvalAnglais"]), "dateS" => htmlspecialchars($_POST["dateS"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
+                        'nomEnseignant'=>htmlspecialchars($_POST["nomEnseignant"]), 'prenomEnseignant'=>htmlspecialchars($_POST["prenomEnseignant"]),
+                        'nomEtudiant'=>htmlspecialchars($_POST["nomEtudiant"]), 'prenomEtudiant'=>htmlspecialchars($_POST["prenomEtudiant"])];
             }
             //préparation requête
-            $stmt = $this->m_pdo->prepare("UPDATE EvalAnglais SET 'date_h'=? WHERE 'id' = ?");
+            $stmt = $this->m_pdo->prepare("UPDATE EvalAnglais SET 'dateS'=?, 'IdSalle'=?, 'nomEnseignant'=?, 'prenomEnseignant'=?, 'nomEtudiant'=?, 'prenomEtudiant'=? WHERE 'IdEvalAnglais' = ?");
             //binding des paramètres de la requête
-            $stmt->bindParam(1, $data["date_h"]);
-            $stmt->bindParam(2, $data["id"]);
+            $stmt->bindParam(1, $data["dateS"]);
+            $stmt->bindParam(2, $data["IdSalle"]);
+            $stmt->bindParam(3, $data["nomEnseignant"]);
+            $stmt->bindParam(4, $data["prenomEnseignant"]);
+            $stmt->bindParam(5, $data["nomEtudiant"]);
+            $stmt->bindParam(6, $data["prenomEtudiant"]);
+            $stmt->bindParam(7, $data["IdEvalAnglais"]);
             //exécution de la requête
             $stmt->execute();
         }
