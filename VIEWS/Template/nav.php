@@ -3,7 +3,7 @@
 ?>
 <nav>
     <a href="/">
-        <img src="VIEWS/Images/maison-blanc.png" alt="logo de maison" class="home-icone">
+        <img src="VIEWS/Images/<?=$nav ?? false ? "maison-verte.webp" : "maison-blanc.png"?>" alt="logo de maison" class="home-icone">
     </a>
     <aside class="prof-name-field">
         <span><?=$_SESSION["nom"]?></span>
@@ -12,22 +12,24 @@
             {
                 echo "
                 <div id=\"Switcher\">
-                    <img id=\"Enseignant\" alt=\"Aller en mode enseignant - Button\" src=\"VIEWS/Images/enseignant.svg\"/>
-                    <img id=\"Admin\" alt=\"Aller en mode admin - Button\" src=\"VIEWS/Images/admin.svg\"/>
+                    <img id=\"Enseignant\" alt=\"Aller en mode enseignant - Button\" src=\"VIEWS/Images/admin.svg\"/>
+                    <img id=\"Admin\" alt=\"Aller en mode admin - Button\" src=\"VIEWS/Images/enseignant.svg\"/>
                 </div>";
             }
         ?>
     </aside>
     <script>
         (() => {
+            const Switcher = document.querySelector("#Switcher");
             let [SwitcherImg, SwitcherImg2] = document.querySelectorAll("#Enseignant, #Admin");
 
             if(!(SwitcherImg instanceof HTMLImageElement || SwitcherImg2 instanceof HTMLImageElement))
                 return;
 
-            function onClickOnEnseignant(event,link = true){
+            if(!(Switcher instanceof HTMLDivElement))
+                return;
 
-               
+            function onClickOnEnseignant(event,link = true){
                 event && event.preventDefault();
                 if(!(SwitcherImg instanceof HTMLImageElement))
                     return;
@@ -36,6 +38,10 @@
                 {
                     SwitcherImg.classList.add("switchToEnseignantMode");
                     SwitcherImg.classList.add("fade-out");
+
+                    if(!(Switcher instanceof HTMLDivElement))
+                        return;
+
 
                     setTimeout(() => {
                         SwitcherImg2.classList.add("fade-in");
@@ -70,6 +76,7 @@
                     ";
                 }
             ?>
+
             SwitcherImg2.onclick = function(event){
                 event.preventDefault();
 
@@ -81,6 +88,11 @@
                     SwitcherImg2.classList.add("switchToAdminMode");
                     SwitcherImg2.classList.add("fade-out");
          
+                    if(!(Switcher instanceof HTMLDivElement))
+                        return;
+
+    
+                    
                     setTimeout(() => {
                         SwitcherImg.classList.add("fade-in");
                     }, 0.5 * 1000);
@@ -99,6 +111,7 @@
                         SwitcherImg2.classList.remove("switchToAdminMode");
                         SwitcherImg2.classList.remove("fade-out");    
                         window.location.href = "index.php?action=Switch&to=Admin";
+
                     }, 1 * 1000);
                 }
             }

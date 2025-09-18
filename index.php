@@ -64,6 +64,11 @@
             $adminController->Switch();
             break;
 
+        case "addSoutenance":
+            
+            $adminController->ajout();
+            break;
+
         default :
             if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();
