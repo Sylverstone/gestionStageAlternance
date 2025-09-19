@@ -63,7 +63,12 @@
         case "Switch":
             $adminController->Switch();
             break;
-
+        case "RetirerProf":
+            $adminController->RetirerProf();
+            break;
+        case "AjouterProf":
+            $adminController->AjouterProf();
+            break;
         default :
             if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();

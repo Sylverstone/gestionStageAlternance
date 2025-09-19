@@ -65,5 +65,47 @@
                 header("Location: /");
 
         }
+
+        public function RetirerProf()
+        {
+            if (!empty($_POST['nom']) && !empty($_POST['prenom']) && !empty($_POST['mail']))
+            {
+                $this->m_model->AddEnseignant($_POST['nom'],$_POST['prenom'],$_POST['mail']);
+                header("Location: index.php?action=RetirerProf");
+            }
+            elseif(canAccessAdmin())
+            {
+                if (isset($_GET["id"]))
+                {
+                    $this->m_model->DeleteEnseignant($_GET["id"]);
+                    header("Location: index.php?action=RetirerProf");
+                }
+                else
+                {
+                    if (empty($_GET['search']))
+                        $search="";
+                    else
+                        $search = $_GET['search'];
+                    $profs = $this->m_model->GetAllEnseignants($search);
+                    include __DIR__ . "/../VIEWS/admin/retirer_prof.php";
+                }
+            }
+            else
+            {
+                header("Location: /");
+            }
+        }
+
+        public function AjouterProf()
+        {
+            if(canAccessAdmin())
+            {
+                include __DIR__ . "/../VIEWS/admin/ajouter_prof.php";
+            }
+            else
+            {
+                header("Location: /");
+            }
+        }
     }
 ?>
