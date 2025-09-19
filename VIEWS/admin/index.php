@@ -2,22 +2,49 @@
     require_once __DIR__ . "/../../SCRIPTS/PHP/start_session.php";
     start_session();
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="VIEWS/CSS/style.css">
+    <link rel="stylesheet" href="VIEWS/CSS/stylesAccueilAdmin.css">
+    <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <title>Document</title>
 </head>
 <body>
+    
     <header>
+        <?php $nav = true ?>
         <?php include __DIR__ . "/../Template/nav.php" ?>
     </header>
-    <h1>BONJOUR <?=$_SESSION["nom"]?></h1>
-    <a href="/index.php?action=Soutenances">Voir soutenances</a>
-    <a href="/index.php?action=RetirerProf">Ajouter/Retirer un prof</a>
-    <a href="/index.php?action=logout">Kill session</a>
+    <main>
+        <div class="field-top">
+
+            <a href="">Modifier des grilles d'évaluation</a>
+            <a href="">Diffuser des notes</a>
+            <a href="">Modifier une soutenance</a>
+
+        </div>
+        <div class="field-middle">
+
+            <aside>
+                <img src="VIEWS/Images/graphique.webp"> 
+                <a href="">Analyser les résultats</a>
+            </aside>
+            <aside>
+                <img src="VIEWS/Images/tableau.webp">
+                <a href="?action=Soutenances">Voir toutes les soutenances</a>
+            </aside>
+
+        </div>
+        <div class="field-bottom">
+
+            <a href="">Ajouter/Retirer un étudiant</a>
+            <a href="/index.php?action=RetirerProf">Ajouter/Retirer un enseignant</a>
+            <a href="">Ajouter/Retirer une salle</a>
+
+        </div>
+    </main>
+
 </body>
 </html>
