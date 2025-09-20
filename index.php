@@ -65,6 +65,15 @@
             $adminController->Switch();
             break;
 
+        case "addSoutenance":
+            
+            $adminController->ajout();
+            break;
+
+        case "parametre":
+            $userController->param();
+            break;
+            
         case "planifierSoutenances":
             $adminController->planifierSoutenances();
 

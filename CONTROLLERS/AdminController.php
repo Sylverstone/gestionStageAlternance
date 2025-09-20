@@ -23,6 +23,10 @@
                 header("Location: /");
         }
 
+        public function ajout()
+        {
+            include __DIR__ . "/../VIEWS/admin/defenseScheduling.php";
+        }
         public function Switch()
         {
             $to = $_GET["to"] ?? "";

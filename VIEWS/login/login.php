@@ -21,7 +21,7 @@
                 error("Votre mot de passe n'est pas bon");
                 break;
             
-            case errorCode::UnkonwError:
+            case errorCode::UnknowError:
                 error("Une erreur inconnu a eu lieu !");
                 break;
         } 

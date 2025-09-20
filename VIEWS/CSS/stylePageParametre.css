@@ -1,0 +1,140 @@
+/* Bouton Parametre */
+.button{
+  background-color: white;
+  width: 25%;
+  height: 50%;
+  padding: 25px;
+  border: none;
+  border-radius: 12px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10%;
+  text-align: center;
+}
+
+button{
+    background-color: white;
+    width: 250px;
+    height: 40px;
+    margin:10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid rgb(255, 255, 255);
+    box-shadow: 0 2px 5px 0 rgba(0,0,0,0.6), 0 2px 5px 0 rgba(0,0,0,0.6);
+}
+
+button:hover{
+  transform: scale(1.05);
+  background-color: rgb(244, 248, 255);
+  box-shadow: 0 2px 10px 0 rgba(0,0,0,0.6), 0 2px 10px 0 rgba(0,0,0,0.6);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h3 {
+  font-size: xx-large;
+}
+
+
+
+
+/* popup */
+
+.Email {
+  display: none; 
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.MDP {
+  display: none; 
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.content {
+  background: white;
+  margin-top: 2%;
+  padding: 20px 30px;
+  border-radius: 35px;
+  max-width: 800px;
+  height: 50%;
+  width: 30%;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10%;
+}
+
+input{
+  margin: 12px 0;
+}
+
+#error
+{
+  text-align: center !important;
+}
+
+
+input[type=password]{
+  background-color: #f1f6fa;
+  width: 70% ;
+  height: 25px;
+  border : 1px solid gray;
+  border-radius: 5px;
+  font-size: 14px;
+  padding: 4px 8px;
+}
+
+input[type=submit]{
+  background-color: black;
+  color:white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 10px 40px;
+  border: none;
+  border-radius: 10px;
+}
+
+.title{
+  text-align: center;
+  font-size: 25px;
+}
+
+
+
+
+[class^="close"]
+{
+  cursor: pointer;
+}
+
+
+
+p#error
+{
+    color: rgb(139, 32, 32);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+body{
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #2d3a49;
+}
