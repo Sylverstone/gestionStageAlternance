@@ -21,7 +21,7 @@
                 error("Votre mot de passe n'est pas bon");
                 break;
             
-            case errorCode::UnkonwError:
+            case errorCode::UnknowError:
                 error("Une erreur inconnu a eu lieu !");
                 break;
         } 
@@ -32,13 +32,15 @@
         <!-- On ne met pas d'action comme ça l'action se fait au même endroit, mais en method post, dans le UserController on joue sur ça pour savoir si faut afficher la page login, ou faire le traitement des données -->
         <form method="POST">
             <did id="mail-field">
-                <input type="text" name="mail" placeholder="Identifiant" autocomplete="username" value="<?=$mail?>" required>
+                <input type="text" name="mail" id="mail" placeholder=" " autocomplete="username" value="<?=$mail?>" required>
+                <label for="mail">Identifiant</label>
             </did>
             <div id="password-field">
-                <input type="password" name="mdp" placeholder="Mot de passe" autocomplete="current-password" id="password">
+                <input type="password" name="mdp" placeholder=" " autocomplete="current-password" id="password">
+                <label for="password">Mot de passe</label>
                 <aside id="password-icon">
                     <button type="button" role="button" onclick="toggleButton(this)">
-                        <img src="VIEWS/Images/closedEye.png" alt="Oeil fermé" id="closedEye"/>
+                        <img src="VIEWS/Images/closedEye.svg" alt="Oeil fermé" id="closedEye"/>
                     </button>
                 </aside>
             </div>

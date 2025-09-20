@@ -7,33 +7,15 @@ body {
 }
 
 
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #1e2a38;
-  padding: 20px 20px;
-  color: white;
+
+main 
+{
+  & body  
+  {
+    color: 1;
+  }
 }
 
-.home-icone {
-  width: 45px;
-  height: auto;
-}
-
-.home-icone:hover {
-  transform: scale(1.09);
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-}
-
-.prof-name {
-  font-weight: bold;
-  font-size: xx-large;
-}
 
 .student-table {
   border-collapse: separate;

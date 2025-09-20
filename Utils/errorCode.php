@@ -1,12 +1,13 @@
 <?php
 
-    enum errorCode
+    enum errorCode : int
     {
-        case WrongMDP;
-        case WrongID;
+        case WrongMDP = 2;
+        case WrongID = 1;
 
-        case UnkonwError;
-        case NoError;
+        case DifferrentMdp = 3;
+        case UnknowError = 67;
+        case NoError = 0;
     }
 
     function stringToErrorCode(string $code)
@@ -19,6 +20,6 @@
             
             "2" => errorCode::WrongMDP,
 
-            default => errorCode::UnkonwError
+            default => errorCode::UnknowError
         };
     }

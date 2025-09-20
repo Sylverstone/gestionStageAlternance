@@ -17,15 +17,42 @@
 
         public function AdminIndex()
         {
-            if(can_access_admin())
+            if(canAccessAdmin())
                 include __DIR__ . "/../VIEWS/admin/index.php";
             else
                 header("Location: /");
         }
 
+        public function ajout()
+        {
+            include __DIR__ . "/../VIEWS/admin/defenseScheduling.php";
+        }
+        public function Switch()
+        {
+            $to = $_GET["to"] ?? "";
+            if($to == "")
+                return;
+
+            switch ($to) {
+                case 'Enseignant':
+                    $_SESSION["mode"] = "Enseignant";
+                    break;
+
+                case "Admin":
+                    $_SESSION["mode"] = "Admin";
+                    break;
+
+                default:
+                    # code...
+                    break;
+            }
+
+            header("Location: /");
+        }
+        
         public function Soutenances()
         {
-            if(can_access_admin())
+            if(canAccessAdmin())
             {
                 $filter = $_GET["filter"] ?? "d_date";
                 

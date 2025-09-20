@@ -4,15 +4,51 @@
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="VIEWS/CSS/stylesAccueilAdmin.css">
+    <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <title>Document</title>
 </head>
 <body>
-    <h1>BONJOUR <?=$_SESSION["nom"]?></h1>
-    <a href="/index.php?action=Soutenances">Voir soutenances</a>
-    <a href="/index.php?action=logout">Kill session</a>
+    
+    <header>
+        <?php $nav = true ?>
+        <?php include __DIR__ . "/../Template/nav.php" ?>
+    </header>
+
+    <main>
+        <section>
+            <div class="field-top">
+
+                <a href="">Modifier des grilles d'évaluation</a>
+                <a href="">Diffuser des notes</a>
+                <a href="">Modifier une soutenance</a>
+
+            </div>
+            <div class="field-middle">
+
+                <aside>
+                    <img src="VIEWS/Images/graphique.webp"> 
+                    <a href="">Analyser les résultats</a>
+                </aside>
+                <aside>
+                    <img src="VIEWS/Images/tableau.webp">
+                    <a href="?action=Soutenances">Voir toutes les soutenances</a>
+                </aside>
+
+            </div>
+            <div class="field-bottom">
+
+                <a href="">Ajouter/Retirer un étudiant</a>
+                <a href="">Ajouter/Retirer un enseignant</a>
+                <a href="">Ajouter/Retirer une salle</a>
+
+            </div>
+        </section>
+    </main>
+
 </body>
 </html>
