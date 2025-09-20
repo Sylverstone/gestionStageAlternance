@@ -91,12 +91,15 @@ nav {
   }
 }
 
-.home-icone {
-  width: 45px;
-  height: auto;
+.home-icone, .param-icone, .logout-icone {
+  height: 45px;
+  width: auto;
+  transition: transform 500ms ease;
+  text-decoration: none;
+  margin-right: 1em;
 }
 
-.home-icone:hover {
+[class$="-icone"]:hover {
   transform: scale(1.09);
 }
 

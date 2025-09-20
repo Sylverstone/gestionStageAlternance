@@ -13,6 +13,7 @@
 
         private CModelTeacher $m_model;
 
+        private string $ViewsPaths = __DIR__ . "/../VIEWS/";
         public function __construct(PDO $pdo)
         {
             $this->m_model = new CModelTeacher($pdo);
@@ -43,7 +44,77 @@
             }
         }
 
-        private function loginUser(string $mail, string $password, bool $isEnseignant, Status $statut = Status::Enseignant)
+        private function intToErrorCode(int $errorCode)
+        {   
+            switch ($errorCode) {
+                case 3:
+                    return errorCode::DifferrentMdp;
+                case 2:
+                    return errorCode::WrongMDP;
+                case 1:
+                    return errorCode::WrongID;
+
+                case 0:
+                    return errorCode::NoError;
+
+                case 67:
+                    return errorCode::UnknowError;
+                
+                default:
+                    return errorCode::UnknowError;
+            }
+        }
+
+        public function param()
+        {
+            if($_SERVER["REQUEST_METHOD"] == "POST")
+            {
+                $type = (int)$_POST["type"];
+                switch ($type) {
+                    case 1:
+                        //Changement de mot de passe
+
+                        //Le mot de passe stocké en bdd
+                        $currentMdpHash = $this->m_model->GetMDP($_SESSION["mail"], $_SESSION["role"] == Status::Secretariat ? 0 : 1)["mdp"] ?? "noMdp";
+                        $FieldLastMdpValue = $_POST["AMDP"];
+
+                        if(!password_verify($FieldLastMdpValue,$currentMdpHash))
+                        {
+                            header("Location:?action=parametre&errorCode=" . errorCode::WrongMDP->value);
+                            exit;
+                        }
+
+                        $FieldNewPasswordValue = $_POST["NMDP"];
+                        $fieldNewPasswordConfirm = $_POST["CNMDP"];
+
+                        if($fieldNewPasswordConfirm != $FieldNewPasswordValue)
+                        {
+                            header("Location: ?action=parametre&errorCode=" . errorCode::DifferrentMdp->value);
+                            exit;
+                        }
+
+                        $role = $_SESSION["role"];
+
+                        $newPasswordHash = password_hash($FieldLastMdpValue,PASSWORD_DEFAULT);
+                        $this->m_model->ChangeMDP($_SESSION["mail"], intToStatus((int)$role), $newPasswordHash);
+
+                        break;
+                    
+                    case 2:
+                    
+                        break;
+                    default:
+                        # code...
+                        break;
+                }
+                exit;
+            }
+
+            $errorCode = $this->intToErrorCode($_GET["errorCode"] ?? 0);
+            include $this->ViewsPaths . "users/pageParametre.php";
+        }
+
+        private function loginUser(string $mail, string $password, bool $isEnseignant = true, Status $statut = Status::Enseignant)
         {
             $data = $this->m_model->GetMDP($mail,$isEnseignant);
 
@@ -91,9 +162,10 @@
                             break;
                     }
                 }
+                //http://localhost:8080/index.php?action=login&errorCode=SQLSTATE[HY000]:%20General%20error:%201267%20Illegal%20mix%20of%20collations%20(utf8mb4_general_ci,IMPLICIT)%20and%20(utf8mb4_0900_ai_ci,IMPLICIT)%20for%20operation%20%27=%27
                 catch(Exception $e)
                 {
-                    header("Location: index.php?action=login&errorCode=67");
+                    header("Location: index.php?action=login&errorCode={$e->getMessage()}");
                 }
             }
             else

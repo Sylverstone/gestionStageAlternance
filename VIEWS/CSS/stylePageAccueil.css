@@ -147,6 +147,15 @@ input[type=checkbox]{
   text-align: center;
 }
 
+#help 
+{
+  & td 
+  {
+    border: none;
+  }
+}
+
+
 input[type=text]{
   background-color: #f1f6fa;
   width: 70% ;
@@ -176,15 +185,7 @@ input[type=submit]{
 
 
 
-/* header */
-header {
-  justify-content: space-between;
-  background: #232f3e;
-  padding: 20px 20px;
-  color: white;
-  position: sticky;
-  top : 0;
-}
+
 
 .home-icone {
   width: 45px;
@@ -211,7 +212,15 @@ header {
 
 .mid-fix{
   width:100%;
+  
   text-align: center;
+
+  & a 
+  {
+    margin-top: 2em;
+    color: black;
+    text-decoration: underline
+  };
 }
 
 .mini-link:hover {

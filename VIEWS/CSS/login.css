@@ -4,6 +4,7 @@ html,body
     width: 99%;
     height: 99%;
 }
+
 body {
     background-color: #232f3e;
     text-align: center; 
@@ -54,6 +55,17 @@ p#error
     height: 2em;
     margin-bottom: 1em;
 }
+
+#mail-field
+{
+    justify-content: start !important;
+
+    & input 
+    {
+        margin-left: .5em !important;
+    }
+}
+
 
 input
 {

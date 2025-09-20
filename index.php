@@ -18,6 +18,7 @@
     }
     catch(Exception $e)
     {
+        echo $e;
         exit;
     }
     
@@ -69,6 +70,10 @@
             $adminController->ajout();
             break;
 
+        case "parametre":
+            $userController->param();
+            break;
+            
         default :
             if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();

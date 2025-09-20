@@ -2,9 +2,17 @@
     require_once __DIR__ . "/../../Utils/maitreDesStages.php";
 ?>
 <nav>
-    <a href="/">
-        <img src="VIEWS/Images/<?=$nav ?? false ? "maison-verte.webp" : "maison-blanc.png"?>" alt="logo de maison" class="home-icone">
-    </a>
+    <aside id="link">
+        <a href="/">
+            <img src="VIEWS/Images/<?=$nav ?? false ? "maison-verte.webp" : "maison-blanc.png"?>" alt="logo de maison" class="home-icone" />
+        </a>
+        <a href="?action=parametre">
+            <img src="VIEWS/Images/<?=$nav ?? false ? "param_vert.png" : "param.png"?>" alt="logo param" class="param-icone" />
+        </a>
+        <a href="?action=logout">
+            <img src="VIEWS/Images/<?=$nav ?? false ? "logout_vert.png" : "logout.png"?>" alt="logo - logout" class="logout-icone"/>
+        </a>
+    </aside>
     <aside class="prof-name-field">
         <span><?=$_SESSION["nom"]?></span>
         <?php

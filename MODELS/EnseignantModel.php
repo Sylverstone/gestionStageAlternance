@@ -1,4 +1,6 @@
 <?php
+
+    require_once __DIR__ . "/../Utils/Status.php";
     class CModelTeacher
     {
         private PDO $m_pdo;
@@ -18,14 +20,14 @@
         public function GetMDP(string $mail, bool $inEnseignantTable = true): mixed
         {
             $stmt = $this->m_pdo->prepare("CALL GetMDP(?,?)");
-            $stmt->execute([$mail,$inEnseignantTable]);
+            $stmt->execute([$mail,$inEnseignantTable ? 1 : 0]);
             return $stmt->fetch(PDO::FETCH_ASSOC);
         }
 
         public function GetInformation(string $mail, string $mdp,bool $inEnseignantTable = true) : array | bool 
         {
-            $stmt = $this->m_pdo->prepare("CALL GetInformation(?,?,?)");
-            $stmt->execute([$mail,$mdp,$inEnseignantTable]);
+            $stmt = $this->m_pdo->prepare("CALL GetInformation(:mail,:mdp,:bool)");
+            $stmt->execute(array("mail" => $mail, "mdp" => $mdp,"bool" => $inEnseignantTable ? 1 : 0));
             return $stmt->fetch(PDO::FETCH_ASSOC);
         }
 
@@ -34,6 +36,28 @@
             $stmt = $this->m_pdo->prepare("CALL GetStatusInBDD(?)");
             $stmt->execute([$mail]);
             return $stmt->fetch(PDO::FETCH_ASSOC);            
+        }
+
+        public function ChangeMDP(string $mail, Status $status, string $newMDP)
+        {
+            switch ($status)
+            {
+                case Status::Enseignant:
+                    $stmt = $this->m_pdo->prepare("UPDATE enseignants SET mdp = ? WHERE mail = ?");
+                    return $stmt->execute([$mail,$newMDP]);
+                
+                case Status::MaitreDesStage:
+                    $stmt = $this->m_pdo->prepare("UPDATE enseignants SET mdp = ? WHERE mail = ?; UPDATE utilisateursbackoffice SET mdp = ? WHERE mail = ?");
+                    return $stmt->execute([$newMDP,$mail,$newMDP,$mail]);
+
+                case Status::Secretariat:
+                    $stmt = $this->m_pdo->prepare("UPDATE utilisateursbackoffice SET mdp = ? WHERE mail = ?");
+                    return $stmt->execute([$newMDP,$mail]);
+
+                default:
+                    break;
+            }
+            
         }
     }
 ?>
