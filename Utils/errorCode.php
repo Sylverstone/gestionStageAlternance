@@ -8,6 +8,10 @@
         case DifferrentMdp = 3;
         case UnknowError = 67;
         case NoError = 0;
+
+        case sucess = 7;
+
+        case DifferentEmail = 4;
     }
 
     function stringToErrorCode(string $code)

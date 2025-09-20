@@ -47,17 +47,44 @@
                     return $stmt->execute([$mail,$newMDP]);
                 
                 case Status::MaitreDesStage:
-                    $stmt = $this->m_pdo->prepare("UPDATE enseignants SET mdp = ? WHERE mail = ?; UPDATE utilisateursbackoffice SET mdp = ? WHERE mail = ?");
-                    return $stmt->execute([$newMDP,$mail,$newMDP,$mail]);
+                    $stmt = $this->m_pdo->prepare("UPDATE enseignants SET mdp = ? WHERE mail = ?");
+                    $stmt->execute([$newMDP,$mail]);
+                    $stmt = $this->m_pdo->prepare("UPDATE utilisateursbackoffice SET mdp = ? WHERE mail = ? ");
+                    return $stmt->execute([$newMDP, $mail]);
 
                 case Status::Secretariat:
                     $stmt = $this->m_pdo->prepare("UPDATE utilisateursbackoffice SET mdp = ? WHERE mail = ?");
                     return $stmt->execute([$newMDP,$mail]);
 
                 default:
+                    error_log("Status inconnu");
                     break;
             }
             
+        }
+
+        public function ChangeEmail(string $mail, string $newmail, Status $status)
+        {
+            switch ($status)
+            {
+                case Status::Enseignant:
+                    $stmt = $this->m_pdo->prepare("UPDATE enseignants SET mail = ? WHERE mail = ?");
+                    return $stmt->execute([$newmail,$mail]);
+                
+                case Status::MaitreDesStage:
+                    $stmt = $this->m_pdo->prepare("UPDATE enseignants SET mail = ? WHERE mail = ?");
+                    $stmt->execute([$newmail,$mail]);
+                    $stmt = $this->m_pdo->prepare("UPDATE utilisateursbackoffice SET mail = ? WHERE mail = ? ");
+                    return $stmt->execute([$newmail, $mail]);
+
+                case Status::Secretariat:
+                    $stmt = $this->m_pdo->prepare("UPDATE utilisateursbackoffice SET mail = ? WHERE mail = ?");
+                    return $stmt->execute([$newmail,$mail]);
+
+                default:
+                    error_log("Status inconnu");
+                    break;
+            }
         }
     }
 ?>

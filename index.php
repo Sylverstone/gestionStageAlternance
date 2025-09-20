@@ -22,6 +22,14 @@
         exit;
     }
     
+    /*
+    $p = "pwdSophie2";
+    $pHash = password_hash($p,PASSWORD_DEFAULT);
+
+    $pdo->query("UPDATE enseignants SET mdp = '$pHash' WHERE mail = 'sophie.martin@univ-lyon.fr'; UPDATE utilisateursbackoffice SET mdp = '$pHash' WHERE mail = 'sophie.martin@univ-lyon.fr'");
+
+    exit;
+    */
 
     $userController = new CUserController($pdo);
     $adminController = new CAdminController($pdo);
