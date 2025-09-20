@@ -1,0 +1,82 @@
+/*AJOUT DE SOUTENANCE*/
+html, body{
+    margin: 0;
+    padding: 0;
+    background-color: black;
+}
+
+header {
+    height: 8vh;
+}
+
+main {
+    margin: 0;
+    height: 92vh;
+    background-image: url(../Images/background_matrix.png);
+    background-repeat: no-repeat;
+    background-size:contain;
+    background-position: center top;
+    font-family: Arial;
+}
+
+#title {
+    color: #4be852;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    text-decoration: underline;
+    font-size: 35px;
+}
+
+label {
+    color: #2d8c32;
+}
+
+input {
+    color: #4be852;
+    background-color: #040d04;
+    border: none;
+}
+
+input::placeholder {
+    text-decoration: underline;
+    color: #2d8c32;
+}
+
+table {
+    width: 85vw;
+    height: 8vh;
+    border: 1px solid #4be852;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 0 10px #2d8c32;
+}
+
+td {
+    background-color: #040d04;
+    border-left: 1px solid #4be852;
+}
+td:first-child { /*on enlève la première bordure*/
+    border-left: none;
+}
+
+form {
+    margin-left: 7.5vw;
+}
+
+#ajouter {
+    text-decoration: underline;
+    font-size: 30px;
+    color: #4be852;
+    background-color: #040d04;
+    border: 2px solid #4be852;
+    border-radius: 25px;
+    box-shadow: 0 0 10px #2d8c32;
+    height: 5vh;
+    width: 8vw;
+    margin-left: 38.25vw;
+    margin-top: 50px;
+}
