@@ -14,22 +14,17 @@
 
     try
     {
-        $pdo = getPDO();
+        $start = time();
+        error_log("getting pdo");
+        $pdo = DB::connect();
+        error_log("havepdo");
+        $time = (time() - $start);
     }
     catch(Exception $e)
     {
         echo $e;
         exit;
     }
-    
-    /*
-    $p = "pwdSophie2";
-    $pHash = password_hash($p,PASSWORD_DEFAULT);
-
-    $pdo->query("UPDATE enseignants SET mdp = '$pHash' WHERE mail = 'sophie.martin@univ-lyon.fr'; UPDATE utilisateursbackoffice SET mdp = '$pHash' WHERE mail = 'sophie.martin@univ-lyon.fr'");
-
-    exit;
-    */
 
     $userController = new CUserController($pdo);
     $adminController = new CAdminController($pdo);
@@ -78,6 +73,9 @@
             $adminController->ajout();
             break;
 
+        case "filterGrille":
+            $adminController->filter();
+            break;
         case "parametre":
             $userController->param();
             break;

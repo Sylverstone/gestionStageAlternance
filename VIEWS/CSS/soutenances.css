@@ -1,0 +1,202 @@
+body,html
+{
+    min-height: 100vh;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: black;
+    background-image: url("../Images/Fond.webp");
+    background-repeat: no-repeat;
+    color: #4be852;
+}
+
+main 
+{
+    margin-top: 2em;
+    text-align: center;
+    color: #4be852;
+}
+
+a 
+{
+    text-shadow: 1px 1px 2px black;
+    color: #4be852;
+    opacity: 1;
+}
+
+table {
+    font-size: clamp(.2em, 1.2vw + 1px, 2.5em);
+    border-collapse: collapse;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+thead {
+    text-decoration: underline;
+
+    & th:not([noclick]) 
+    {
+        text-shadow: -5px 1px 0px black;
+        cursor: pointer;
+    }
+}
+
+img
+{
+    cursor: pointer;
+}
+
+tbody {
+    background-color: #040d04;
+}
+
+th{
+    padding:15px;
+}
+
+td{
+    padding: 15px;
+    text-align: center;
+    border: #4be852 2px solid;
+}
+
+
+
+#form 
+{
+    display: none;
+    place-items: center;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/*Formulaire*/
+form {
+    border: #4be852 2px solid ;
+    margin-right: auto;
+    margin-left: auto;
+
+    border-radius: 20px;
+    background-color: #040d04;
+
+    margin: 0;
+
+}
+
+ul{
+    margin: 0;
+    padding: 0;
+}
+
+li{
+    padding: 10px;
+    list-style-type: none;
+
+}
+
+.check{
+    text-align: left;
+}
+
+input{
+    background-color: #040d04;
+    border:#4be852 2px solid;
+    border-radius: 10px;
+}
+
+input[type="checkbox"] 
+{
+    
+    width: 20px;
+    height: 20px;
+    appearance: none;
+    background-color: #093a18;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 8px;
+    border: 2px solid #4be852;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="checkbox"]:checked {
+    background-color: #4be852;
+    position: relative;
+}
+
+input[type="date"] 
+{
+    color: #4be852;
+    text-shadow: none;
+    border: #4be852 2px solid;
+    border-radius: 5px;
+    background-color: #040d04;
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 24px 24px;
+    height: 2em;
+    padding: .1em .3em;
+
+}
+
+input[type="date"]::-webkit-inner-spin-button
+{
+    display: none;
+}
+
+[type="date"]::-webkit-calendar-picker-indicator
+{
+    cursor: pointer;
+    background: transparent url("../Images/schedule.png") center/100% no-repeat ;
+}
+
+input[type="search"] 
+{
+    color: #4be852;
+    padding: 5px;
+}
+
+button[type="submit"]
+{
+    color: #4be852;
+    padding: 5px;
+    background-color: #093a18;
+    border-radius: 10px;
+    border: #4be852 2px solid  ;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: #4be852;
+    color: #093a18;
+    transform: scale(1.05);
+}
+
+button[type="submit"]:active {
+    transform: scale(0.98);
+    box-shadow: 0 0 5px #093a18;
+}
+
+
+input[type="checkbox"]:hover {
+    transform: scale(1.1);
+
+}
+
+nav
+{
+
+  background-color: #040d04 !important;
+  color: #4be852 !important;
+
+  #Switcher
+  {
+      border: .2em rgb(80, 92, 81) solid !important;
+      background-color: rgb(42, 85, 32) !important;
+  }
+}

@@ -10,10 +10,119 @@
             $this->m_pdo = $pdo;
         }
 
-        public function GetGrilleOfProf(string $filter)
+        private function convert(string $str)
         {
-            $stmt = $this->m_pdo->prepare("CALL GetGrilleOfProf(?)");
+            return $str == "" ? "1" : $str;
+        }
+        public function GetGrilleOfProf(string $filter, array $post)
+        {
+            $stmt = $this->m_pdo->prepare("call GetGrilleOfProf(?)");
             $stmt->execute([$filter]);
+            $whereClause = "WHERE";
+            $typeGroup = "";
+            $anneGroup = "";
+            $pcvGroup = "";
+            $datetimeGroup = "";
+            foreach($post as $key => $value)
+            {
+                
+                if(empty($value))
+                    continue;
+
+                if(in_array($key,["stage","portfolio","anglais"]))
+                {
+                    if($typeGroup == "")
+                    {
+                        switch ($key) {
+                            case 'stage':
+                                $typeGroup .= "type='Stage' OR type='Rapport de stage' OR type='Evaluation du stage' ";
+                                break;
+                            
+                            case "portfolio":
+                                $typeGroup .= "type='Portfolio' ";
+                                break;
+
+                            case "anglais":
+                                $typeGroup .= "type='Anglais' ";
+                                break;
+                            default:
+                                # code...
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        switch ($key) {
+                            case 'stage':
+                                $typeGroup .= "OR (type='Stage' OR type='Rapport de stage' OR type='Evaluation du stage') ";
+                                break;
+                            
+                            case "portfolio":
+                                $typeGroup .= "OR type='Portfolio' ";
+                                break;
+
+                            case "anglais":
+                                $typeGroup .= "OR type='Anglais' ";
+                                break;
+                            default:
+                                # code...
+                                break;
+                        }                        
+                    }
+                }
+
+                elseif(in_array($key,["3annee","2annee"]))
+                {
+                    if($anneGroup == "")
+                    {
+                        switch ($key) {
+                            case '3annee':
+                                $anneGroup .= "but3=1 ";
+                                break;
+                            
+                            case "2annee":
+                                $anneGroup .= "but3=0 ";
+                                break;
+                            default:
+                                # code...
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        switch ($key) {
+                            case '3annee':
+                                $anneGroup .= "OR but3=1 ";
+                                break;
+                            
+                            case "2annee":
+                                $anneGroup .= "OR but3=0 ";
+                                break;
+                            default:
+                                # code...
+                                break;
+                        }                        
+                    }
+                }
+                elseif($key === "pcv")
+                {
+
+                }
+                elseif($key === "datetime")
+                {
+                    $datetimeGroup = "DATE(date)='$value'";
+                }
+            }
+
+            $pcvGroup = $this->convert($pcvGroup);
+            $datetimeGroup = $this->convert($datetimeGroup);
+            $typeGroup = $this->convert($typeGroup);
+            $anneGroup = $this->convert($anneGroup);
+
+            $whereClause .= " {$pcvGroup} AND ($datetimeGroup) AND ($typeGroup) AND ($anneGroup)";
+
+            error_log($whereClause);
+            $stmt = $this->m_pdo->query("SELECT * FROM tmpGrille $whereClause;");
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
