@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="VIEWS/CSS/planifierSoutenances.css">
+    <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <title>Ajout de soutenance</title>
 </head>
 <body>
     <header>
-    <?php include __DIR__ . "/../Template/nav.php" ?>
+        <?php $nav = true ?>
+        <?php include __DIR__ . "/../../Template/nav.php" ?>
     </header>
     <main>
         <div id="title">Ajouter une soutenance de stage</div>

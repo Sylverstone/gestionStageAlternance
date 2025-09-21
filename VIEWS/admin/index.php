@@ -24,7 +24,7 @@
 
                 <a href="">Modifier des grilles d'évaluation</a>
                 <a href="">Diffuser des notes</a>
-                <a href="">Modifier une soutenance</a>
+                <a href="?action=planifierSoutenances">Modifier une soutenance</a>
 
             </div>
             <div class="field-middle">

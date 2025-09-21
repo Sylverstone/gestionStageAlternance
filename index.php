@@ -70,6 +70,16 @@
             $adminController->ajout();
             break;
 
+        case "modifySoutenance":
+
+            $adminController->modifier();
+            break;
+
+        case "removeSoutenance":
+
+            $adminController->supprimer();
+            break;
+
         case "parametre":
             $userController->param();
             break;

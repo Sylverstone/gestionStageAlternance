@@ -1,22 +1,31 @@
 /*AJOUT DE SOUTENANCE*/
-html, body{
+html, body {
     margin: 0;
     padding: 0;
     background-color: black;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-header {
-    height: 8vh;
+nav
+{
+
+  background-color: #040d04 !important;
+  color: #4be852 !important;
+
+  #Switcher
+  {
+      border: .2em rgb(80, 92, 81) solid !important;
+      background-color: rgb(42, 85, 32) !important;
+  }
 }
 
 main {
     margin: 0;
     height: 92vh;
-    background-image: url(../Images/background_matrix.png);
+    background-image: url(../Images/Fond.webp);
     background-repeat: no-repeat;
     background-size:contain;
     background-position: center top;
-    font-family: Arial;
 }
 
 #title {
@@ -63,8 +72,10 @@ td:first-child { /*on enlève la première bordure*/
     border-left: none;
 }
 
-form {
-    margin-left: 7.5vw;
+#formdiv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 #ajouter {
@@ -77,6 +88,7 @@ form {
     box-shadow: 0 0 10px #2d8c32;
     height: 5vh;
     width: 8vw;
-    margin-left: 38.25vw;
+    display: block;
+    margin: auto;
     margin-top: 50px;
 }

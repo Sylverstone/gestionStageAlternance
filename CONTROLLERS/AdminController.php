@@ -25,8 +25,19 @@
 
         public function ajout()
         {
-            include __DIR__ . "/../VIEWS/admin/defenseScheduling.php";
+            include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
         }
+
+        public function modifier()
+        {
+            include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenance.php";
+        }
+
+        public function supprimer()
+        {
+            include __DIR__ . "/../VIEWS/admin/planificationSoutenances/supprimerSoutenance.php";
+        }
+
         public function Switch()
         {
             $to = $_GET["to"] ?? "";
@@ -71,11 +82,7 @@
         }
 
         public function planifierSoutenances() {
-            if(canAccessAdmin()) {
-                include __DIR__ . "/../VIEWS/admin/planifierSoutenances.php";
-            } else {
-                header("Location: /");
-            }
+            include __DIR__ . "/../VIEWS/admin/planificationSoutenances/planifierSoutenances.php";
         }
     }
 ?>
