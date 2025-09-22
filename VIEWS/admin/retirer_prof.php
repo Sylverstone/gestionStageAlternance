@@ -24,6 +24,11 @@
     </body>
 </html> -->
 
+<?php
+    require_once __DIR__ . "/../../Utils/errorCode.php";
+    require __DIR__ . "/../Template/error.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,6 +46,18 @@
         <?php include __DIR__ . "/../Template/nav.php" ?>
     </header>
 
+    <?php
+        switch($errorCode)
+        {
+            case errorCode::UnknowError:
+                error("Une erreur inconnu a eu lieu !");
+                break;
+            
+            case errorCode::CannotDeleteTeacher:
+                error("Vous ne pouvez pas supprimer ce professeur.");
+                break;
+        } 
+    ?>
     <main>
         <h2>Rechercher un enseignant pour le retirer</h2>
         

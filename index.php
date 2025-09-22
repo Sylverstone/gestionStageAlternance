@@ -14,6 +14,7 @@
 
     try
     {
+        echo "ijejeoie";
         $start = time();
         error_log("getting pdo");
         $pdo = DB::connect();
@@ -22,7 +23,7 @@
     }
     catch(Exception $e)
     {
-        echo $e;
+        error_log($e);
         exit;
     }
 

@@ -21,7 +21,7 @@ class DB
         }
         catch(PDOException $e)
         {
-            die();
+            echo $e;
         }
     }
 }
@@ -33,10 +33,13 @@ function getPDO() {
         $pwd = $jsonData["pwd"] ?? "r";
         $host = $jsonData["host"] ?? "host";
 
-        $PDO = new PDO("mysql:host=$host;dbname=railway;charset=utf8", 'root', $pwd,[
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_PERSISTENT => true]);
-            return $PDO;
+        error_log($host ." ". $pwd ."");
+        error_log("mysql:host=$host;dbname=railway;port=3306;charset=utf8");
+
+        $PDO = new PDO("mysql:host=$host;dbname=railway;port=39831;charset=utf8",  'root', $pwd,[
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        
+        return $PDO;
 
 }
 

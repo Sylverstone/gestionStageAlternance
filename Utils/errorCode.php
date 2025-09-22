@@ -14,6 +14,8 @@
 
         case DifferentEmail = 4;
 
+        case CannotDeleteTeacher = 5;
+
     }
 
     function stringToErrorCode(string $code)

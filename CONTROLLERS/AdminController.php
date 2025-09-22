@@ -113,7 +113,13 @@
                         $this->m_model->DeleteEnseignant($_GET["id"]);
                         header("Location: index.php?action=RetirerProf");                       //code...
                     } catch (PDOException $e) {
-                        
+                        $errorCode = errorCode::UnknowError;
+
+                        if($e->getCode() == 22000)
+                            $errorCode = errorCode::CannotDeleteTeacher;
+
+                        header("Location:?action=RetirerProf&errorCode=".$errorCode->value);
+                        exit;
                     }
 
                 }
