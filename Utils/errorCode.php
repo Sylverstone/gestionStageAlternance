@@ -7,6 +7,7 @@
 
         case UnkonwError;
         case NoError;
+        
     }
 
     function stringToErrorCode(string $code)

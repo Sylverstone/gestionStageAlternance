@@ -44,8 +44,8 @@
 
         public function DeleteEnseignant($id)
         {
-            $stmt = $this->m_pdo->prepare("DELETE FROM enseignants WHERE IdEnseignant = ?");
-            return $stmt->execute([$id]);
+                $stmt = $this->m_pdo->prepare("DELETE FROM enseignants WHERE IdEnseignant = ?");
+                return $stmt->execute([$id]);
         }
 
         public function AddEnseignant($nom,$prenom,$mail)

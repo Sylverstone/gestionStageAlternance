@@ -71,6 +71,13 @@
             $adminController->AjouterProf();
             break;
 
+        case "RetirerEtu":
+            $adminController->RetirerEtu();
+            break;
+        case "AjouterEtu":
+            $adminController->AjouterEtu();
+            break;
+
         default :
             if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();

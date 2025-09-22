@@ -17,18 +17,7 @@ body {
 
 
 
-nav
-{
 
-  background-color: #040d04 !important;
-  color: #4be852 !important;
-
-  #Switcher
-  {
-      border: .2em rgb(80, 92, 81) solid !important;
-      background-color: rgb(42, 85, 32) !important;
-  }
-}
 
 main {
   
@@ -101,3 +90,4 @@ a:visited {
   color: #4be852;
   text-decoration: none;
 }
+

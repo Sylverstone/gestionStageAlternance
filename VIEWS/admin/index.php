@@ -9,6 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="VIEWS/CSS/stylesAccueilAdmin.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
+    <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
     <title>Document</title>
 </head>
 <body>
@@ -39,7 +40,7 @@
         </div>
         <div class="field-bottom">
 
-            <a href="">Ajouter/Retirer un étudiant</a>
+            <a href="?action=RetirerEtu">Ajouter/Retirer un étudiant</a>
             <a href="/index.php?action=RetirerProf">Ajouter/Retirer un enseignant</a>
             <a href="">Ajouter/Retirer une salle</a>
 

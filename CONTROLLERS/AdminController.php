@@ -1,6 +1,7 @@
 <?php
 
     require_once "./MODELS/EnseignantModel.php";
+    require_once "./MODELS/EtudiantModel.php";
     require_once __DIR__ . "/../SCRIPTS/PHP/start_session.php";
     require_once __DIR__ . "/../Utils/errorCode.php";
     require_once __DIR__ . "/../Utils/Status.php";
@@ -9,10 +10,13 @@
     class CAdminController
     {
         private CModelTeacher $m_model;
+        private CModelStudent $m_etuModel;
 
         public function __construct(PDO $pdo)
         {
             $this->m_model = new CModelTeacher($pdo);
+
+            $this->m_etuModel = new CModelStudent($pdo);
         }
 
         public function AdminIndex()
@@ -81,8 +85,13 @@
             {
                 if (isset($_GET["id"]))
                 {
-                    $this->m_model->DeleteEnseignant($_GET["id"]);
-                    header("Location: index.php?action=RetirerProf");
+                    try {
+                        $this->m_model->DeleteEnseignant($_GET["id"]);
+                        header("Location: index.php?action=RetirerProf");                       //code...
+                    } catch (PDOException $e) {
+                        
+                    }
+
                 }
                 else
                 {
@@ -105,6 +114,48 @@
             if(canAccessAdmin())
             {
                 include __DIR__ . "/../VIEWS/admin/ajouter_prof.php";
+            }
+            else
+            {
+                header("Location: /");
+            }
+        }
+
+        public function RetirerEtu()
+        {
+            if (!empty($_POST['nom']) && !empty($_POST['prenom']) && !empty($_POST['mail']))
+            {
+                $this->m_etuModel->AddEtudiant($_POST['nom'],$_POST['prenom'],$_POST['mail']);
+                header("Location: index.php?action=RetirerEtu");
+            }
+            elseif(canAccessAdmin())
+            {
+                if (isset($_GET["id"]))
+                {
+                    $this->m_etuModel->DeleteEtudiant($_GET["id"]);
+                    header("Location: index.php?action=RetirerEtu");
+                }
+                else
+                {
+                    if (empty($_GET['search']))
+                        $search="";
+                    else
+                        $search = $_GET['search'];
+                    $etus = $this->m_etuModel->GetAllEtudiants($search);
+                    include __DIR__ . "/../VIEWS/admin/SupprimerEtudiant.php";
+                }
+            }
+            else
+            {
+                header("Location: /");
+            }
+        }
+
+        public function AjouterEtu()
+        {
+            if(canAccessAdmin())
+            {
+                include __DIR__ . "/../VIEWS/admin/AjouterEtudiant.php";
             }
             else
             {
