@@ -46,6 +46,7 @@ input {
     color: #4be852;
     background-color: #040d04;
     border: none;
+    font-size: large;
 }
 
 input::placeholder {
