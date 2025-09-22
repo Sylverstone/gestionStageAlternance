@@ -85,7 +85,18 @@ input{
   margin: 12px 0;
 }
 
-input[type=text]{
+#error
+{
+  text-align: center !important;
+}
+
+#sucess
+{
+  text-align: center !important;
+  color: rgb(56, 121, 36);
+}
+
+input:not([type=submit]){
   background-color: #f1f6fa;
   width: 70% ;
   height: 25px;
@@ -113,34 +124,19 @@ input[type=submit]{
 
 
 
-
-/* header */
-header {
-  justify-content: space-between;
-  background: #232f3e;
-  padding: 20px 20px;
-  color: white;
-  position: sticky;
-  top : 0;
-}
-
-.home-icone {
-  width: 45px;
-  height: auto;
-  align-items: left;
-}
-
-.home-icone:hover {
-  transform: scale(1.5);
-}
-
-.prof-name {
-  float:right;
-  font-weight: bold;
-  font-size: xx-large;
+[class^="close"]
+{
+  cursor: pointer;
 }
 
 
+
+p#error
+{
+    color: rgb(139, 32, 32);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
 
 body{
     margin: 0;

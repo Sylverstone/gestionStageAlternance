@@ -14,13 +14,17 @@
 
     try
     {
-        $pdo = getPDO();
+        $start = time();
+        error_log("getting pdo");
+        $pdo = DB::connect();
+        error_log("havepdo");
+        $time = (time() - $start);
     }
     catch(Exception $e)
     {
+        echo $e;
         exit;
     }
-    
 
     $userController = new CUserController($pdo);
     $adminController = new CAdminController($pdo);
@@ -78,6 +82,13 @@
             $adminController->AjouterEtu();
             break;
 
+        case "filterGrille":
+            $adminController->filter();
+            break;
+        case "parametre":
+            $userController->param();
+            break;
+            
         default :
             if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();

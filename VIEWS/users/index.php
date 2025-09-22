@@ -10,8 +10,7 @@
 </head>
 <body>
     <header>
-        <a href="#"><img src="../Images/maison-blanc.png" alt="logo de maison" class="home-icone"></a>
-        <span class="prof-name">Nom du prof</span></br>
+        <?php include __DIR__ . "/../Template/nav.php"; ?>
         <div class = "mid-fix">
             <a href="#pS" class="mini-link">Les prochaines soutenances</a>
             <a href="#Sp" class="mini-link">Les soutenances passées</a>
@@ -28,7 +27,7 @@
     <!-- Bouton popup légende -->
         <div class="link">
             <span><a href="#" id="openPopup">Voir détails des couleurs</a></span>
-            <span><a href="#" id="openFiltre"><img src="../Images/filtre.png" alt="logo de filtre" class="filtre-button"></a></span>
+            <span><a href="#" id="openFiltre"><img src="VIEWS/Images/filtre.png" alt="logo de filtre" class="filtre-button"></a></span>
         </div>
     </div>
     <div id="popup" class="popup">
@@ -86,29 +85,15 @@
         </div>
     </div>
 
-    
-
-
-
     <table>
-            <tr>
+            <tr id="help">
                 <td>Nom étudiant</td>
                 <td>Type de soutenance</td>
                 <td>Date</td>
                 <td>Heure</td>
                 <td>Salle</td>                    
-                <td>php</td>
             </tr>
             <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
                 <td>php</td>
                 <td>php</td>
                 <td>php</td>
@@ -121,18 +106,8 @@
                 <td>php</td>
                 <td>php</td>
                 <td>php</td>
-                <td>php</td>
             </tr>
             <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
                 <td>php</td>
                 <td>php</td>
                 <td>php</td>
@@ -145,8 +120,15 @@
                 <td>php</td>
                 <td>php</td>
                 <td>php</td>
+            </tr>
+            <tr>
+                <td>php</td>
+                <td>php</td>
+                <td>php</td>
+                <td>php</td>
                 <td>php</td>
             </tr>
+
     </table>
 
 
@@ -154,7 +136,7 @@
         <h2 id = "Sp">Les soutenances passées</h2>
         <div class="link">
                 <span><a href="#" id="openPopup">Voir détails des couleurs</a></span>
-                <span><a href="#" id="openFiltre"><img src="../Images/filtre.png" alt="logo de filtre" class="filtre-button"></a></span>
+                <span><a href="#" id="openFiltre"><img src="VIEWS/Images/filtre.png" alt="logo de filtre" class="filtre-button"></a></span>
         </div>
     </div>
 
@@ -192,7 +174,7 @@
 
 
         <table>
-            <tr>
+            <tr id="help">
                 <td>Nom étudiant</td>
                 <td>Type de soutenance</td>
                 <td>Statut évaluation</td>

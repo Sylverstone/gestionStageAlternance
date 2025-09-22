@@ -31,6 +31,27 @@
         {
             include __DIR__ . "/../VIEWS/admin/defenseScheduling.php";
         }
+
+        public function filter()
+        {
+            if(canAccessAdmin())
+            {
+                $filter = $_GET["filter"] ?? "d_date";
+                
+                if($filter != "d_date")
+                {
+                    $arrangement = $_GET["arr"] ?? "";
+                    $filter = $arrangement . $filter;
+                }
+
+                $soutenances = $this->m_model->GetGrilleOfProf($filter,$_SESSION["filter"] ?? []);
+                foreach($soutenances as $soutenance){
+                    include __DIR__ . "/../VIEWS/admin/Utils/affichageGrille.php";
+                }
+            }
+            else
+                echo "";
+        }
         public function Switch()
         {
             $to = $_GET["to"] ?? "";
@@ -66,7 +87,10 @@
                     $filter = $arrangement . $filter;
                 }
 
-                $soutenances = $this->m_model->GetGrilleOfProf($filter);
+                $postFilter = $_SERVER["REQUEST_METHOD"] === "POST" ? $_POST : [];
+                print_r($postFilter);
+                $_SESSION["filter"] = $postFilter;
+                $soutenances = $this->m_model->GetGrilleOfProf($filter,$postFilter);
                 include __DIR__ . "/../VIEWS/admin/soutenances.php";
             }
             else
