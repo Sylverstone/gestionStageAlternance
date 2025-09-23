@@ -14,6 +14,7 @@
 
     try
     {
+        echo "ijejeoie";
         $start = time();
         error_log("getting pdo");
         $pdo = DB::connect();
@@ -22,7 +23,7 @@
     }
     catch(Exception $e)
     {
-        echo $e;
+        error_log($e);
         exit;
     }
 
@@ -68,9 +69,18 @@
             $adminController->Switch();
             break;
 
-        case "addSoutenance":
-            
-            $adminController->ajout();
+        case "RetirerProf":
+            $adminController->RetirerProf();
+            break;
+        case "AjouterProf":
+            $adminController->AjouterProf();
+            break;
+
+        case "RetirerEtu":
+            $adminController->RetirerEtu();
+            break;
+        case "AjouterEtu":
+            $adminController->AjouterEtu();
             break;
 
         case "filterGrille":

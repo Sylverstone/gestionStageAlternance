@@ -5,6 +5,7 @@
         case WrongMDP = 2;
         case WrongID = 1;
 
+
         case DifferrentMdp = 3;
         case UnknowError = 67;
         case NoError = 0;
@@ -12,6 +13,9 @@
         case sucess = 7;
 
         case DifferentEmail = 4;
+
+        case CannotDeleteTeacher = 5;
+
     }
 
     function stringToErrorCode(string $code)
