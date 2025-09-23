@@ -185,7 +185,18 @@ input[type=submit]{
 
 
 
+.noSoutenance
+{
+  text-align: center;
+  color: #1e2a38;
+  font-size: medium;
+  font-weight: 900;
+}
 
+.border-bottom
+{
+  border-bottom: 1px solid black;
+}
 
 .home-icone {
   width: 45px;

@@ -14,7 +14,7 @@
         {
             return $str == "" ? "1" : $str;
         }
-        public function GetGrilleOfProf(string $filter, array $post)
+        public function GetGrilleTeachers(string $filter, array $post)
         {
             $stmt = $this->m_pdo->prepare("call GetGrilleOfProf(?)");
             $stmt->execute([$filter]);
@@ -131,6 +131,26 @@
             $stmt = $this->m_pdo->prepare("CALL GetMDP(?,?)");
             $stmt->execute([$mail,$inEnseignantTable ? 1 : 0]);
             return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
+        public function GetNextSoutenanceTeacher(string $filter, string $mail)
+        {
+            $stmt = $this->m_pdo->prepare("CALL GetNextSoutenanceTeacher(?,?)");
+            $stmt->execute([$filter,$mail]);
+
+            $stmt = $this->m_pdo->query("SELECT * FROM tmpSoutenance");
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        public function GetPastSoutenanceTeacher(string $filter, string $mail)
+        {
+            $stmt = $this->m_pdo->prepare("CALL GetPastSoutenanceTeacher(?,?)");
+            $stmt->execute([$filter,$mail]);
+
+            $stmt = $this->m_pdo->query("SELECT * FROM tmpPSoutenance");
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
         public function GetInformation(string $mail, string $mdp,bool $inEnseignantTable = true) : array | bool 

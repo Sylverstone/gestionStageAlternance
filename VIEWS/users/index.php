@@ -86,50 +86,23 @@
     </div>
 
     <table>
-            <tr id="help">
+            <tr id="help" class="<?= count($soutenances) == 0 ? "border-bottom" : ""?>">
                 <td>Nom étudiant</td>
                 <td>Type de soutenance</td>
                 <td>Date</td>
                 <td>Heure</td>
                 <td>Salle</td>                    
             </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-
-    </table>
+            <?php if(count($soutenances) === 0) : ?>
+                </table>
+                <p class="noSoutenance">Vous n'avez aucune soutenance de prévu</p>
+            <?php else : ?>
+                <?php foreach($soutenances as $soutenance) : ?>
+                    <?php include "./Utils/affichageSoutenance.php"; ?>
+                <?php endforeach; ?>
+                </table>
+            <?php endif ; ?>
+    
 
 
     <div class="tempo">
@@ -174,79 +147,22 @@
 
 
         <table>
-            <tr id="help">
+            <tr id="help" class="<?= count($ExpiredSoutenances) == 0 ? "border-bottom" : ""?>">
                 <td>Nom étudiant</td>
                 <td>Type de soutenance</td>
                 <td>Statut évaluation</td>
                 <td>Date</td>
                 <td>Heure</td>                    
             </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-            <tr>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-                <td>php</td>
-            </tr>
-        </table>
-
-        
+            <?php if(count($ExpiredSoutenances) === 0) : ?>
+                </table>
+                <p class="noSoutenance">Vous n'avez aucune soutenance passées</p>
+            <?php else : ?>
+                <?php foreach($ExpiredSoutenances as $soutenance) : ?>
+                    <?php include "./Utils/affichageSoutenance.php"; ?>
+                <?php endforeach; ?>
+                </table>
+            <?php endif ; ?>        
         <script src = "../../SCRIPTS/JS/popup.js" defer></script>
 </body>
 </html>

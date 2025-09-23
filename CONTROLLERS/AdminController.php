@@ -40,7 +40,8 @@
                     $filter = $arrangement . $filter;
                 }
 
-                $soutenances = $this->m_model->GetGrilleOfProf($filter,$_SESSION["filter"] ?? []);
+                //on récupère les filtre avec $_SESSION[filter]
+                $soutenances = $this->m_model->GetGrilleTeachers($filter,$_SESSION["filter"] ?? []);
                 foreach($soutenances as $soutenance){
                     include __DIR__ . "/../VIEWS/admin/Utils/affichageGrille.php";
                 }
@@ -84,9 +85,9 @@
                 }
 
                 $postFilter = $_SERVER["REQUEST_METHOD"] === "POST" ? $_POST : [];
-                print_r($postFilter);
+                //sert pour récupérer les filtres plus tard
                 $_SESSION["filter"] = $postFilter;
-                $soutenances = $this->m_model->GetGrilleOfProf($filter,$postFilter);
+                $soutenances = $this->m_model->GetGrilleTeachers($filter,$postFilter);
                 include __DIR__ . "/../VIEWS/admin/soutenances.php";
             }
             else
@@ -94,4 +95,3 @@
 
         }
     }
-?>

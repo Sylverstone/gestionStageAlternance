@@ -76,6 +76,7 @@
         case "filterGrille":
             $adminController->filter();
             break;
+            
         case "parametre":
             $userController->param();
             break;
