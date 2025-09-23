@@ -1,9 +1,15 @@
 /*AJOUT DE SOUTENANCE*/
 html, body {
-    margin: 0;
-    padding: 0;
-    background-color: black;
+    min-height: 100vh;
+}
+
+body {
     font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: black;
+    background-image: url("../Images/Fond.webp");
+    background-size: contain;
+    background-repeat: no-repeat;
 }
 
 nav
@@ -20,12 +26,18 @@ nav
 }
 
 main {
+    display: grid;
+    place-items: center;
     margin: 0;
     height: 92vh;
-    background-image: url(../Images/Fond.webp);
     background-repeat: no-repeat;
     background-size:contain;
     background-position: center top;
+}
+
+section {
+    background-color: black;
+    box-shadow: 1px 1px 50px 100px black;
 }
 
 #title {
@@ -73,10 +85,10 @@ td:first-child { /*on enlève la première bordure*/
     border-left: none;
 }
 
-#formdiv {
+#button {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 }
 
 #ajouter {
@@ -89,7 +101,5 @@ td:first-child { /*on enlève la première bordure*/
     box-shadow: 0 0 10px #2d8c32;
     height: 5vh;
     width: 8vw;
-    display: block;
-    margin: auto;
     margin-top: 50px;
 }

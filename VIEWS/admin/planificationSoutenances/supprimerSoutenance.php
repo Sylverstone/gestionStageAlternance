@@ -12,15 +12,5 @@
         <?php $nav = true ?>    
         <?php include __DIR__ . "/../../Template/nav.php" ?>
     </header>
-    <main>
-        <section>
-            <table class="student-table">
-                <?php foreach($soutenances as $soutenance) : ?>
-                    <?php include __DIR__ . "/../Utils/affichageGrille.php"?>
-                <?php endforeach ?>
-            </table>
-        </section>
-    </main>
-    
 </body>
 </html>
