@@ -85,6 +85,16 @@
             $adminController->AjouterEtu();
             break;
 
+        case "AjouterSoutenance":
+            $schedulingController->planNewDefense();
+            break;
+        case "ModifierSoutenance":
+            $schedulingController->updatePlannedDefense();
+            break;
+        case "SupprimerSoutenance":
+            $schedulingController->deletePlannedDefense();
+            break;
+
         case "filterGrille":
             $adminController->filter();
             break;
