@@ -27,56 +27,6 @@
                 header("Location: /");
         }
 
-        public function ajout()
-        {
-            if(canAccessAdmin())
-            {
-                if($_SERVER["REQUEST_METHOD"] == "POST")
-                {
-                    $this->m_scheduling->planNewDefense();
-                }
-                else
-                {
-                    include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
-                }
-            }                
-            else
-                header("Location:/");
-        }
-
-        public function modifier()
-        {
-            if(canAccessAdmin())
-            {
-                if($_SERVER["REQUEST_METHOD"] == "POST")
-                {
-                    $this->m_scheduling->updatePlannedDefense();
-                }
-                else
-                {
-                    include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenance.php";
-                }
-            }                
-            else
-                header("Location:/");
-        }
-
-        public function supprimer()
-        {
-            if(canAccessAdmin())
-            {
-                if($_SERVER["REQUEST_METHOD"] == "POST")
-                {
-                    $this->m_scheduling->deletePlannedDefense();
-                }
-                else
-                {
-                    include __DIR__ . "/../VIEWS/admin/planificationSoutenances/supprimerSoutenance.php";
-                }
-            }                
-            else
-                header("Location:/");
-        }
 
         public function Switch()
         {
@@ -119,18 +69,6 @@
             else
                 header("Location: /");
 
-        }
-
-        public function planifierSoutenances() {
-            if(canAccessAdmin())
-            {
-                include __DIR__ . "/../VIEWS/admin/planificationSoutenances/planifierSoutenances.php";
-            }
-            else
-            {
-
-            }
-            
         }
     }
 ?>
