@@ -92,7 +92,7 @@ nav {
 }
 
 .home-icone, .param-icone, .logout-icone {
-  height: clamp(1.2em,2.5vw,2.5em);
+  height: clamp(1.2em,2.5vw,2.5em) !important;
   width: auto;
   transition: transform 500ms ease;
   text-decoration: none;

@@ -14,12 +14,12 @@
 
     try
     {
-        echo "ijejeoie";
         $start = time();
         error_log("getting pdo");
         $pdo = DB::connect();
         error_log("havepdo");
         $time = (time() - $start);
+        error_log("Get PDO in $time seconds");
     }
     catch(Exception $e)
     {
@@ -69,9 +69,11 @@
             $adminController->Switch();
             break;
 
+        /*Ajout/Supression prof; Ajout/Supression Etudiant*/
         case "RetirerProf":
             $adminController->RetirerProf();
             break;
+
         case "AjouterProf":
             $adminController->AjouterProf();
             break;
@@ -79,6 +81,7 @@
         case "RetirerEtu":
             $adminController->RetirerEtu();
             break;
+            
         case "AjouterEtu":
             $adminController->AjouterEtu();
             break;
