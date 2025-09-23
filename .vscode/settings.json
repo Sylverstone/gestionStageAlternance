@@ -1,0 +1,16 @@
+{
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "driver": "MySQL",
+            "name": "gestionsoutenance",
+            "connectString": "mysql://root:JgNxqHODkWYThHBfHYJKumsbtbGXpZSD@shortline.proxy.rlwy.net:39831/railway"
+        }
+    ]
+}

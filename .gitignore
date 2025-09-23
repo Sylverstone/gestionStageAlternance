@@ -2,3 +2,5 @@ config.json
 *.savesql.*
 HTML front/
 *.zip
+*.sql
+no_index*/

@@ -14,14 +14,18 @@
 
     try
     {
-        $pdo = getPDO();
+        echo "ijejeoie";
+        $start = time();
+        error_log("getting pdo");
+        $pdo = DB::connect();
+        error_log("havepdo");
+        $time = (time() - $start);
     }
     catch(Exception $e)
     {
-        echo $e;
+        error_log($e);
         exit;
     }
-    
 
     $userController = new CUserController($pdo);
     $adminController = new CAdminController($pdo);
@@ -65,11 +69,24 @@
             $adminController->Switch();
             break;
 
-        case "addSoutenance":
-            
-            $adminController->ajout();
+        case "RetirerProf":
+            $adminController->RetirerProf();
+            break;
+        case "AjouterProf":
+            $adminController->AjouterProf();
             break;
 
+        case "RetirerEtu":
+            $adminController->RetirerEtu();
+            break;
+        case "AjouterEtu":
+            $adminController->AjouterEtu();
+            break;
+
+        case "filterGrille":
+            $adminController->filter();
+            break;
+            
         case "parametre":
             $userController->param();
             break;

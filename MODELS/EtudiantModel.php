@@ -1,0 +1,29 @@
+<?php
+    class CModelStudent
+    {
+        private PDO $m_pdo;
+
+        public function __construct(PDO $pdo)
+        {
+            $this->m_pdo = $pdo;
+        }
+
+        public function GetAllEtudiants($search)
+        {
+            $stmt = $this->m_pdo->query("SELECT * FROM etudiantsbut2ou3 WHERE nom LIKE '%$search%' ORDER BY nom ASC");
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        public function DeleteEtudiant($id)
+        {
+            $stmt = $this->m_pdo->prepare("DELETE FROM etudiantsbut2ou3 WHERE IdEtudiant = ?");
+            return $stmt->execute([$id]);
+        }
+
+        public function AddEtudiant($nom,$prenom,$mail)
+        {
+            $stmt = $this->m_pdo->prepare("INSERT INTO etudiantsbut2ou3 (nom,prenom,mail) VALUES (?,?,?)");
+            return $stmt->execute([$nom,$prenom,$mail]);
+        }
+    }
+?>
