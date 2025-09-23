@@ -53,16 +53,19 @@
                 $IdSecondEnseignant = NULL;
             $IdEtudiant = $this->getStudentByName($data['nomEtudiant'], $data['prenomEtudiant']);
 
+            $date = date_parse($data['date_h']);
+            $anneeDebut = $date['year'];
             //préparation requête
-            $stmt = $this->m_pdo->prepare("INSERT INTO EvalStage (`presenceMaitreStageApp`, `confidentiel`, `date_h`, `IdSalle`, `IdEnseignantTuteur`, `IdSecondEnseignant`, `IdEtudiant`, `Statut` ) VALUES (?, ?, ?, ?, ?, ?, ?,'SAISIE');");
+            $stmt = $this->m_pdo->prepare("INSERT INTO EvalStage ('presenceMaitreStageApp', 'confidentiel', 'date_h', 'IdSalle', 'IdEnseignantTuteur', 'IdSecondEnseignant', 'IdEtudiant', 'anneeDebut', 'Statut' ) VALUES (? ,? , ? ,? ,? , ?,  ?, ?, ?,'SAISIE');");
             //binding des paramètres de la requête                        
             $stmt->bindParam(1, $data['presenceMaitreStageApp']);
             $stmt->bindParam(2, $data['confidentiel']);
             $stmt->bindParam(3, $data['date_h']);
             $stmt->bindParam(4, $data['IdSalle']);
-            $stmt->bindParam(5, $data['IdEnseignantTuteur']);
-            $stmt->bindParam(6, $data['IdSecondEnseignant']);
-            $stmt->bindParam(7, $data['IdEtudiant']);
+            $stmt->bindParam(5, $IdEnseignantTuteur);
+            $stmt->bindParam(6, $IdSecondEnseignant);
+            $stmt->bindParam(7, $IdEtudiant);
+            $stmt->bindParam(8, $anneeDebut);
             //exécution de la requête
             $stmt->execute();
         }
@@ -80,13 +83,16 @@
             $IdEnseignant = $this->getTeacherByName($data['nomEnseignant'], $data['prenomEnseignant']);
             $IdEtudiant = $this->getStudentByName($data['nomEtudiant'], $data['prenomEtudiant']);
 
+            $date = date_parse($data['date_h']);
+            $anneeDebut = $date['year'];
             //préparation requête
-            $stmt = $this->m_pdo->prepare("INSERT INTO EvalAnglais (`dateS`, `IdSalle`, `IdEnseignant`, `IdEtudiant`, `Statut` ) VALUES (?, ?, ?, ?, 'SAISIE');");
+            $stmt = $this->m_pdo->prepare("INSERT INTO EvalAnglais ('dateS', 'IdSalle', 'IdEnseignant', 'IdEtudiant', 'anneeDebut', 'Statut' ) VALUES ( ?, ?, ?, ?, ?, ?, 'SAISIE');");
             //binding des paramètres de la requête                        
             $stmt->bindParam(1, $data['dateS']);
             $stmt->bindParam(2, $data['IdSalle']);
             $stmt->bindParam(3, $IdEnseignant);
             $stmt->bindParam(4, $IdEtudiant);
+            $stmt->bindParam(5, $anneeDebut);
             //exécution de la requête
             $stmt->execute();
         }
@@ -99,7 +105,7 @@
                 $data = htmlspecialchars($_POST["IdEvalStage"]);
             }
             //préparation requête
-            $stmt = $this->m_pdo->prepare("DELETE FROM `evalstage` WHERE `evalstage`.`IdEvalStage` = ?");
+            $stmt = $this->m_pdo->prepare("DELETE FROM EvalStage WHERE 'EvalStage'.'IdEvalStage' = ?");
             //binding des paramètres de la requête                        
             $stmt->bindParam(1, $data);
             //exécution de la requête
@@ -114,7 +120,7 @@
                 $data = htmlspecialchars($_POST["IdEvalAnglais"]);
             }
             //préparation requête
-            $stmt = $this->m_pdo->prepare("DELETE FROM `evalanglais` WHERE `evalanglais`.`IdEvalAnglais` = ?");
+            $stmt = $this->m_pdo->prepare("DELETE FROM EvalAnglais WHERE 'EvalAnglais'.'IdEvalAnglais' = ?");
             //binding des paramètres de la requête                        
             $stmt->bindParam(1, $data);
             //exécution de la requête
@@ -130,8 +136,7 @@
                         "date_h" => htmlspecialchars($_POST["date_h"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
                         'nomEnseignantTuteur'=>htmlspecialchars($_POST["nomEnseignantTuteur"]), 'prenomEnseignantTuteur'=>htmlspecialchars($_POST["prenomEnseignantTuteur"]),
                         'nomEtudiant'=>htmlspecialchars($_POST["nomEtudiant"]), 'prenomEtudiant'=>htmlspecialchars($_POST["prenomEtudiant"]),
-                        'nomSecondEnseignant'=>htmlspecialchars($_POST["nomSecondEnseignant"] ?? NULL), 'prenomSecondEnseignant'=>htmlspecialchars($_POST["prenomSecondEnseignant"] ?? NULL),
-                        'Statut'=>htmlspecialchars($_POST["Statut"])];
+                        'nomSecondEnseignant'=>htmlspecialchars($_POST["nomSecondEnseignant"] ?? NULL), 'prenomSecondEnseignant'=>htmlspecialchars($_POST["prenomSecondEnseignant"] ?? NULL)];
             }
             $IdEnseignantTuteur = $this->getTeacherByName($data['nomEnseignantTuteur'], $data['prenomEnseignantTuteur']);
             if ($data['nomSecondEnseignant']!=NULL && $data['prenomSecondEnseignant']!=NULL)
@@ -140,7 +145,7 @@
                 $IdSecondEnseignant = NULL;
             $IdEtudiant = $this->getStudentByName($data['nomEtudiant'], $data['prenomEtudiant']);
             //préparation requête
-            $stmt = $this->m_pdo->prepare("UPDATE EvalStage SET `presenceMaitreStageApp`=?, `confidentiel`=?, `date_h`=?, `IdSalle`=?, `IdEnseignantTuteur`=?, `IdSecondEnseginant`=?, `IdEtudiant`=?, `Statut`=? WHERE `IdEvalStage` = ?");
+            $stmt = $this->m_pdo->prepare("UPDATE EvalStage SET 'presenceMaitreStageApp'=?, 'confidentiel'=?, 'date_h'=?, 'IdSalle'=?, 'IdEnseignantTuteur'=?, 'IdSecondEnseignant'= ?, 'IdEtudiant'= ? WHERE 'IdEvalStage' = ?");
             //binding des paramètres de la requête                        
             $stmt->bindParam(1, $data["presenceMaitreStageApp"]);
             $stmt->bindParam(2, $data["confidentiel"]);
@@ -149,8 +154,7 @@
             $stmt->bindParam(5, $data["IdEnseignantTuteur"]);
             $stmt->bindParam(6, $data["IdSecondEnseignant"]);
             $stmt->bindParam(7, $data["IdEtudiant"]);
-            $stmt->bindParam(8, $data["Statut"]);
-            $stmt->bindParam(9, $data["IdEvalStage"]);
+            $stmt->bindParam(8, $data["IdEvalStage"]);
             //exécution de la requête
             $stmt->execute();
         }
@@ -162,20 +166,18 @@
             {
                 $data = ["IdEvalAnglais"=>htmlspecialchars($_POST["IdEvalAnglais"]), "dateS" => htmlspecialchars($_POST["dateS"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
                         'nomEnseignant'=>htmlspecialchars($_POST["nomEnseignant"]), 'prenomEnseignant'=>htmlspecialchars($_POST["prenomEnseignant"]),
-                        'nomEtudiant'=>htmlspecialchars($_POST["nomEtudiant"]), 'prenomEtudiant'=>htmlspecialchars($_POST["prenomEtudiant"]),
-                        'Statut'=>htmlspecialchars($_POST["Statut"])];
+                        'nomEtudiant'=>htmlspecialchars($_POST["nomEtudiant"]), 'prenomEtudiant'=>htmlspecialchars($_POST["prenomEtudiant"])];
             }
+            $IdEnseignant = $this->getTeacherByName($data['nomEnseignant'], $data['prenomEnseignant']);
+            $IdEtudiant = $this->getStudentByName($data['nomEtudiant'], $data['prenomEtudiant']);
             //préparation requête
-            $stmt = $this->m_pdo->prepare("UPDATE EvalAnglais SET `dateS`=?, `IdSalle`=?, `nomEnseignant`=?, `prenomEnseignant`=?, `nomEtudiant`=?, `prenomEtudiant`=?, `Statut`=? WHERE `IdEvalAnglais` = ?");
+            $stmt = $this->m_pdo->prepare("UPDATE EvalAnglais SET 'dateS' = ?, 'IdSalle' = ?,  'IdEnseignant' = ?, 'IdEtudiant' = ? WHERE 'IdEvalAnglais' = ?");
             //binding des paramètres de la requête
             $stmt->bindParam(1, $data["dateS"]);
             $stmt->bindParam(2, $data["IdSalle"]);
-            $stmt->bindParam(3, $data["nomEnseignant"]);
-            $stmt->bindParam(4, $data["prenomEnseignant"]);
-            $stmt->bindParam(5, $data["nomEtudiant"]);
-            $stmt->bindParam(6, $data["prenomEtudiant"]);
-            $stmt->bindParam(7, $data["Statut"]);
-            $stmt->bindParam(8, $data["IdEvalAnglais"]);
+            $stmt->bindParam(3, $IdEnseignant);
+            $stmt->bindParam(3, $IdEtudiant);
+            $stmt->bindParam(5, $data["IdEvalAnglais"]);
             //exécution de la requête
             $stmt->execute();
         }
