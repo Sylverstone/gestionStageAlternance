@@ -1,29 +1,4 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Supprimer un prof</title>
-        <link rel="stylesheet" href="VIEWS\CSS\stylesAjouterEtudiant.css">
-        <link rel="stylesheet" href="VIEWS/CSS/nav.css">
-        <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
-    </head>
-    <body>
 
-    <header>
-        <?php $nav = true ?>
-        <?php include __DIR__ . "/../Template/nav.php" ?>
-    </header>
-
-        <form method="POST" action="index.php?action=RetirerProf">
-                    <input type="text" name="nom" required placeholder="nom de l'enseignant"><br>
-                    <input type="text" name="prenom" required placeholder="prenom de l'enseignant"><br>
-                    <input type="mail" name="mail" required placeholder="mail de l'enseignant"><br>
-                <button type="submit">Ajouter</button>
-            </form>
-
-    </body>
-</html> -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -42,6 +17,18 @@
         <?php include __DIR__ . "/../Template/nav.php" ?>
     </header>
 
+    <?php
+        switch($errorCode)
+        {
+            case errorCode::UnknowError:
+                error("Une erreur inconnu a eu lieu !");
+                break;
+            
+            case errorCode::CannotDeleteTeacher:
+                error("Vous ne pouvez pas supprimer ce professeur.");
+                break;
+        } 
+    ?>  
     <main>
         <div>
             <h2>Ajouter un enseignant</h2>

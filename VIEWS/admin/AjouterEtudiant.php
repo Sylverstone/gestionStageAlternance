@@ -18,11 +18,10 @@
     <main>
         <div>
             <h2>Ajouter un étudiant</h2>
-        
-            <form method="POST" action="index.php?action=RetirerEtu">
-                    <input type="text" name="nom" required placeholder="Nom de l'étudiant"><br><br>
-                    <input type="text" name="prenom" required placeholder="Prenom de l'étudiant"><br><br>
-                    <input type="mail" name="mail" required placeholder="Mail de l'étudiant"><br><br>
+            <form method="POST">
+                <input type="text" name="nom" required placeholder="Nom de l'étudiant"><br><br>
+                <input type="text" name="prenom" required placeholder="Prenom de l'étudiant"><br><br>
+                <input type="mail" name="mail" required placeholder="Mail de l'étudiant"><br><br>
                 <button type="submit">Ajouter</button>
             </form>
         </div>

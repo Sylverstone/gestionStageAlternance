@@ -34,7 +34,6 @@
                 $ExpiredSoutenances = $this->m_model->GetPastSoutenanceTeacher($filter,$_SESSION["mail"] ?? "mail");
                 include __DIR__ . "/../VIEWS/users/index.php";
             }
-                
             else
                 header("Location: /");
         }

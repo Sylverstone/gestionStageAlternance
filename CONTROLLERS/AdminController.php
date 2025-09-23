@@ -101,12 +101,8 @@
 
         public function RetirerProf()
         {
-            if (!empty($_POST['nom']) && !empty($_POST['prenom']) && !empty($_POST['mail']))
-            {
-                $this->m_model->AddEnseignant($_POST['nom'],$_POST['prenom'],$_POST['mail']);
-                header("Location: index.php?action=RetirerProf");
-            }
-            elseif(canAccessAdmin())
+
+            if(canAccessAdmin())
             {
                 if (isset($_GET["id"]))
                 {
@@ -116,9 +112,10 @@
                     } catch (PDOException $e) {
                         $errorCode = errorCode::UnknowError;
 
-                        if($e->getCode() == 22000)
+                        if($e->getCode() == errorCode::IntegrityViolation->value)
                             $errorCode = errorCode::CannotDeleteTeacher;
-
+                        
+                        error_log($e->getCode());
                         header("Location:?action=RetirerProf&errorCode=".$errorCode->value);
                         exit;
                     }
@@ -126,11 +123,9 @@
                 }
                 else
                 {
-                    if (empty($_GET['search']))
-                        $search="";
-                    else
-                        $search = $_GET['search'];
+                    $search = empty($_GET["search"]) ? "" : $_GET["search"];
                     $profs = $this->m_model->GetAllEnseignants($search);
+                    $errorCode = errorCode::from((int)($_GET["errorCode"] ?? 0)) ?? errorCode::NoError;
                     include __DIR__ . "/../VIEWS/admin/retirer_prof.php";
                 }
             }
@@ -144,6 +139,21 @@
         {
             if(canAccessAdmin())
             {
+
+                if($_SERVER["REQUEST_METHOD"] === "POST")
+                {
+                    if (!empty($_POST['nom']) && !empty($_POST['prenom']) && !empty($_POST['mail']))
+                    {
+                        $this->m_model->AddEnseignant($_POST['nom'],$_POST['prenom'],$_POST['mail']);
+                        header("Location: index.php?action=RetirerProf");
+                        exit;
+                    }
+                    
+                    header("Location:/");
+                    exit;
+                    
+                }
+                //Affichage
                 include __DIR__ . "/../VIEWS/admin/ajouter_prof.php";
             }
             else
@@ -154,25 +164,33 @@
 
         public function RetirerEtu()
         {
-            if (!empty($_POST['nom']) && !empty($_POST['prenom']) && !empty($_POST['mail']))
-            {
-                $this->m_etuModel->AddEtudiant($_POST['nom'],$_POST['prenom'],$_POST['mail']);
-                header("Location: index.php?action=RetirerEtu");
-            }
-            elseif(canAccessAdmin())
+            if(canAccessAdmin())
             {
                 if (isset($_GET["id"]))
                 {
-                    $this->m_etuModel->DeleteEtudiant($_GET["id"]);
-                    header("Location: index.php?action=RetirerEtu");
+                    try
+                    {
+                        $this->m_etuModel->DeleteEtudiant($_GET["id"]);
+                        header("Location: index.php?action=RetirerEtu");
+                        exit;
+                    }
+                    catch(PDOException $e)
+                    {
+                        $errorCode = errorCode::UnknowError;
+
+                        if($e->getCode() == errorCode::IntegrityViolation->value)
+                            $errorCode = errorCode::CannotDeleteTeacher;      
+
+                        header("Location:?action=RetirerEtu&errorCode=".$errorCode->value);
+                        exit;                    
+                    }
                 }
                 else
                 {
-                    if (empty($_GET['search']))
-                        $search="";
-                    else
-                        $search = $_GET['search'];
+                    $search = empty($_GET["search"]) ? "" : $_GET["search"];
                     $etus = $this->m_etuModel->GetAllEtudiants($search);
+                    $errorCode = errorCode::from((int)($_GET["errorCode"] ?? 0)) ?? errorCode::NoError;
+
                     include __DIR__ . "/../VIEWS/admin/SupprimerEtudiant.php";
                 }
             }
@@ -186,6 +204,18 @@
         {
             if(canAccessAdmin())
             {
+                if($_SERVER["REQUEST_METHOD"] == "POST")
+                {
+                    if (!empty($_POST['nom']) && !empty($_POST['prenom']) && !empty($_POST['mail']))
+                    {
+                        $this->m_etuModel->AddEtudiant($_POST['nom'],$_POST['prenom'],$_POST['mail']);
+                        header("Location: ?action=RetirerEtu");
+                        exit;
+                    }
+                    header("Location:/");
+                    exit;
+                }
+                //Affichage
                 include __DIR__ . "/../VIEWS/admin/AjouterEtudiant.php";
             }
             else
