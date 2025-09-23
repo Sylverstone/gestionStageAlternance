@@ -5,14 +5,18 @@
     require_once __DIR__ . "/../Utils/errorCode.php";
     require_once __DIR__ . "/../Utils/Status.php";
     require_once "./Utils/admin.php";
+    require_once __DIR__ . "/ControllerDefenseScheduling.php";
 
     class CAdminController
     {
         private CModelTeacher $m_model;
 
+        private CControllerDefense $m_scheduling;
+
         public function __construct(PDO $pdo)
         {
             $this->m_model = new CModelTeacher($pdo);
+            $this->m_scheduling = new CControllerDefense($pdo);
         }
 
         public function AdminIndex()
@@ -25,17 +29,53 @@
 
         public function ajout()
         {
-            include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
+            if(canAccessAdmin())
+            {
+                if($_SERVER["REQUEST_METHOD"] == "POST")
+                {
+                    $this->m_scheduling->planNewDefense();
+                }
+                else
+                {
+                    include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
+                }
+            }                
+            else
+                header("Location:/");
         }
 
         public function modifier()
         {
-            include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenance.php";
+            if(canAccessAdmin())
+            {
+                if($_SERVER["REQUEST_METHOD"] == "POST")
+                {
+                    $this->m_scheduling->updatePlannedDefense();
+                }
+                else
+                {
+                    include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenance.php";
+                }
+            }                
+            else
+                header("Location:/");
         }
 
         public function supprimer()
         {
-            include __DIR__ . "/../VIEWS/admin/planificationSoutenances/supprimerSoutenance.php";
+            if(canAccessAdmin())
+            {
+                if($_SERVER["REQUEST_METHOD"] == "POST")
+                {
+                    $this->m_scheduling->deletePlannedDefense();
+                }
+                else
+                {
+                    include __DIR__ . "/../VIEWS/admin/planificationSoutenances/supprimerSoutenance.php";
+                }
+            }                
+            else
+                header("Location:/");
         }
 
         public function Switch()
@@ -82,7 +122,15 @@
         }
 
         public function planifierSoutenances() {
-            include __DIR__ . "/../VIEWS/admin/planificationSoutenances/planifierSoutenances.php";
+            if(canAccessAdmin())
+            {
+                include __DIR__ . "/../VIEWS/admin/planificationSoutenances/planifierSoutenances.php";
+            }
+            else
+            {
+
+            }
+            
         }
     }
 ?>

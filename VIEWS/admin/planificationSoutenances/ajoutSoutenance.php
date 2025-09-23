@@ -15,7 +15,8 @@
     <main>
         <div id="title">Ajouter une soutenance de stage</div>
         <div id="formdiv">
-            <form action="???.php" method="post">
+            ?action=ajout
+            <form method="post">
                 <table>
                     <tr>
                     <!--Etudiant-->

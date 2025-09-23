@@ -86,6 +86,7 @@
             
         case "planifierSoutenances":
             $adminController->planifierSoutenances();
+            break;
 
         default :
             if($_SESSION["mode"] == "Admin")
