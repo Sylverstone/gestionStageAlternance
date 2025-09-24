@@ -1,56 +1,27 @@
 /*navbar*/
-header {
-    position: sticky;
-    top: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: black;
-      padding: 20px 20px;
-      color: #4be852;
-    }
-    
-    .home-icone {
-      width: 45px;
-      height: auto;
-    }
-    
-    .home-icone:hover {
-      transform: scale(1.09);
-    }
-    
-    .prof-name {
-      font-weight: bold;
-      font-size: xx-large;
-      display: flex;
-      align-items: center;
-    }
-
-    
+   
   /*body*/
 
   body {
+    display: flex;
+    flex-direction: column;
     font-family: Arial, Helvetica, sans-serif;
     margin: 0;
     background-color: black;
-    background-image: url("../images/Fond.jpg");
-    background-size: cover;
+    background-image: url("../Images/Fond.webp");
     background-repeat: no-repeat;
   }
 
   main {
-    margin: 0;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    -ms-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
+    margin: 10em;
+    align-self: center;
     color: #4be852;
     background-color: black;
     box-shadow: 1px 1px 50px 100px black;
     text-align: center;
   
-    div{
+    div
+    {
         padding: 50px;
         border-style: solid;
         border-color: #4be852;
@@ -67,7 +38,7 @@ header {
         position: relative;
     }
 
-    input {
+    input, button {
         background-color: black;
         color: #4cb351;
         padding: 10px;
@@ -76,7 +47,6 @@ header {
         border-color: #4be852;
 
     }
-
 
 }
   

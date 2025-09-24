@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page de Connection</title>
     <link rel="stylesheet" href="/VIEWS/CSS/login.css">
+    <link rel="stylesheet" href="/VIEWS/CSS/shared.css">
 </head>
 <body>
     

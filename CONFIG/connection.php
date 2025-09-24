@@ -21,7 +21,7 @@ class DB
         }
         catch(PDOException $e)
         {
-            die();
+            echo $e;
         }
     }
 }
@@ -38,6 +38,6 @@ function getPDO() {
             PDO::ATTR_PERSISTENT => true]);
             return $PDO;
 
+
 }
 
-?>

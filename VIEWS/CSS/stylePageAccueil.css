@@ -185,22 +185,17 @@ input[type=submit]{
 
 
 
-
-
-.home-icone {
-  width: 45px;
-  height: auto;
-  align-items: left;
+.noSoutenance
+{
+  text-align: center;
+  color: #1e2a38;
+  font-size: medium;
+  font-weight: 900;
 }
 
-.home-icone:hover {
-  transform: scale(1.5);
-}
-
-.prof-name {
-  float:right;
-  font-weight: bold;
-  font-size: xx-large;
+.border-bottom
+{
+  border-bottom: 1px solid black;
 }
 
 .mini-link{

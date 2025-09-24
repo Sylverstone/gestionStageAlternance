@@ -21,7 +21,19 @@
         public function index() 
         {
             if(canAccessUser())
+            {
+                $filter = $_GET["filter"] ?? "d_date";
+                
+                if($filter != "d_date")
+                {
+                    $arrangement = $_GET["arr"] ?? "";
+                    $filter = $arrangement . $filter;
+                }
+
+                $soutenances = $this->m_model->GetNextSoutenanceTeacher($filter,$_SESSION["mail"] ?? "mail");
+                $ExpiredSoutenances = $this->m_model->GetPastSoutenanceTeacher($filter,$_SESSION["mail"] ?? "mail");
                 include __DIR__ . "/../VIEWS/users/index.php";
+            }
             else
                 header("Location: /");
         }

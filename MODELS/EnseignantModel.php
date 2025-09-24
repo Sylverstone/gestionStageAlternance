@@ -14,7 +14,7 @@
         {
             return $str == "" ? "1" : $str;
         }
-        public function GetGrilleOfProf(string $filter, array $post)
+        public function GetGrilleTeachers(string $filter, array $post)
         {
             $stmt = $this->m_pdo->prepare("call GetGrilleOfProf(?)");
             $stmt->execute([$filter]);
@@ -133,6 +133,26 @@
             return $stmt->fetch(PDO::FETCH_ASSOC);
         }
 
+        public function GetNextSoutenanceTeacher(string $filter, string $mail)
+        {
+            $stmt = $this->m_pdo->prepare("CALL GetNextSoutenanceTeacher(?,?)");
+            $stmt->execute([$filter,$mail]);
+
+            $stmt = $this->m_pdo->query("SELECT * FROM tmpSoutenance");
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        public function GetPastSoutenanceTeacher(string $filter, string $mail)
+        {
+            $stmt = $this->m_pdo->prepare("CALL GetPastSoutenanceTeacher(?,?)");
+            $stmt->execute([$filter,$mail]);
+
+            $stmt = $this->m_pdo->query("SELECT * FROM tmpPSoutenance");
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
         public function GetInformation(string $mail, string $mdp,bool $inEnseignantTable = true) : array | bool 
         {
             $stmt = $this->m_pdo->prepare("CALL GetInformation(:mail,:mdp,:bool)");
@@ -147,6 +167,38 @@
             return $stmt->fetch(PDO::FETCH_ASSOC);            
         }
 
+        public function GetAllEnseignants($search)
+        {
+            $stmt = $this->m_pdo->query("SELECT * FROM enseignants WHERE nom LIKE '%$search%' ORDER BY nom ASC");
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        public function DeleteEnseignant($id)
+        {
+                $stmt = $this->m_pdo->prepare("DELETE FROM enseignants WHERE IdEnseignant = ?");
+                return $stmt->execute([$id]);
+        }
+
+        public function AddEnseignant($nom,$prenom,$mail)
+        {
+            $mdp = $prenom[0];
+            $i = 0;
+            for ($j = 0;$j<8;$j++)
+            {
+                while ($nom[$i]==" " || $nom[$i]=="-")
+                    $i++;
+                $mdp = $mdp . $nom[$i];
+                $i++;
+            }
+            $mdp = $mdp . rand(0,100);
+            $mdp = password_hash($mdp, PASSWORD_DEFAULT);
+
+
+            $stmt = $this->m_pdo->prepare("INSERT INTO enseignants (nom,prenom,mail,mdp) VALUES (?,?,?,?)");
+            return $stmt->execute([$nom,$prenom,$mail,$mdp]);
+
+        }
+        
         public function ChangeMDP(string $mail, Status $status, string $newMDP)
         {
             switch ($status)
@@ -194,6 +246,7 @@
                     error_log("Status inconnu");
                     break;
             }
+
         }
     }
 ?>
