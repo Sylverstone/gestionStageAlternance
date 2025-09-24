@@ -41,11 +41,20 @@
 
 
     <form method="get" action="">
-        <label for="ra">Remonté automatique</label>
-        <input type="radio" id="ra" value="ra" name="ra">
+        <label>Remonté automatique</label>
+        <label class="switch">
+            <input type="radio" id="ra" value="ra" name="remonte">
+            <span class="slider round"></span>
+          </label>
         <br><br>
-        <label for="rp">Remonté periodique</label>
-        <input type="radio" id="rp" value="rp" name="ra">
+        <label>Remonté periodique</label>
+        <label class="switch">
+            <input type="radio" id="rp" value="rp" name="remonte">
+            <span class="slider round"></span>
+          </label>
+          <br><br>
+          <input class="submit" type="submit" value="Confirmer">
+
     </form>
     
 </main>

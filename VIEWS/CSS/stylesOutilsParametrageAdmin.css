@@ -139,7 +139,14 @@ header {
     margin-right: 10px;
   }
 
-
+ .submit{
+  color: #4be852;
+  padding: 5px;
+  background-color: black;
+  border-style: solid;
+  border-color: #4be852;
+  border-radius: 5px;
+ }
 
 }
   
