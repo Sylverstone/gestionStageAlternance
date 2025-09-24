@@ -37,57 +37,66 @@ section {
     font-size: 35px;
 }
 
-label {
-    color: #2d8c32;
-}
-
-input {
-    color: #4be852;
-    background-color: #040d04;
-    border: none;
-    font-size: large;
-}
-
-input::placeholder {
-    text-decoration: underline;
-    color: #2d8c32;
-}
-
-form {
-    width: 85vw;
-}
-
-table {
-    width: 85vw;
-}
-tr {
-    height: 8vh;
-    border: 1px solid #4be852;
-    border-radius: 25px;
-    box-shadow: 0 0 10px #2d8c32;
-    background-color: #040d04;
-    background-clip: border-box;
-}
-
-td {
-    border-left: 1px solid #4be852;
-}
-td:first-child { /*on enlève la première bordure*/
-    border-left: none;
-}
-
-label {
-    text-decoration: underline;
-    color: #2d8c32;
-}
-
-#button {
+.form-grid {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 85vw;
+  }
+  
+  /* Une ligne entière, avec bordure et coins arrondis */
+  .row {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: #040d04;
+    border: 2px solid #4be852;
+    border-radius: 20px;
+    box-shadow: 0 0 10px #2d8c32;
+    flex-wrap: wrap; /* Pour le responsive */
+  }
+  
+  /* Chaque cellule (input) dans la ligne */
+  .cell {
+    flex: 1;
+    min-width: 150px;
+    border: 1px solid #2d8c32;
+    border-radius: 10px;
+    padding: 0.5rem;
+    background-color: #000000;
+  }
+  
+  /* Style des inputs */
+  input {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    color: #4be852;
+    font-size: large;
+    outline: none;
+  }
+  
+  input::placeholder {
+    color: #2d8c32;
+    text-decoration: underline;
+  }
+  
+  /* Bouton centré */
+  #button {
+    display: flex;
     justify-content: center;
-}
-
-#ajouter {
+    margin-top: 2rem;
+  }
+  
+  .form-grid label {
+    color: #2d8c32;
+    display: flex;
+    text-decoration: underline;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  #ajouter {
     text-decoration: underline;
     font-size: 30px;
     color: #4be852;
@@ -97,5 +106,4 @@ label {
     box-shadow: 0 0 10px #2d8c32;
     height: 5vh;
     width: 8vw;
-    margin-top: 50px;
-}
+  }
