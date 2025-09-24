@@ -16,7 +16,7 @@
     <main>
         <section>
             <div id="title">Ajouter une soutenance de stage</div>
-            <form method="post" class="form-grid">
+            <form method="POST" class="form-grid">
                 <div class="row">
                     <!-- Étudiant -->
                     <div class="cell">

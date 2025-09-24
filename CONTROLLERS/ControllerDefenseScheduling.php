@@ -28,15 +28,16 @@
             {
                 if (!empty($_POST["defenseType"])) {
                     $defenseType = htmlspecialchars($_POST["defenseType"]);
-                    if ($defenseType == "stage") {
+                    if ($defenseType == "stage") 
+                    {
                         $this->m_model->addStageDefense();
                     } else {
                         $this->m_model->addEnglishDefense();
                     }
-                    header("Location:?action=AjouterSoutenance");
+                    header("Location:?action=AjouterSoutenance&defenseType=$defenseType");
                     exit;
                 }
-                header("Location:/");
+                header("Location:/"); // ?
                 exit;
             }
             else
