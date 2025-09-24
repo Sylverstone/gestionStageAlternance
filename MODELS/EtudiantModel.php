@@ -25,5 +25,12 @@
             $stmt = $this->m_pdo->prepare("INSERT INTO etudiantsbut2ou3 (nom,prenom,mail) VALUES (?,?,?)");
             return $stmt->execute([$nom,$prenom,$mail]);
         }
+
+        public function GetGrille(int $id, string $mail)
+        {
+            $stmt = $this->m_pdo->prepare("CALL GetSoutenanceOfStudent(?, ?)");
+            $stmt->execute([$id,$mail]);
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
     }
 ?>

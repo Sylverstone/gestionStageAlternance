@@ -50,6 +50,16 @@
             exit;
         }
     }
+
+    if($action != "grille")
+    {
+        unset(
+            $_SESSION["action"],
+            $_SESSION["idType"],
+            $_SESSION["modification"],
+            $_SESSION["IdEtudiant"]
+        );
+    }
         
     switch($action)
     {
@@ -79,6 +89,18 @@
 
         case "AjouterProf":
             $adminController->AjouterProf();
+            break;
+
+        case "SoutenanceEtudiant":
+            $userController->soutenanceEleve();
+            break;
+
+        case "grille":
+            $userController->grille();
+            break;
+
+        case "fakepost":
+            $userController->fakepost();
             break;
 
         case "RetirerEtu":

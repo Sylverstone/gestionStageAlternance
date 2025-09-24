@@ -4,11 +4,11 @@
     class CModelDefenseScheduling
     {
         private PDO $m_pdo;
-
         public function __construct(PDO $pdo)
         {
             $this->m_pdo = $pdo;
         }
+
 
         public function getTeacherByName(string $nom, string $prenom) {
             //préparation requête
@@ -20,6 +20,14 @@
             $stmt->execute();
             //retour de la valeur
             return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
+        public function GetDefenses(string $filter)
+        {
+            $stmt = $this->m_pdo->prepare("CALL GetSoutenances(?)");
+            $stmt->execute([$filter]);
+            $stmt = $this->m_pdo->query("SELECT * FROM tmpSoutenances");
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);         
         }
 
         public function getStudentByName(string $nom, string $prenom) {

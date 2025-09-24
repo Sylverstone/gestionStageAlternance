@@ -3,6 +3,17 @@
     cursor: pointer;
 }
 
+.hover-text-white
+{
+    color: inherit;
+    transition: 100ms color ease;
+}
+
+.hover-text-white:hover
+{
+    color: white;
+}
+
 #error
 {
     color: rgb(255 0 0);
@@ -10,3 +21,40 @@
     font-size: 1.5rem;
     text-shadow: 1px 1px 8px black;
 }
+
+.fond-orange
+{
+  background-color: orange;
+}
+
+.fond-bleu
+{
+    background-color: rgb(107, 107, 233);
+}
+
+.fond-jaune
+{
+    background-color: rgb(243, 182, 113);
+}
+
+.fond-vert
+{
+    background-color: rgb(138, 218, 127);
+}
+
+/* Couleurs des cellules */
+.cell-lightgray { background-color: #f2f2f2; }
+.cell-yellow { background-color: #fffacc; }
+.cell-lightblue { background-color: #d9f1ff; }
+.cell-lightgreen { background-color: #e3ffe3; }
+.cell-lightred { background-color: #ffe3e3; }
+.cell-green { background-color: #c9f9c9; }
+.cell-blue { background-color: #a3c8ff; }
+.cell-orange { background-color: #ffd6a0; }
+
+/* Texte coloré */
+.text-red { color: #d9534f; font-weight: bold; }
+.text-blue { color: #0275d8; font-weight: bold; }
+.text-green { color: #5cb85c; font-weight: bold; }
+.text-orange { color: #f0ad4e; font-weight: bold; }
+.text-black { color: #333; font-weight: bold; }
