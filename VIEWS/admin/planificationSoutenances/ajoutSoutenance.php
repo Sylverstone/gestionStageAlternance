@@ -10,8 +10,8 @@
 </head>
 <body>
     <header>
-        <!--<?php $nav = true ?>
-        <?php include __DIR__ . "/../../Template/nav.php" ?>-->
+        <?php $nav = true ?>
+        <?php include __DIR__ . "/../../Template/nav.php" ?>
     </header>
     <main>
         <section>

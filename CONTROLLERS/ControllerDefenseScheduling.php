@@ -39,8 +39,17 @@
                 header("Location:/");
                 exit;
             }
-            
-            include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
+            else
+            {
+                if($_GET['defenseType'] == "stage")
+                {
+                     include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
+                }
+                else
+                {
+                    //include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
+                }
+            }            
         }
 
         public function deletePlannedDefense() {

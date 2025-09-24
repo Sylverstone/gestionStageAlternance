@@ -24,7 +24,7 @@ main {
 
 section {
     background-color: black;
-    box-shadow: 1px 1px 50px 100px black;
+    box-shadow: 1px 1px 50px 30px black;
 }
 
 #title {

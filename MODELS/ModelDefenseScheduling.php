@@ -65,9 +65,10 @@
                         ];
            
                 //préparation requête
+                //il faut que je mette l'id entreprise dans anneestage 
                 $stmt = $this->m_pdo->prepare("INSERT INTO evalstage ('presenceMaitreStageApp', 'confidentiel', 'date_h', 'IdSalle', 'IdEnseignantTuteur', 'IdSecondEnseignant', 'IdEtudiant', 'anneeDebut', 'Statut' )
                                                 VALUES (:presenceMaitreStageApp, :confidentiel, :date_h, :IdSalle, :IdEnseignantTuteur, :IdSecondEnseignant, :IdEtudiant, :anneeDebut, 'SAISIE');
-                                                
+                                            
                                                 INSERT INTO anneestage ('but3sinon2', 'IdEtudiant', 'alternanceBUT3', 'sujet', 'anneeDebut', 'nomMaitreStageApp')
                                                 VALUES (:but3sinon2, :IdEtudiant, :alternanceBUT3, :sujet, :anneeDébut, :nomMaitreStageApp);
                                                 
