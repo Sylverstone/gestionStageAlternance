@@ -1,59 +1,45 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../CSS/stylePageAnalyse.css">
+    <link rel="stylesheet" href="VIEWS/CSS/stylePageAnalyse.css">
+    <link rel="stylesheet" href="VIEWS/CSS/nav.css">
+    <link rel="stylesheet" href="VIEWS/CSS/shared.css">
+    <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
     <title>Page Paramètre</title>
 </head>
 <body>
     <header>
-        <a href="#"><img src="../Images/maison-verte.webp" alt="logo de maison" class="home-icone"></a>
-        <a href="#"><img src="../Images/tiensmaxenceliconquetuvoulaisenvert.png" alt="logo de maison" class="home-icone"></a>
-        <span class="prof-name">Nom du prof</span>
+        <?php $nav = true ?>
+        <?php include __DIR__ . "/../Template/nav.php"?>
     </header>
-
-    
 
     <div class="button">
         <form>
             <h2>Analyse des données</h2>
             <div class="top">
-                <button id="openBUT2">BUT2</button>
-                <button id="openBUT3">BUT3</button>
+                <button type="button" id="openBUT2">BUT2</button>
+                <button type="button" id="openBUT3">BUT3</button>
             </div>
-
-
-
-
 
             <!-- colorer les deux boutons en meme temps -->
             <!-- arrondir lees coins du tableau -->
-
-
-
-
             <div id="BUT2" class="BUT2">
                 <div class="content">
-                    <button id="openProfBUT2">Professeurs</button>
-                    <button id="openPromoBUT2">Promos</button>
-                    <button id="openStageBUT2">Lieux de stage</button>
+                    <button type="button" id="openProfBUT2">Professeurs</button>
+                    <button type="button" id="openPromoBUT2">Promos</button>
+                    <button type="button" id="openStageBUT2">Lieux de stage</button>
                 </div>
             </div>
-
-
-
-
 
             <div id="BUT3" class="BUT3">
                 <div class="content">
-                    <button id="openProfBUT3">Professeurs</button>
-                    <button id="openPromoBUT3">Promos</button>
-                    <button id="openStageBUT3">Lieux de stage</button>
+                    <button type="button" id="openProfBUT3">Professeurs</button>
+                    <button type="button" id="openPromoBUT3">Promos</button>
+                    <button type="button" id="openStageBUT3">Lieux de stage</button>
                 </div>
             </div>
-
-
 
             <div id="ProfBUT2" class="ProfBUT2">
                 <div class="content">
@@ -143,11 +129,6 @@
                     </table>
                 </div>
             </div>
-
-
-
-
-
 
             <div id="ProfBUT3" class="ProfBUT3">
                 <div class="content">

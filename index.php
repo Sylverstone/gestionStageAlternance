@@ -159,6 +159,10 @@
             $userController->param();
             break;
             
+        case "Analyse":
+            include __DIR__ . "/VIEWS/admin/analyse.php";
+            break;
+            
         default:
             if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();

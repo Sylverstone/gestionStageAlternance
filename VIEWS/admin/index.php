@@ -32,7 +32,7 @@
 
                 <aside>
                     <img src="VIEWS/Images/graphique.webp"> 
-                    <a href="">Analyser les résultats</a>
+                    <a href="?action=Analyse">Analyser les résultats</a>
                 </aside>
                 <aside>
                     <img src="VIEWS/Images/tableau.webp">
