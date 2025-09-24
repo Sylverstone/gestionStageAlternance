@@ -47,7 +47,7 @@
                 }
                 else
                 {
-                    //include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
+                    include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenanceAnglais.php";
                 }
             }            
         }
