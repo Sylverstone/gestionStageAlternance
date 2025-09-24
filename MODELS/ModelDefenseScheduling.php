@@ -38,7 +38,7 @@
         //ajouter une soutenance STAGE/PORTFOLIO
         public function addStageDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date_h']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignantTuteur"]) && !empty($_POST["prenomEnseignantTuteur"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
+            if (!empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date_h']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignantTuteur"]) && !empty($_POST["prenomEnseignantTuteur"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]) && !empty($_POST["nomMaitreStageApp"]) && !empty($_POST["nomEntreprise"]))
             {
                 if (htmlspecialchars($_POST['nomSecondEnseignant'])!=NULL && htmlspecialchars($_POST['prenomSecondEnseignant'])!=NULL)
                     $IdSecondEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomSecondEnseignant']), htmlspecialchars($_POST['prenomSecondEnseignant']));
@@ -50,11 +50,19 @@
                 $anneeDebut = $date['year'];
                 $data = ["presenceMaitreStageApp" => htmlspecialchars($_POST["presenceMaitreStageApp"]), "confidentiel" => htmlspecialchars($_POST["confidentiel"]),
                         "date_h" => htmlspecialchars($_POST["date_h"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
-                        "IdEnseignantTuteur" => $IdEnseignantTuteur, "IdSecondEnseignant" => $IdSecondEnseignant, 'IdEtudiant' => $IdEtudiant, 'anneeDebut' => $anneeDebut];
+                        "IdEnseignantTuteur" => $IdEnseignantTuteur, "IdSecondEnseignant" => $IdSecondEnseignant, 'IdEtudiant' => $IdEtudiant, 'anneeDebut' => $anneeDebut,
+                        "nomMaitreStageApp" => htmlspecialchars($_POST["nomMaitreStageApp"]), "nomEntreprise" => htmlspecialchars($_POST["nomEntreprise"])];
            
                 //préparation requête
                 $stmt = $this->m_pdo->prepare("INSERT INTO evalstage ('presenceMaitreStageApp', 'confidentiel', 'date_h', 'IdSalle', 'IdEnseignantTuteur', 'IdSecondEnseignant', 'IdEtudiant', 'anneeDebut', 'Statut' )
-                                                VALUES (:presenceMaitreStageApp, :confidentiel, :date_h, :IdSalle, :IdEnseignantTuteur, :IdSecondEnseignant, :IdEtudiant, :anneeDebut, 'SAISIE');");
+                                                VALUES (:presenceMaitreStageApp, :confidentiel, :date_h, :IdSalle, :IdEnseignantTuteur, :IdSecondEnseignant, :IdEtudiant, :anneeDebut, 'SAISIE');
+                                                
+                                                INSERT INTO anneestage ('but3sinon2', 'IdEtudiant', 'alternanceBUT3', 'sujet', 'anneeDebut', 'nomMaitreStageApp')
+                                                VALUES (:??, :IdEtudiant, :??, :??, :anneeDébut, :nomMaitreStageApp);
+                                                
+                                                INSERT INTO entreprises ('nom', 'villeE', 'codePostal')
+                                                VALUES (:??, :??, :??);"
+                                            );
                 //exécution de la requête
                 $stmt->execute($data);
             }

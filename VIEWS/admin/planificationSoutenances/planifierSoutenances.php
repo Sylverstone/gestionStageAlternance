@@ -15,11 +15,9 @@
     <main>
         <section>
             <div class="field-top">
-                <a href="?action=ajouterSoutenance">Ajouter des soutenances</a>
-                <a href="?action=supprimerSoutenance">Supprimer des soutenances</a>
-                <a href="?action=modifierSoutenance">Modifier des soutenances</a>
             </div>
         </section>
+        <button href="?action=AjoutSoutenance">Ajouter une soutenance</button>
     </main>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <?php
-
+    require_once "./Utils/admin.php";
     require_once "./MODELS/ModelDefenseScheduling.php";
 //Controller de planification des soutenances (ajout, modif, suppr)
     class CControllerDefense
@@ -12,6 +12,29 @@
             $this->m_model = new CModelDefenseScheduling($pdo);
         }
 
+        //passage d'un fichier à l'autre
+        public function schedulingDefense() {
+            if(canAccessAdmin())
+                include __DIR__ . "/../VIEWS/admin/planificationSoutenances/planifierSoutenances.php";
+            else
+                header("Location: /");
+        }
+
+        public function addDefense() {
+            if(canAccessAdmin())
+                include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
+            else
+                header("Location: /");
+        }
+
+        public function modifyDefense() {
+            if(canAccessAdmin())
+                include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenance.php";
+            else
+                header("Location: /");
+        }
+
+        //traitement des données
         public function planNewDefense() 
         {
 

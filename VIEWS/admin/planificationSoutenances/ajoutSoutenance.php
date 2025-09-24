@@ -16,7 +16,7 @@
     <main>
         <section>
             <div id="title">Ajouter une soutenance de stage</div>
-                <form method="post">
+                <form action="AjouterSoutenance" method="post">
                     <table>
                         <tr>
                         <!--Etudiant-->
