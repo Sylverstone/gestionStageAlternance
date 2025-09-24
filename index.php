@@ -93,12 +93,6 @@
         case "PlanifierSoutenances":
             $schedulingController->schedulingDefense();
             break;
-        case "AjoutSoutenance":
-            $schedulingController->addDefense();
-            break;
-        case "ModificationSoutenance":
-            $schedulingController->modifyDefense();
-            break;
 
         case "AjouterSoutenance":
             $schedulingController->planNewDefense();

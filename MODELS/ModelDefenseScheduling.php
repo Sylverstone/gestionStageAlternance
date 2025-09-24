@@ -38,7 +38,12 @@
         //ajouter une soutenance STAGE/PORTFOLIO
         public function addStageDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date_h']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignantTuteur"]) && !empty($_POST["prenomEnseignantTuteur"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]) && !empty($_POST["nomMaitreStageApp"]) && !empty($_POST["nomEntreprise"]))
+            if (!empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date']) && !empty($_POST['time'])
+                && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignantTuteur"]) && !empty($_POST["prenomEnseignantTuteur"])
+                && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]) && !empty($_POST["nomMaitreStageApp"])
+                && !empty($_POST["nomEntreprise"]) && !empty($_POST["villeE"]) && !empty($_POST["codePostal"])
+                && !empty($_POST["but2sinon3"]) && !empty($_POST["alternanceBUT3"]) && !empty($_POST["sujet"])
+                )
             {
                 if (htmlspecialchars($_POST['nomSecondEnseignant'])!=NULL && htmlspecialchars($_POST['prenomSecondEnseignant'])!=NULL)
                     $IdSecondEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomSecondEnseignant']), htmlspecialchars($_POST['prenomSecondEnseignant']));
@@ -46,22 +51,28 @@
                     $IdSecondEnseignant = NULL;
                 $IdEtudiant = $this->getStudentByName(htmlspecialchars($_POST['nomEtudiant']), htmlspecialchars($_POST['prenomEtudiant']));
                 $IdEnseignantTuteur = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignantTuteur']), htmlspecialchars($_POST['prenomEnseignantTuteur']));
-                $date = date_parse(htmlspecialchars($_POST['date_h']));
+                
+                $date_h = strtotime(htmlspecialchars($_POST["date"]) . ' ' . htmlspecialchars($_POST["heure"]));
+                $date = date_parse($date_h);
                 $anneeDebut = $date['year'];
+                
                 $data = ["presenceMaitreStageApp" => htmlspecialchars($_POST["presenceMaitreStageApp"]), "confidentiel" => htmlspecialchars($_POST["confidentiel"]),
-                        "date_h" => htmlspecialchars($_POST["date_h"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
+                        "date_h" => $date_h, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
                         "IdEnseignantTuteur" => $IdEnseignantTuteur, "IdSecondEnseignant" => $IdSecondEnseignant, 'IdEtudiant' => $IdEtudiant, 'anneeDebut' => $anneeDebut,
-                        "nomMaitreStageApp" => htmlspecialchars($_POST["nomMaitreStageApp"]), "nomEntreprise" => htmlspecialchars($_POST["nomEntreprise"])];
+                        "nomMaitreStageApp" => htmlspecialchars($_POST["nomMaitreStageApp"]), "nomEntreprise" => htmlspecialchars($_POST["nomEntreprise"]),
+                        "villeE" => htmlspecialchars($_POST["villeE"]), "codePostal" => htmlspecialchars($_POST["codePostal"]),
+                        "but3sinon2" => htmlspecialchars($_POST["but3sinon2"]), "alternanceBUT3" => htmlspecialchars($_POST["alternanceBUT3"]), "sujet" => htmlspecialchars($_POST["sujet"])
+                        ];
            
                 //préparation requête
                 $stmt = $this->m_pdo->prepare("INSERT INTO evalstage ('presenceMaitreStageApp', 'confidentiel', 'date_h', 'IdSalle', 'IdEnseignantTuteur', 'IdSecondEnseignant', 'IdEtudiant', 'anneeDebut', 'Statut' )
                                                 VALUES (:presenceMaitreStageApp, :confidentiel, :date_h, :IdSalle, :IdEnseignantTuteur, :IdSecondEnseignant, :IdEtudiant, :anneeDebut, 'SAISIE');
                                                 
                                                 INSERT INTO anneestage ('but3sinon2', 'IdEtudiant', 'alternanceBUT3', 'sujet', 'anneeDebut', 'nomMaitreStageApp')
-                                                VALUES (:??, :IdEtudiant, :??, :??, :anneeDébut, :nomMaitreStageApp);
+                                                VALUES (:but3sinon2, :IdEtudiant, :alternanceBUT3, :sujet, :anneeDébut, :nomMaitreStageApp);
                                                 
                                                 INSERT INTO entreprises ('nom', 'villeE', 'codePostal')
-                                                VALUES (:??, :??, :??);"
+                                                VALUES (:nomEntreprise, :villeE, :codePostal);"
                                             );
                 //exécution de la requête
                 $stmt->execute($data);

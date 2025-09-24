@@ -20,20 +20,6 @@
                 header("Location: /");
         }
 
-        public function addDefense() {
-            if(canAccessAdmin())
-                include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
-            else
-                header("Location: /");
-        }
-
-        public function modifyDefense() {
-            if(canAccessAdmin())
-                include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenance.php";
-            else
-                header("Location: /");
-        }
-
         //traitement des données
         public function planNewDefense() 
         {

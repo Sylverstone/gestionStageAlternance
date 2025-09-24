@@ -53,23 +53,32 @@ input::placeholder {
     color: #2d8c32;
 }
 
+form {
+    width: 85vw;
+}
+
 table {
     width: 85vw;
+}
+tr {
     height: 8vh;
     border: 1px solid #4be852;
-    border-collapse: separate;
-    border-spacing: 0;
     border-radius: 25px;
-    overflow: hidden;
     box-shadow: 0 0 10px #2d8c32;
+    background-color: #040d04;
+    background-clip: border-box;
 }
 
 td {
-    background-color: #040d04;
     border-left: 1px solid #4be852;
 }
 td:first-child { /*on enlève la première bordure*/
     border-left: none;
+}
+
+label {
+    text-decoration: underline;
+    color: #2d8c32;
 }
 
 #button {

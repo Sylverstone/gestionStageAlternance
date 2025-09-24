@@ -17,7 +17,7 @@
             <div class="field-top">
             </div>
         </section>
-        <button href="?action=AjoutSoutenance">Ajouter une soutenance</button>
+        <a href="?action=AjouterSoutenance">Ajouter une soutenance</a>
     </main>
 </body>
 </html>
