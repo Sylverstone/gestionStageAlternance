@@ -24,8 +24,10 @@
                     } else {
                         $this->m_model->addEnglishDefense();
                     }
-    
+                    header("Location:?action=AjouterSoutenance");
+                    exit;
                 }
+                header("Location:/");
                 exit;
             }
             
@@ -42,7 +44,11 @@
                     } else {
                         $this->m_model->removeEnglishDefense();
                     }
+
+                    header("Location: ?action=SupprimerSoutenance");
+                    exit;
                 }
+                header("Location:/");
                 exit;
             }
             
@@ -59,7 +65,11 @@
                     } else {
                         $this->m_model->modifyEnglishDefense();
                     }
+
+                    header("Location:?action=ModifierSoutenance");
+                    exit;
                 }
+                header("Location:/");
                 exit;
             }
             

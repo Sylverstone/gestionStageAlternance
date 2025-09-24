@@ -30,7 +30,7 @@
 
     $userController = new CUserController($pdo);
     $adminController = new CAdminController($pdo);
-    $schedulingController = new CControllerDefenseScheduling($pdo);
+    $schedulingController = new CControllerDefense($pdo);
     
     $action = $_GET["action"] ?? "";
 
@@ -50,7 +50,6 @@
         }
     }
         
-
     switch($action)
     {
         case "Soutenances":
@@ -91,9 +90,11 @@
         case "AjouterSoutenance":
             $schedulingController->planNewDefense();
             break;
+
         case "ModifierSoutenance":
             $schedulingController->updatePlannedDefense();
             break;
+
         case "SupprimerSoutenance":
             $schedulingController->deletePlannedDefense();
             break;
