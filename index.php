@@ -13,7 +13,7 @@
     require_once "./Utils/Status.php";
     require_once "./CONTROLLERS/ControllerDefenseScheduling.php";
     require_once "./CONTROLLERS/SalleController.php";
-    
+
     try
     {
         $start = time();
@@ -35,7 +35,6 @@
     $SalleController = new CSalleController($pdo);
 
     $action = $_GET["action"] ?? "";
-
 
     if(!session_is_valid() && $action != "login")
     {
@@ -76,11 +75,13 @@
         case 'SupprimerSalle':
             $SalleController->delete($_GET['id']);
 
-        /******** */
+        /*********/
 
         case "Soutenances":
             $adminController->Soutenances();
             break;
+
+        /**Login/Logout */
 
         case "login":
             $userController->login();
@@ -91,13 +92,15 @@
             session_destroy();
             header("Location: ?action=login");
             break;
+
+        /*************** */
             
         case "Switch":
             $adminController->Switch();
             break;
 
+        /*Gestion étudiant/professeur*/
 
-        /*Ajout/Supression prof; Ajout/Supression Etudiant*/
         case "RetirerProf":
             $adminController->RetirerProf();
             break;
@@ -105,6 +108,16 @@
         case "AjouterProf":
             $adminController->AjouterProf();
             break;
+
+        case "RetirerEtu":
+            $adminController->RetirerEtu();
+            break;
+            
+        case "AjouterEtu":
+            $adminController->AjouterEtu();
+            break;
+
+        /******************************/
 
         case "SoutenanceEtudiant":
             $userController->soutenanceEleve();
@@ -118,15 +131,8 @@
             $userController->fakepost();
             break;
 
-        case "RetirerEtu":
-            $adminController->RetirerEtu();
-            break;
-            
-        case "AjouterEtu":
-            $adminController->AjouterEtu();
-            break;
+        /**Panification soutenances*/ 
 
-    // Panification soutenances
         case "PlanifierSoutenances":
             $schedulingController->schedulingDefense();
             break;
@@ -142,7 +148,8 @@
         case "SupprimerSoutenance":
             $schedulingController->deletePlannedDefense();
             break;
-//////////////////////////////////
+
+        /************************* */
 
         case "filterGrille":
             $adminController->filter();
@@ -152,8 +159,7 @@
             $userController->param();
             break;
             
-
-        default :
+        default:
             if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();
             else
