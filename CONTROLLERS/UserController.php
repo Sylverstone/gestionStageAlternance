@@ -213,5 +213,21 @@
             }
             
         }
+
+        public function afficherGrilles($id)
+        {
+            switch ($id)
+            {
+                case 1:
+                    include __DIR__ . "/../VIEWS/users/Page_C_Grilles/noteStage.php";
+                    break;
+                case 2:
+                include __DIR__ . "/../VIEWS/users/Page_C_Grilles/portfolio.php";
+                break;
+                default:
+                    $this->index();
+            }
+            
+        }
     }
 ?>

@@ -1,0 +1,213 @@
+body {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    margin: 0;
+    padding: 0;
+    background-color: #fff;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 2.2rem;
+  font-weight: bold;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e2a38;
+  padding: 20px 20px;
+  color: white;
+}
+
+.home-icone {
+  width: 45px;
+  height: auto;
+}
+
+.home-icone:hover {
+  transform: scale(1.09);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.prof-name {
+  font-weight: bold;
+  font-size: xx-large;
+}
+
+.container {
+    width: 800px;
+    margin: 20px auto;
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+    margin-bottom: 20px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.label {
+    display: inline-block;
+    width: 150px;
+    font-weight: bold;
+}
+
+.input-field {
+    flex: 1;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 0;
+}
+
+.section {
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.section-title {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.section-subtitle {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.note-box {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    margin: 10px 0;
+    color: black;
+}
+
+.criteria {
+    margin: 10px 0;
+}
+
+.criteria-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.criteria-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.criteria-table td {
+    border: 1px solid #ccc;
+    padding: 5px;
+    text-align: center;
+}
+
+.final-note-section {
+    margin: 20px 0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #d4edff;
+}
+
+.final-note-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.final-note-description {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.final-note-box {
+    text-align: right;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.signature-section {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.signature-box {
+    width: 100%;
+    height: 60px;
+    border: 1px solid #ccc;
+    text-align: center;
+    padding-top: 40px;
+    position: relative;
+}
+
+.signature-title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    background-color: white;
+    padding: 2px;
+    border-bottom: 1px solid #ccc;
+}
+
+.signature-label {
+    text-align: left;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #666;
+}
+
+.section .comment-textarea {
+    width: 100%;
+    height: 80px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 0;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    box-sizing: border-box;
+    margin-top: 5px;
+}
+
+.comment-actions {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.accept-button {
+    padding: 6px 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.accept-button:hover {
+    background-color: #45a049;
+}

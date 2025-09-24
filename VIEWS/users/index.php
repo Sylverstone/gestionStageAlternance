@@ -21,7 +21,7 @@
 
 
     <div class="tempo">
-        <h2 id = "pS">Les prochaines soutenances</h2>
+        <h2 id = "pS">Les prochaines soutenances</h2> 
 
 
     <!-- Bouton popup légende -->
@@ -245,6 +245,12 @@
                 <td>php</td>
             </tr>
         </table>
+
+        <a href="?action=pageC&id=1">note stage</a><br>
+        <a href="?action=pageC&id=2">portfolio</a><br>
+        <a href="?action=pageC&id=3">rapport stage</a><br>
+        <a href="?action=pageC&id=4">soutenance stage</a><br>
+        <a href="?action=pageC&id=5">anglais</a><br>
 
         
         <script src = "../../SCRIPTS/JS/popup.js" defer></script>

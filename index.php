@@ -79,6 +79,9 @@
         case "parametre":
             $userController->param();
             break;
+        case "pageC":
+            $userController->afficherGrilles($_GET['id']);
+            break;
             
         default :
             if($_SESSION["mode"] == "Admin")
