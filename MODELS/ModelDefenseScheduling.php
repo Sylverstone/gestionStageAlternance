@@ -10,107 +10,149 @@
             $this->m_pdo = $pdo;
         }
 
-//ajouter une soutenance STAGE/PORTFOLIO
+        public function getTeacherByName(string $nom, string $prenom) {
+            //préparation requête
+            $stmt = $this->m_pdo->prepare("SELECT IdEnseignant FROM enseignants WHERE nom = (?) AND prenom =(?) LIMIT 1");
+            //binding des paramètres de la requête                        
+            $stmt->bindParam(1, $nom);
+            $stmt->bindParam(2, $prenom);
+            //exécution
+            $stmt->execute();
+            //retour de la valeur
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
+        public function getStudentByName(string $nom, string $prenom) {
+            //préparation requête
+            $stmt = $this->m_pdo->prepare("SELECT IdEtudiant FROM etudiantsbut2ou3 WHERE nom = (?) AND prenom =(?) LIMIT 1");
+            //binding des paramètres de la requête                        
+            $stmt->bindParam(1, $nom);
+            $stmt->bindParam(2, $prenom);
+            //exécution
+            $stmt->execute();
+            //retour de la valeur
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
+
+        //ajouter une soutenance STAGE/PORTFOLIO
         public function addStageDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date_h']))
+            if (!empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date_h']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignantTuteur"]) && !empty($_POST["prenomEnseignantTuteur"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
             {
-                $data = array("presenceMaitreStageApp" => htmlspecialchars($_POST["presenceMaitreStageApp"]),
-                      "confidentiel" => htmlspecialchars($_POST["confidentiel"]),
-                      "date_h" => htmlspecialchars($_POST["date_h"]));
+                if (htmlspecialchars($_POST['nomSecondEnseignant'])!=NULL && htmlspecialchars($_POST['prenomSecondEnseignant'])!=NULL)
+                    $IdSecondEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomSecondEnseignant']), htmlspecialchars($_POST['prenomSecondEnseignant']));
+                else
+                    $IdSecondEnseignant = NULL;
+                $IdEtudiant = $this->getStudentByName(htmlspecialchars($_POST['nomEtudiant']), htmlspecialchars($_POST['prenomEtudiant']));
+                $IdEnseignantTuteur = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignantTuteur']), htmlspecialchars($_POST['prenomEnseignantTuteur']));
+                $date = date_parse(htmlspecialchars($_POST['date_h']));
+                $anneeDebut = $date['year'];
+                $data = ["presenceMaitreStageApp" => htmlspecialchars($_POST["presenceMaitreStageApp"]), "confidentiel" => htmlspecialchars($_POST["confidentiel"]),
+                        "date_h" => htmlspecialchars($_POST["date_h"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
+                        "IdEnseignantTuteur" => $IdEnseignantTuteur, "IdSecondEnseignant" => $IdSecondEnseignant, 'IdEtudiant' => $IdEtudiant, 'anneeDebut' => $anneeDebut];
+           
+                //préparation requête
+                $stmt = $this->m_pdo->prepare("INSERT INTO evalstage ('presenceMaitreStageApp', 'confidentiel', 'date_h', 'IdSalle', 'IdEnseignantTuteur', 'IdSecondEnseignant', 'IdEtudiant', 'anneeDebut', 'Statut' )
+                                                VALUES (:presenceMaitreStageApp, :confidentiel, :date_h, :IdSalle, :IdEnseignantTuteur, :IdSecondEnseignant, :IdEtudiant, :anneeDebut, 'SAISIE');");
+                //exécution de la requête
+                $stmt->execute($data);
             }
-            //préparation requête
-            $stmt = $this->m_pdo->prepare("INSERT INTO EvalStage ('presenceMaitreStageApp', 'confidentiel', 'date_h')
-            VALUES (?, ?, ?)");
-            //binding des paramètres de la requête                        
-            $stmt->bindParam(1, $data['presenceMaitreStageApp']);
-            $stmt->bindParam(2, $data['confidentiel']);
-            $stmt->bindParam(3, $data['date_h']);
-            //exécution de la requête
-            $stmt->execute();
         }
+
 
 //ajouter une soutenance ANGLAIS
         public function addEnglishDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['date_h']))
+            if (!empty($_POST['dateS']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignant"]) && !empty($_POST["prenomEnseignant"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
             {
-                $data = htmlspecialchars($_POST["date_h"]);
+                $IdEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignant']), htmlspecialchars($_POST['prenomEnseignant']));
+                $IdEtudiant = $this->getStudentByName(htmlspecialchars($_POST['nomEtudiant']), htmlspecialchars($_POST['prenomEtudiant']));
+                $date = date_parse(htmlspecialchars($_POST['dateS']));
+                $anneeDebut = $date['year'];
+
+                $data = ['dateS'=>htmlspecialchars($_POST["dateS"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
+                        'IdEnseignant'=>$IdEnseignant, 'IdEtudiant'=>$IdEtudiant, 'anneeDebut'=>$anneeDebut];
+           
+            
+                //préparation requête
+                $stmt = $this->m_pdo->prepare("INSERT INTO evalanglais ('dateS', 'IdSalle', 'IdEnseignant', 'IdEtudiant', 'anneeDebut', 'Statut' ) VALUES ( :dateS, :IdSalle, :IdEnseignant, :IdEtudiant, :anneeDebut, 'SAISIE');");
+                //exécution de la requête
+                $stmt->execute($data);
             }
-            //préparation requête
-            $stmt = $this->m_pdo->prepare("INSERT INTO EvalAnglais ('date_h')
-                            VALUES (?)");
-            //binding des paramètres de la requête                        
-            $stmt->bindParam(1, $data['date_h']);
-            //exécution de la requête
-            $stmt->execute();
         }
 
 //suppression d'une soutenance de stage
         public function removeStageDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['id']))
+            if (!empty($_POST['IdEvalStage']))
             {
-                $data = htmlspecialchars($_POST["id"]);
+                $data = htmlspecialchars($_POST["IdEvalStage"]);
+                //préparation requête
+                $stmt = $this->m_pdo->prepare("DELETE FROM evalstage WHERE 'evalstage'.'IdEvalStage' = ?");
+                //exécution de la requête
+                $stmt->execute([$data]);
             }
-            //préparation requête
-            $stmt = $this->m_pdo->prepare("DELETE FROM EvalStage WHERE 'id' = ?");
-            //binding des paramètres de la requête                        
-            $stmt->bindParam(1, $data);
-            //exécution de la requête
-            $stmt->execute();
+
         }
 
-//suppression d'une soutenance d'anglais
+        //suppression d'une soutenance d'anglais
         public function removeEnglishDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['id']))
+            if (!empty($_POST['IdEvalAnglais']))
             {
-                $data = htmlspecialchars($_POST["id"]);
+                $data = htmlspecialchars($_POST["IdEvalAnglais"]);
+                
+                //préparation requête
+                $stmt = $this->m_pdo->prepare("DELETE FROM evalanglais WHERE 'evalanglais'.'IdEvalAnglais' = ?");
+                //exécution de la requête
+                $stmt->execute([$data]);
             }
-            //préparation requête
-            $stmt = $this->m_pdo->prepare("DELETE FROM EvalAnglais WHERE 'id' = ?");
-            //binding des paramètres de la requête                        
-            $stmt->bindParam(1, $data);
-            //exécution de la requête
-            $stmt->execute();
         }
 
-//modifier des soutenances de stage
+        //modifier des soutenances de stage
         public function modifyStageDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['id']) && !empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date_h']))
+            if (!empty($_POST['IdEvalStage']) && !empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date_h']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignantTuteur"]) && !empty($_POST["prenomEnseignantTuteur"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
             {
-                $data = ["id"=>htmlspecialchars($_POST["id"]), "presenceMaitreStageApp" => htmlspecialchars($_POST["presenceMaitreStageApp"]),
-                      "confidentiel" => htmlspecialchars($_POST["confidentiel"]),
-                      "date_h" => htmlspecialchars($_POST["date_h"])];
+                if (htmlspecialchars($_POST['nomSecondEnseignant'])!=NULL && htmlspecialchars($_POST['prenomSecondEnseignant'])!=NULL)
+                    $IdSecondEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomSecondEnseignant']), htmlspecialchars($_POST['prenomSecondEnseignant']));
+                else
+                    $IdSecondEnseignant = NULL;
+                $IdEtudiant = $this->getStudentByName(htmlspecialchars($_POST['nomEtudiant']), htmlspecialchars($_POST['prenomEtudiant']));
+                $IdEnseignantTuteur = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignantTuteur']), htmlspecialchars($_POST['prenomEnseignantTuteur']));
+
+                $data = ["presenceMaitreStageApp" => htmlspecialchars($_POST["presenceMaitreStageApp"]), "confidentiel" => htmlspecialchars($_POST["confidentiel"]),
+                        "date_h" => htmlspecialchars($_POST["date_h"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
+                        "IdEnseignantTuteur" => $IdEnseignantTuteur, "IdSecondEnseignant" => $IdSecondEnseignant, 'IdEtudiant' => $IdEtudiant, 'IdEvalStage'=>htmlspecialchars($_POST["IdEvalStage"])];
+           
+                //préparation requête
+                $stmt = $this->m_pdo->prepare("UPDATE evalstage SET 'presenceMaitreStageApp'=:presenceMaitreStageApp, 'confidentiel'=:confidentiel, 'date_h'=:date_h, 'IdSalle'=:IdSalle, 'IdEnseignantTuteur'=:IdEnseignantTuteur, 'IdSecondEnseignant'= :IdSecondEnseignant, 'IdEtudiant'= :IdEtudiant WHERE 'IdEvalStage' = :IdEvalStage");
+                //exécution de la requête
+                $stmt->execute($data);
+
             }
-            //préparation requête
-            $stmt = $this->m_pdo->prepare("UPDATE EvalStage SET 'presenceMaitreStageApp'=?, 'confidentiel'=?, 'date_h'=? WHERE 'id' = ?");
-            //binding des paramètres de la requête                        
-            $stmt->bindParam(1, $data["presenceMaitreStageApp"]);
-            $stmt->bindParam(2, $data["confidentiel"]);
-            $stmt->bindParam(3, $data["date_h"]);
-            $stmt->bindParam(4, $data["id"]);
-            //exécution de la requête
-            $stmt->execute();
+        
         }
 
 //modifier des soutenances d'anglais
         public function modifyEnglishDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['id']) && !empty($_POST['date_h']))
+            if (!empty($_POST['IdEvalAnglais']) && !empty($_POST['dateS']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignant"]) && !empty($_POST["prenomEnseignant"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
             {
-                $data = ["id"=>htmlspecialchars($_POST["id"]), "date_h" => htmlspecialchars($_POST["date_h"])];
+                $IdEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignant']), htmlspecialchars($_POST['prenomEnseignant']));
+                $IdEtudiant = $this->getStudentByName(htmlspecialchars($_POST['nomEtudiant']), htmlspecialchars($_POST['prenomEtudiant']));
+
+                $data = ['dateS'=>htmlspecialchars($_POST["dateS"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
+                        'IdEnseignant'=>$IdEnseignant, 'IdEtudiant'=>$IdEtudiant, 'IdEvalAnglais'=>htmlspecialchars($_POST['IdEvalAnglais'])];
+            
+                $IdEnseignant = $this->getTeacherByName($data['nomEnseignant'], $data['prenomEnseignant']);
+                $IdEtudiant = $this->getStudentByName($data['nomEtudiant'], $data['prenomEtudiant']);
+                //préparation requête
+                $stmt = $this->m_pdo->prepare("UPDATE evalanglais SET 'dateS' = :dateS, 'IdSalle' = :IdSalle,  'IdEnseignant' = :IdEnseignant, 'IdEtudiant' = :IdEtudiant WHERE 'IdEvalAnglais' = :IdEvalAnglais");
+                //exécution de la requête
+                $stmt->execute($data);
             }
-            //préparation requête
-            $stmt = $this->m_pdo->prepare("UPDATE EvalAnglais SET 'date_h'=? WHERE 'id' = ?");
-            //binding des paramètres de la requête
-            $stmt->bindParam(1, $data["date_h"]);
-            $stmt->bindParam(2, $data["id"]);
-            //exécution de la requête
-            $stmt->execute();
         }
     }
 
-?>

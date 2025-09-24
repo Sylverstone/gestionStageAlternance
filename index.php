@@ -11,21 +11,28 @@
     require_once "./CONFIG/connection.php";
     require_once "./Utils/admin.php";
     require_once "./Utils/Status.php";
+    require_once "./CONTROLLERS/ControllerDefenseScheduling.php";
 
     try
     {
-        $pdo = getPDO();
+        $start = time();
+        error_log("getting pdo");
+        $pdo = DB::connect();
+        error_log("havepdo");
+        $time = (time() - $start);
+        error_log("Get PDO in $time seconds");
     }
     catch(Exception $e)
     {
-        echo $e;
+
+        error_log($e);
         exit;
     }
-    
 
     $userController = new CUserController($pdo);
     $adminController = new CAdminController($pdo);
-
+    $schedulingController = new CControllerDefense($pdo);
+    
     $action = $_GET["action"] ?? "";
 
 
@@ -44,7 +51,6 @@
         }
     }
         
-
     switch($action)
     {
         case "Soutenances":
@@ -65,13 +71,44 @@
             $adminController->Switch();
             break;
 
+
+        /*Ajout/Supression prof; Ajout/Supression Etudiant*/
+        case "RetirerProf":
+            $adminController->RetirerProf();
+            break;
+
+        case "AjouterProf":
+            $adminController->AjouterProf();
+            break;
+
+        case "RetirerEtu":
+            $adminController->RetirerEtu();
+            break;
+            
+        case "AjouterEtu":
+            $adminController->AjouterEtu();
+            break;
+
+        case "AjouterSoutenance":
+            $schedulingController->planNewDefense();
+            break;
+
+        case "ModifierSoutenance":
+            $schedulingController->updatePlannedDefense();
+            break;
+
+        case "SupprimerSoutenance":
+            $schedulingController->deletePlannedDefense();
+            break;
+
+        case "filterGrille":
+            $adminController->filter();
+            break;
+            
         case "parametre":
             $userController->param();
             break;
             
-        case "planifierSoutenances":
-            $adminController->planifierSoutenances();
-            break;
 
         default :
             if($_SESSION["mode"] == "Admin")

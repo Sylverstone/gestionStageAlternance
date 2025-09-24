@@ -35,13 +35,6 @@ main{
     border-radius : 20px;
 }
 
-p#error
-{
-    color: rgb(139, 32, 32);
-    font-size: 1.5rem;
-    font-weight: bold;
-}
-
 #password-field, #mail-field
 {
     position: relative;
@@ -115,7 +108,10 @@ input + label
     width: 20px;
 }
 
-
+#error
+{
+    color: rgb(255 61 61) !important;
+}
 p{
     color : #0c1014;
     font-size: 20px;

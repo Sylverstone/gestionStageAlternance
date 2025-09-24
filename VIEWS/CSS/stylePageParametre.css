@@ -91,7 +91,13 @@ input{
 }
 
 
-input[type=password]{
+#sucess
+{
+  text-align: center !important;
+  color: rgb(56, 121, 36);
+}
+
+input:not([type=submit]){
   background-color: #f1f6fa;
   width: 70% ;
   height: 25px;

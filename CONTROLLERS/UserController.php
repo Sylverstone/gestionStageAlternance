@@ -21,7 +21,19 @@
         public function index() 
         {
             if(canAccessUser())
+            {
+                $filter = $_GET["filter"] ?? "d_date";
+                
+                if($filter != "d_date")
+                {
+                    $arrangement = $_GET["arr"] ?? "";
+                    $filter = $arrangement . $filter;
+                }
+
+                $soutenances = $this->m_model->GetNextSoutenanceTeacher($filter,$_SESSION["mail"] ?? "mail");
+                $ExpiredSoutenances = $this->m_model->GetPastSoutenanceTeacher($filter,$_SESSION["mail"] ?? "mail");
                 include __DIR__ . "/../VIEWS/users/index.php";
+            }
             else
                 header("Location: /");
         }
@@ -44,26 +56,9 @@
             }
         }
 
-        private function intToErrorCode(int $errorCode)
-        {   
-            switch ($errorCode) {
-                case 3:
-                    return errorCode::DifferrentMdp;
-                case 2:
-                    return errorCode::WrongMDP;
-                case 1:
-                    return errorCode::WrongID;
 
-                case 0:
-                    return errorCode::NoError;
 
-                case 67:
-                    return errorCode::UnknowError;
-                
-                default:
-                    return errorCode::UnknowError;
-            }
-        }
+
 
         public function param()
         {
@@ -85,9 +80,10 @@
                         }
 
                         $FieldNewPasswordValue = $_POST["NMDP"];
-                        $fieldNewPasswordConfirm = $_POST["CNMDP"];
 
-                        if($fieldNewPasswordConfirm != $FieldNewPasswordValue)
+                        $FieldNewPasswordConfirm = $_POST["CNMDP"];
+
+                        if(strcmp($FieldNewPasswordValue,$FieldNewPasswordConfirm) !== 0)
                         {
                             header("Location: ?action=parametre&errorCode=" . errorCode::DifferrentMdp->value);
                             exit;
@@ -95,13 +91,56 @@
 
                         $role = $_SESSION["role"];
 
-                        $newPasswordHash = password_hash($FieldLastMdpValue,PASSWORD_DEFAULT);
-                        $this->m_model->ChangeMDP($_SESSION["mail"], intToStatus((int)$role), $newPasswordHash);
+                        $newPasswordHash = password_hash($FieldNewPasswordValue,PASSWORD_DEFAULT);
+                        try
+                        {
+                            $this->m_model->ChangeMDP($_SESSION["mail"], Status::tryFrom($role) ?? Status::Inconnu, $newPasswordHash);
+                        }
+                        catch(Exception $e)
+                        {
+                          header("Location:?action=parametre&errorCode=" . errorCode::UnknowError->value);
+                          exit;
+                        }
 
+                        header("Location:?action=parametre&errorCode=" . errorCode::sucess->value);
                         break;
                     
                     case 2:
-                    
+
+                        //Changement d'email
+                        $currentMdpHash = $this->m_model->GetMDP($_SESSION["mail"], $_SESSION["role"] == Status::Secretariat ? 0 : 1)["mdp"] ?? "noMdp";
+                        $FieldMdpValue = $_POST["MDP"];
+
+                        if(!password_verify($FieldMdpValue,$currentMdpHash))
+                        {
+                            header("Location:?action=parametre&errorCode=" . errorCode::WrongMDP->value);
+                            exit;
+                        }
+
+                        $FieldNewMail = $_POST["Nmail"];
+                        $FieldConfirmNewMail = $_POST["CNmail"];
+
+                        if(strcmp($FieldConfirmNewMail, $FieldNewMail) !== 0)
+                        {
+                            header("Location:?action=parametre&errorCode=" . errorCode::DifferentEmail->value);
+                            exit;
+                        }
+
+                        $role = $_SESSION["role"];
+                        try
+                        {
+                            $this->m_model->ChangeEmail($_SESSION["mail"], $FieldConfirmNewMail,Status::tryFrom($role) ?? Status::Inconnu);   
+                            
+                            $_SESSION["mail"] = $FieldConfirmNewMail;
+                        }
+                        catch(Exception $e)
+                        {
+                            header("Location:?action=parametre&errorCode=" . errorCode::UnknowError->value);
+                            exit;
+                        }
+
+                        header("Location:?action=parametre&errorCode=" . errorCode::sucess->value);
+
                         break;
                     default:
                         # code...
@@ -110,8 +149,11 @@
                 exit;
             }
 
-            $errorCode = $this->intToErrorCode($_GET["errorCode"] ?? 0);
-            include $this->ViewsPaths . "users/pageParametre.php";
+            else
+            {
+                $errorCode = errorCode::tryFrom($_GET["errorCode"] ?? 0) ?? errorCode::NoError;
+                include $this->ViewsPaths . "users/pageParametre.php";
+            }
         }
 
         private function loginUser(string $mail, string $password, bool $isEnseignant = true, Status $statut = Status::Enseignant)
@@ -124,6 +166,7 @@
                 $this->makeSession($mail,$data["mdp"] ?? "noMdp", $isEnseignant,$statut);
                 header("Location: /");
             }
+
             else
             {   
                 //Le mot de passe est nul, on retourne au login en mettant une erreur
@@ -165,7 +208,8 @@
                 //http://localhost:8080/index.php?action=login&errorCode=SQLSTATE[HY000]:%20General%20error:%201267%20Illegal%20mix%20of%20collations%20(utf8mb4_general_ci,IMPLICIT)%20and%20(utf8mb4_0900_ai_ci,IMPLICIT)%20for%20operation%20%27=%27
                 catch(Exception $e)
                 {
-                    header("Location: index.php?action=login&errorCode={$e->getMessage()}");
+
+                    header("Location: index.php?action=login&errorCode=" . errorCode::UnknowError->value);
                 }
             }
             else
@@ -174,7 +218,7 @@
                 {
                     // l'utilisateur se connecte                
                     $mail = $_GET["mail"] ?? "";
-                    $errorCode = stringToErrorCode($_GET["errorCode"] ?? "0");
+                    $errorCode = errorCode::tryFrom((int)($_GET["errorCode"] ?? 0)) ?? errorCode::NoError;
                     include __DIR__ . "/../VIEWS/login/login.php";
                 }
                 else

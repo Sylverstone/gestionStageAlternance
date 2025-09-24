@@ -1,6 +1,6 @@
 <?php
-    function error(string $message)
+    function error(string $message, string $id = "error")
     {
-        echo "<p id=\"error\">$message</p>";
+        echo "<p id=\"$id\">$message</p>";
     }
 ?>

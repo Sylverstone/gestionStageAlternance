@@ -21,18 +21,9 @@ aside#link
 {
   all : unset;
 }
-nav
-{
 
-  background-color: #040d04 !important;
-  color: #4be852 !important;
 
-  #Switcher
-  {
-      border: .2em rgb(80, 92, 81) solid !important;
-      background-color: rgb(42, 85, 32) !important;
-  }
-}
+
 
 /*width: clamp(50em,80vw,80em);*/
 
@@ -127,4 +118,7 @@ main {
 a:visited {
   color: #4be852;
   text-decoration: none;
+
+  
 }
+
