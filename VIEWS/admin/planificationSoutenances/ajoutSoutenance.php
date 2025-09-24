@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="VIEWS/CSS/planifierSoutenances.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
+    <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
     <title>Ajout de soutenance</title>
 </head>
 <body>

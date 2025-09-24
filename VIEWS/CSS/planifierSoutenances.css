@@ -12,19 +12,6 @@ body {
     background-repeat: no-repeat;
 }
 
-nav
-{
-
-  background-color: #040d04 !important;
-  color: #4be852 !important;
-
-  #Switcher
-  {
-      border: .2em rgb(80, 92, 81) solid !important;
-      background-color: rgb(42, 85, 32) !important;
-  }
-}
-
 main {
     display: grid;
     place-items: center;
