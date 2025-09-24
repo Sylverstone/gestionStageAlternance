@@ -27,11 +27,6 @@
                 header("Location: /");
         }
 
-        public function ajout()
-        {
-            include __DIR__ . "/../VIEWS/admin/defenseScheduling.php";
-        }
-
         public function filter()
         {
             if(canAccessAdmin())

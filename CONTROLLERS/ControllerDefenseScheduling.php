@@ -12,37 +12,58 @@
             $this->m_model = new CModelDefenseScheduling($pdo);
         }
 
-        public function planNewDefense() {
-            if (!empty($_POST["defenseType"])) {
-                $defenseType = htmlspecialchars($_POST["defenseType"]);
-                if ($defenseType = "stage") {
-                    $this->m_model->addStageDefense();
-                } else {
-                    $this->m_model->addEnglishDefense();
+        public function planNewDefense() 
+        {
+
+            if ($_SERVER["REQUEST_METHOD"] == "POST")
+            {
+                if (!empty($_POST["defenseType"])) {
+                    $defenseType = htmlspecialchars($_POST["defenseType"]);
+                    if ($defenseType == "stage") {
+                        $this->m_model->addStageDefense();
+                    } else {
+                        $this->m_model->addEnglishDefense();
+                    }
+    
                 }
+                exit;
             }
+            
+            include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
         }
 
         public function deletePlannedDefense() {
-            if (!empty($_POST["defenseType"])) {
-                $defenseType = htmlspecialchars($_POST["defenseType"]);
-                if ($defenseType = "stage") {
-                    $this->m_model->removeStageDefense();
-                } else {
-                    $this->m_model->removeEnglishDefense();
+            if ($_SERVER["REQUEST_METHOD"] == "POST")
+            {
+                if (!empty($_POST["defenseType"])) {
+                    $defenseType = htmlspecialchars($_POST["defenseType"]);
+                    if ($defenseType == "stage") {
+                        $this->m_model->removeStageDefense();
+                    } else {
+                        $this->m_model->removeEnglishDefense();
+                    }
                 }
+                exit;
             }
+            
+            include __DIR__ . "/../VIEWS/admin/planificationSoutenances/supprimerSoutenance.php";
         }
 
         public function updatePlannedDefense() {
-            if (!empty($_POST["defenseType"])) {
-                $defenseType = htmlspecialchars($_POST["defenseType"]);
-                if ($defenseType = "stage") {
-                    $this->m_model->modifyStageDefense();
-                } else {
-                    $this->m_model->modifyEnglishDefense();
+            if ($_SERVER["REQUEST_METHOD"] == "POST")
+            {
+                if (!empty($_POST["defenseType"])) {
+                    $defenseType = htmlspecialchars($_POST["defenseType"]);
+                    if ($defenseType == "stage") {
+                        $this->m_model->modifyStageDefense();
+                    } else {
+                        $this->m_model->modifyEnglishDefense();
+                    }
                 }
+                exit;
             }
+            
+            include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenance.php";
         }
     }
 ?>

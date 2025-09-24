@@ -11,6 +11,7 @@
     require_once "./CONFIG/connection.php";
     require_once "./Utils/admin.php";
     require_once "./Utils/Status.php";
+    require_once "./CONTROLLERS/ControllerDefenseScheduling.php";
 
     try
     {
@@ -29,7 +30,8 @@
 
     $userController = new CUserController($pdo);
     $adminController = new CAdminController($pdo);
-
+    $schedulingController = new CControllerDefenseScheduling($pdo);
+    
     $action = $_GET["action"] ?? "";
 
 
@@ -84,6 +86,16 @@
             
         case "AjouterEtu":
             $adminController->AjouterEtu();
+            break;
+
+        case "AjouterSoutenance":
+            $schedulingController->planNewDefense();
+            break;
+        case "ModifierSoutenance":
+            $schedulingController->updatePlannedDefense();
+            break;
+        case "SupprimerSoutenance":
+            $schedulingController->deletePlannedDefense();
             break;
 
         case "filterGrille":
