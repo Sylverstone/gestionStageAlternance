@@ -36,7 +36,7 @@
                 </aside>
                 <aside>
                     <img src="VIEWS/Images/tableau.webp">
-                    <a href="?action=Soutenances">Voir toutes les soutenances</a>
+                    <a href="?action=Soutenances">Voir toutes les taches</a>
                 </aside>
 
             </div>
@@ -45,7 +45,7 @@
 
             <a href="?action=RetirerEtu">Ajouter/Retirer un étudiant</a>
             <a href="/index.php?action=RetirerProf">Ajouter/Retirer un enseignant</a>
-            <a href="">Ajouter/Retirer une salle</a>
+            <a href="?action=Salles">Ajouter/Retirer une salle</a>
 
 
             </div>

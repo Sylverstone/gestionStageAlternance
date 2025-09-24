@@ -1,11 +1,9 @@
-<<<<<<< HEAD
-=======
+
 <?php
     require_once __DIR__ . "/../../Utils/errorCode.php";
     require __DIR__ . "/../Template/error.php";
 ?>
 
->>>>>>> 7bb02d35d44cbee2a9e65b0330df55e6e1cba68e
 <!DOCTYPE html>
 <html lang="en">
 <head>

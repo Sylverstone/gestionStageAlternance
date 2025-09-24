@@ -16,16 +16,15 @@
         <?php $nav = true ?>
         <?php include __DIR__ . "/../Template/nav.php" ?>
     </header>
-    
     <main>
         <a href="">Voir detail des couleurs</a>
         <table>
             <thead>
                 <tr>
                     <th onclick="filterResult('candidat', this)">Nom étudiant</th>
-                    <th onclick="filterResult('type', this)">Type de soutenance</th>
+                    <th onclick="filterResult('type', this)">Type de grille</th>
                     <th onclick="filterResult('entreprise', this)">Entreprise</th>
-                    <th onclick="filterResult('enseignant', this)">Enseignant</th>
+                    <th onclick="filterResult('enseignant', this)">Tuteur</th>
                     <th onclick="filterResult('maitreStage', this)" >Maitre de stage</th>
                     <th onclick="filterResult('date', this)">Date</th>
                     <th noclick>Heure</th>

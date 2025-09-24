@@ -12,7 +12,8 @@
     require_once "./Utils/admin.php";
     require_once "./Utils/Status.php";
     require_once "./CONTROLLERS/ControllerDefenseScheduling.php";
-
+    require_once "./CONTROLLERS/SalleController.php";
+    
     try
     {
         $start = time();
@@ -24,7 +25,6 @@
     }
     catch(Exception $e)
     {
-
         error_log($e);
         exit;
     }
@@ -32,7 +32,8 @@
     $userController = new CUserController($pdo);
     $adminController = new CAdminController($pdo);
     $schedulingController = new CControllerDefense($pdo);
-    
+    $SalleController = new CSalleController($pdo);
+
     $action = $_GET["action"] ?? "";
 
 
@@ -63,6 +64,20 @@
         
     switch($action)
     {
+
+        /**SALLE*/
+
+        case 'Salles':
+            $SalleController->list();
+            break;
+        case 'AjouterSalle':
+            $SalleController->add();
+            break;
+        case 'SupprimerSalle':
+            $SalleController->delete($_GET['id']);
+
+        /******** */
+
         case "Soutenances":
             $adminController->Soutenances();
             break;
