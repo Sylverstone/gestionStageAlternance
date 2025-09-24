@@ -111,6 +111,11 @@
             $adminController->AjouterEtu();
             break;
 
+    // Panification soutenances
+        case "PlanifierSoutenances":
+            $schedulingController->schedulingDefense();
+            break;
+
         case "AjouterSoutenance":
             $schedulingController->planNewDefense();
             break;
@@ -122,6 +127,7 @@
         case "SupprimerSoutenance":
             $schedulingController->deletePlannedDefense();
             break;
+//////////////////////////////////
 
         case "filterGrille":
             $adminController->filter();

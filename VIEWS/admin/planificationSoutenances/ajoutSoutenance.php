@@ -16,34 +16,82 @@
     <main>
         <section>
             <div id="title">Ajouter une soutenance de stage</div>
-                <form method="post">
-                    <table>
-                        <tr>
-                        <!--Etudiant-->
-                        <td><input type="text" placeholder="Nom étudiant" name="nomEtudiant"></td>
-                        <td><input type="text" placeholder="Prénom étudiant" name="prenomEtudiant"></td>
-                        <!--Entreprise-->
-                        <td><input type="text" placeholder="Entreprise" name="nomEntreprise"></td>
-                        <!--Enseignant tuteur-->
-                        <td><input type="text" placeholder="Nom Enseignant tuteur" name="nomEnseignantTuteur"></td>
-                        <td><input type="text" placeholder="Prénom enseignant tuteur" name="prenomEnseignantTuteur"></td>
-                        <!--Second Enseignant-->
-                        <td><input type="text" placeholder="Prénom second enseignant" name="prenomSecondEnseignant"></td>
-                        <td><input type="text" placeholder="Nom second enseignant" name="nomSecondEnseignant"></td>
-                        <!--Maître de stage-->
-                        <td><input type="text" placeholder="Maître de stage" name="nomMaitreStageApp"></td>
-                        <!--Date-->
-                        <td><input type="date" name="date"></td>
-                        <!--Heure-->
-                        <td><input type="time" name="heure"></td>
-                        <!--Salle-->
-                        <td><input type="number" placeholder="Salle" name="IdSalle"></td>
-                        </tr>
-                        <!--Type de soutenance-->
-                        <input type="hidden" value="stage" name="defenseType">
-                    </table>
-                        <br><div id="button"><button type="submit" id="ajouter">Ajouter</button></div>
-                </form>
+            <form method="POST" class="form-grid">
+                <div class="row">
+                    <!-- Étudiant -->
+                    <div class="cell">
+                        <input type="text" placeholder="Nom étudiant" name="nomEtudiant">
+                    </div>
+                    <div class="cell">
+                        <input type="text" placeholder="Prénom étudiant" name="prenomEtudiant">
+                    </div>
+                
+                    <!-- Enseignant tuteur -->
+                    <div class="cell">
+                        <input type="text" placeholder="Nom Enseignant tuteur" name="nomEnseignantTuteur">
+                    </div>
+                    <div class="cell">
+                        <input type="text" placeholder="Prénom enseignant tuteur" name="prenomEnseignantTuteur">
+                    </div>
+                
+                    <!-- Second Enseignant -->
+                    <div class="cell">
+                        <input type="text" placeholder="Nom second enseignant" name="nomSecondEnseignant">
+                    </div>
+                    <div class="cell">
+                        <input type="text" placeholder="Prénom second enseignant" name="prenomSecondEnseignant">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Date -->
+                    <div class="cell">
+                        <input type="date" name="date">
+                    </div>
+                
+                    <!-- Heure -->
+                    <div class="cell">
+                        <input type="time" name="heure">
+                    </div>
+                
+                    <!-- Salle -->
+                    <div class="cell">
+                        <input type="number" placeholder="Salle" name="IdSalle">
+                    </div>
+                
+                    <!-- Ligne 2 -->
+                    <div class="cell">
+                        <label><input type="checkbox" name="but3sinon2"> Cocher si BUT3, sinon BUT2</label>
+                    </div>
+                    <div class="cell">
+                        <label><input type="checkbox" name="alternanceBUT3"> Cocher si alternant</label>
+                    </div>
+                
+                    <div class="cell">
+                        <input type="text" placeholder="Sujet" name="sujet">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="cell">
+                        <input type="text" placeholder="Maître de stage" name="nomMaitreStageApp">
+                    </div>
+                    <div class="cell">
+                        <input type="text" placeholder="Entreprise" name="nomEntreprise">
+                    </div>
+                    <div class="cell">
+                        <input type="text" placeholder="Ville" name="villeE">
+                    </div>
+                    <div class="cell">
+                        <input type="number" placeholder="Code postal" name="codePostal">
+                    </div>
+                </div>
+              
+                <input type="hidden" value="stage" name="defenseType">
+              
+                <div id="button">
+                  <button type="submit" id="ajouter">Ajouter</button>
+                </div>
+              </form>
         </section>
     </main>
 </body>

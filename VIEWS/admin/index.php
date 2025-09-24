@@ -10,7 +10,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="VIEWS/CSS/stylesAccueilAdmin.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
-
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
     <title>Document</title>
 </head>
@@ -26,7 +25,7 @@
 
                 <a href="">Modifier des grilles d'évaluation</a>
                 <a href="">Diffuser des notes</a>
-                <a href="?action=planifierSoutenances">Modifier une soutenance</a>
+                <a href="?action=PlanifierSoutenances">Modifier une soutenance</a>
 
             </div>
             <div class="field-middle">

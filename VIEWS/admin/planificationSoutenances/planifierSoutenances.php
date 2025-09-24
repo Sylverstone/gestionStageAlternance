@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="VIEWS/CSS/stylesAccueilAdmin.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
+    <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
     <title>Planification soutenances</title>
 </head>
 <body>
@@ -14,12 +15,12 @@
     </header>
     <main>
         <section>
-            <div class="field-top">
-                <a href="?action=ajouterSoutenance">Ajouter des soutenances</a>
-                <a href="?action=supprimerSoutenance">Supprimer des soutenances</a>
-                <a href="?action=modifierSoutenance">Modifier des soutenances</a>
+            <div class="field-top"><!--affichez les soutenances ici -->
+
             </div>
         </section>
+        <a href="?action=AjouterSoutenance&defenseType=stage">Ajouter une soutenance de stage</a>
+        <a href="?action=AjouterSoutenance&defenseType=anglais">Ajouter une soutenance d'anglais</a>
     </main>
 </body>
 </html>
