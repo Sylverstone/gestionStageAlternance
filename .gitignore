@@ -4,3 +4,4 @@ HTML front/
 *.zip
 *.sql
 no_index*/
+*no_index*

@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="VIEWS/CSS/style.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/stylePageAccueil.css">
-    <title>Document</title>
+    <link rel="stylesheet" href="VIEWS/CSS/shared.css">
+    <title>Vos soutenances</title>
 </head>
 <body>
     <header>
@@ -16,9 +16,6 @@
             <a href="#Sp" class="mini-link">Les soutenances passées</a>
         </div>
     </header>
-
-
-
 
     <div class="tempo">
         <h2 id = "pS">Les prochaines soutenances</h2>
@@ -89,7 +86,10 @@
 
             <tr id="help" class="<?= count($soutenances) == 0 ? "border-bottom" : ""?>">
                 <td>Nom étudiant</td>
-                <td>Type de soutenance</td>
+                <td>Votre role</td>
+                <td>Entreprise</td>
+                <td>Type</td>
+                <td>Maitre de stage</td>
                 <td>Date</td>
                 <td>Heure</td>
                 <td>Salle</td>                    
@@ -100,7 +100,7 @@
                 <p class="noSoutenance">Vous n'avez aucune soutenance de prévu</p>
             <?php else : ?>
                 <?php foreach($soutenances as $soutenance) : ?>
-                    <?php include "./Utils/affichageSoutenance.php"; ?>
+                    <?php include __DIR__ . "/Utils/affichageSoutenance.php"; ?>
                 <?php endforeach; ?>
                 </table>
             <?php endif ; ?>
@@ -145,14 +145,15 @@
             </form>
         </div>
     </div>
-
+                
 
 
         <table>
-
             <tr id="help" class="<?= count($ExpiredSoutenances) == 0 ? "border-bottom" : ""?>">
                 <td>Nom étudiant</td>
-                <td>Type de soutenance</td>
+                <td>Votre role</td>              
+                <td>Entreprise</td>
+                <td>Type</td>
                 <td>Statut évaluation</td>
                 <td>Date</td>
                 <td>Heure</td>                    
@@ -163,7 +164,8 @@
                 <p class="noSoutenance">Vous n'avez aucune soutenance passées</p>
             <?php else : ?>
                 <?php foreach($ExpiredSoutenances as $soutenance) : ?>
-                    <?php include "./Utils/affichageSoutenance.php"; ?>
+                    <?php $expired = true ?>
+                    <?php include __DIR__ . "/Utils/affichageSoutenance.php"; ?>
                 <?php endforeach; ?>
                 </table>
             <?php endif ; ?>        

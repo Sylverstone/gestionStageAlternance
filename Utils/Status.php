@@ -1,4 +1,40 @@
 <?php
+
+    enum ETypePresentation : int
+    {
+        case Portfolio = 1;
+        case English = 2;
+        case Internship = 3; //Stage et alternance
+
+        case DefenseInternship = 4;
+        case RapportInternship = 5;
+
+        case EvaluationStage = 6;
+    }
+
+    enum ENoteStatus : string
+    {
+        case Saisie = 'SAISIE';
+        case Bloquee = 'BLOQUEE';
+        case Remontee = 'REMONTEE';
+        case Diffusee = 'DIFFUSEE';
+    }
+
+    enum EPresentationFormStatus : int
+    {
+        case ReadOnly = 0;
+        case Write = 1;
+    }
+
+    enum ETeacherStatus
+    {
+        case Tuteur;
+        case SecondEnseignant;
+        case Anglais;
+
+        // Statuts à développer pour un prof d'anglais ? Anglais et tuteur sur les autres ou anglais et second sur les autres types de soutenances...
+    }
+    
     enum Status : string
     {
         case Inconnu = "Inconnu";
