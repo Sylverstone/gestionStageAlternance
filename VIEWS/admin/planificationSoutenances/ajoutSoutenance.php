@@ -19,12 +19,12 @@
             <form method="POST" class="form-grid">
                 <div class="row">
                     <!-- Étudiant -->
-                    <div class="cell">
-                        <input type="text" placeholder="Nom étudiant" name="nomEtudiant">
+                    <!--<div class="cell">
+                        <input type="text" placeholder="Nom étudiant" name="nomEtudiant" value = >
                     </div>
                     <div class="cell">
                         <input type="text" placeholder="Prénom étudiant" name="prenomEtudiant">
-                    </div>
+                    </div>-->
                 
                     <!-- Enseignant tuteur -->
                     <div class="cell">
@@ -60,6 +60,12 @@
                     </div>
                 
                     <!-- Ligne 2 -->
+                     <div class="cell">
+                        <label><input type="checkbox" name="confidentiel"> Confidentiel ?</label>
+                    </div>
+                    <div class="cell">
+                        <label><input type="checkbox" name="maitreStage"> Presence du maitre de stage ?</label>
+                    </div>
                     <div class="cell">
                         <label><input type="checkbox" name="but3sinon2"> Cocher si BUT3, sinon BUT2</label>
                     </div>
@@ -87,7 +93,7 @@
                 </div>
               
                 <input type="hidden" value="stage" name="defenseType">
-              
+                <input type="hidden" name="IdEtudiant" value="<?= htmlspecialchars($_GET['idEtu'] ?? '') ?>">
                 <div id="button">
                   <button type="submit" id="ajouter">Ajouter</button>
                 </div>

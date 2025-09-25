@@ -15,12 +15,22 @@
     </header>
     <main>
         <section>
-            <div class="field-top"><!--affichez les soutenances ici -->
-
+            <!-- à refaire et séparer eval stage et anglais-->
+            <h1> Eleve sans eval de stage </h1>
+            <h1> Eleve sans eval d'anglais </h1>
+            <div class="liste"><!--affichez les soutenances ici  peut être faire 2 listes séparer entre Anglais et Stage-->
+                <ul>
+                <?php foreach ($students as $student): ?>
+                    <li>
+                        <p><?= strtoupper(htmlspecialchars($student['nom'])), " ", htmlspecialchars($student['prenom']) ?></p>
+                        <a href="?action=AjouterSoutenance&defenseType=stage&idEtu=<?= $student['IdEtudiant']?>">Ajouter une soutenance de stage</a>
+                        <a href="?action=AjouterSoutenance&defenseType=anglais&idEtu=<?= $student['IdEtudiant']?>">Ajouter une soutenance d'anglais</a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
             </div>
         </section>
-        <a href="?action=AjouterSoutenance&defenseType=stage">Ajouter une soutenance de stage</a>
-        <a href="?action=AjouterSoutenance&defenseType=anglais">Ajouter une soutenance d'anglais</a>
+        
     </main>
 </body>
 </html>

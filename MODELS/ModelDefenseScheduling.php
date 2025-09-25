@@ -41,14 +41,14 @@
         public function addStageDefense() {
             ##récupération infos soutenance remettre && !empty($_POST['confidentiel'])
             ## à remettre : !empty($_POST['presenceMaitreStageApp'])  &&
-            if (!empty($_POST['date']) && !empty($_POST['heure']) 
-                && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignantTuteur"]) && !empty($_POST["prenomEnseignantTuteur"])
-                && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]) && !empty($_POST["nomMaitreStageApp"])
-                && !empty($_POST["nomEntreprise"]) && !empty($_POST["villeE"]) && !empty($_POST["codePostal"])
-                && isset($_POST["but3sinon2"]) && isset($_POST["alternanceBUT3"]) && !empty($_POST["sujet"])
+            if (!empty($_POST['date'])                          && !empty($_POST['heure']) 
+                && !empty($_POST["IdSalle"])                    && !empty($_POST["nomEnseignantTuteur"]) 
+                && !empty($_POST["prenomEnseignantTuteur"])     && !empty($_POST["nomMaitreStageApp"])
+                && !empty($_POST["nomEntreprise"])              && !empty($_POST["villeE"]) 
+                && !empty($_POST["codePostal"])                 && !empty($_POST["sujet"]) 
                 )
             {
-                ##verifier que c'est pas null ou alors le faire dans la fonction
+
                 if (!empty($_POST['nomSecondEnseignant']) && !empty($_POST['prenomSecondEnseignant'])) {
                     $IdSecondEnseignant = $this->getTeacherByName(
                                                                 htmlspecialchars($_POST['nomSecondEnseignant']),
@@ -57,17 +57,17 @@
                         $IdSecondEnseignant = null;
                      }
 
-                $IdEtudiant = $this->getStudentByName(htmlspecialchars($_POST['nomEtudiant']), htmlspecialchars($_POST['prenomEtudiant']));
+                $IdEtudiant = $_POST['IdEtudiant'];
                 $IdEnseignantTuteur = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignantTuteur']), htmlspecialchars($_POST['prenomEnseignantTuteur']));
                 
-                ##problème sur la gestion de la date (ne s'affiche pas correctement dans la base)
-                $date_h = strtotime(htmlspecialchars($_POST["date"]) . ' ' . htmlspecialchars($_POST["heure"]));
-                $anneeDebut = date("Y", $date_h);
+                $dateObj = DateTime::createFromFormat('Y-m-d H:i', $_POST["date"] . ' ' . $_POST["heure"]);
+                $date_h = $dateObj->format('Y-m-d H:i:s');
+                $anneeDebut = $dateObj->format('Y');
                 
-                ##presence maitre de stage : htmlspecialchars($_POST["presenceMaitreStageApp"])
-                ## confidentiel :  htmlspecialchars($_POST["confidentiel"])
-                ##remettre les differents données 
-                $data = ["presenceMaitreStageApp" => 1, "confidentiel" => 1,
+                $presenceMaitreStage = isset($_POST["maitreStage"]);
+                $confidentiel = isset($_POST["confidentiel"]);
+
+                $data = ["presenceMaitreStageApp" => $presenceMaitreStage , "confidentiel" => $confidentiel,
                         "date_h" => $date_h, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
                         "IdEnseignantTuteur" => $IdEnseignantTuteur, 
                         "IdSecondEnseignant" => $IdSecondEnseignant, 
@@ -181,6 +181,20 @@
                 //exécution de la requête
                 $stmt->execute($data);
             }
+        }
+
+        public function GetStudentWithoutStage()
+        {
+           $stmt = $this->m_pdo->query("SELECT etudiantsbut2ou3.nom, etudiantsbut2ou3.prenom, etudiantsbut2ou3.IdEtudiant
+                                        FROM etudiantsbut2ou3 
+                                        WHERE NOT EXISTS (
+                                                            SELECT 1
+                                                            FROM evalstage 
+                                                            WHERE evalstage.IdEtudiant = etudiantsbut2ou3.IdEtudiant
+                                                            AND evalstage.anneeDebut = EXTRACT(YEAR FROM CURRENT_DATE)
+                                                         );"
+                                      );
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
     }
 

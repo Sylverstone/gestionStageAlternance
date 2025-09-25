@@ -15,7 +15,10 @@
         //passage d'un fichier à l'autre
         public function schedulingDefense() {
             if(canAccessAdmin())
+            {
+                $students = $this->m_model->GetStudentWithoutStage();
                 include __DIR__ . "/../VIEWS/admin/planificationSoutenances/planifierSoutenances.php";
+            } 
             else
                 header("Location: /");
         }
