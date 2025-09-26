@@ -17,6 +17,7 @@
             if(canAccessAdmin())
             {
                 $students = $this->m_model->GetStudentWithoutStage();
+                $english  = $this->m_model->GetStudentWithoutEnglish();
                 include __DIR__ . "/../VIEWS/admin/planificationSoutenances/planifierSoutenances.php";
             } 
             else

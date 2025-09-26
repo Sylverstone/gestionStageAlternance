@@ -47,8 +47,6 @@
 
         //ajouter une soutenance STAGE/PORTFOLIO
         public function addStageDefense() {
-            ##récupération infos soutenance remettre && !empty($_POST['confidentiel'])
-            ## à remettre : !empty($_POST['presenceMaitreStageApp'])  &&
             if (!empty($_POST['date'])                          && !empty($_POST['heure']) 
                 && !empty($_POST["IdSalle"])                    && !empty($_POST["nomEnseignantTuteur"]) 
                 && !empty($_POST["prenomEnseignantTuteur"])     && !empty($_POST["nomMaitreStageApp"])
@@ -72,8 +70,13 @@
                 $date_h = $dateObj->format('Y-m-d H:i:s');
                 $anneeDebut = $dateObj->format('Y');
                 
+                $sujet = htmlspecialchars($_POST['sujet']);
+                $nomMaitreStage = htmlspecialchars($_POST['nomMaitreStageApp']);
                 $presenceMaitreStage = isset($_POST["maitreStage"]);
                 $confidentiel = isset($_POST["confidentiel"]);
+                $but3sinon2 = isset($_POST['but3sinon2']);
+                $alternance = isset($_POST['alternanceBUT3']);
+
 
                 $data = ["presenceMaitreStageApp" => $presenceMaitreStage , "confidentiel" => $confidentiel,
                         "date_h" => $date_h, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
@@ -84,14 +87,25 @@
                         "IdModeleEval" => 1, "Statut" => "SAISIE"
                         ];
            
-                //préparation requête
-                ##il faut que je mette l'id entreprise dans anneestage 
-                ##remettre les autres ajout dans les autres tables
+                //Requête pour ajouter une eval de stage 
+               
                 $stmt = $this->m_pdo->prepare("INSERT INTO evalstage (presenceMaitreStageApp, confidentiel, date_h, IdSalle, IdEnseignantTuteur, IdSecondEnseignant, IdEtudiant, anneeDebut, Statut, IdModeleEval )
                                                 VALUES (:presenceMaitreStageApp, :confidentiel, :date_h, :IdSalle, :IdEnseignantTuteur, :IdSecondEnseignant, :IdEtudiant, :anneeDebut, :Statut , :IdModeleEval);"
                                             );
-                //exécution de la requête
                 $stmt->execute($data);
+                
+                //Ajout d'une entreprise
+                $stmt = $this->m_pdo->prepare("INSERT INTO entreprises(nom,villeE,codePostal) 
+                                               VALUES (?,?,?);"
+                                             );
+                $stmt->execute([htmlspecialchars($_POST['nomEntreprise']),htmlspecialchars($_POST['villeE']),htmlspecialchars($_POST['codePostal'])]);
+                $IdEntreprise = $this->m_pdo->lastInsertId();
+                
+                //liaison dans la table anneeStage
+                $stmt = $this->m_pdo->prepare("INSERT INTO anneestage(anneeDebut,IdEtudiant,IdEntreprise,but3sinon2,alternanceBUT3,nomMaitreStageApp,sujet) 
+                                               VALUES (?,?,?,?,?,?,?);"
+                                             );
+                $stmt->execute([$anneeDebut,$IdEtudiant,$IdEntreprise,$but3sinon2,$alternance,$nomMaitreStage,$sujet]);
             }
         }
 
@@ -200,6 +214,19 @@
                                                             FROM evalstage 
                                                             WHERE evalstage.IdEtudiant = etudiantsbut2ou3.IdEtudiant
                                                             AND evalstage.anneeDebut = EXTRACT(YEAR FROM CURRENT_DATE)
+                                                         );"
+                                      );
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        public function GetStudentWithoutEnglish()
+        {
+           $stmt = $this->m_pdo->query("SELECT etudiantsbut2ou3.nom, etudiantsbut2ou3.prenom, etudiantsbut2ou3.IdEtudiant
+                                        FROM etudiantsbut2ou3 
+                                        WHERE NOT EXISTS (
+                                                            SELECT 1
+                                                            FROM evalanglais 
+                                                            WHERE evalanglais.IdEtudiant = etudiantsbut2ou3.IdEtudiant
+                                                            AND evalanglais.anneeDebut = EXTRACT(YEAR FROM CURRENT_DATE)
                                                          );"
                                       );
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
