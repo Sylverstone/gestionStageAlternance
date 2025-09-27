@@ -6,3 +6,10 @@ enum grilleType : int
         case RapportSatge = 3;
         case SoutenanceStage = 4;
     }
+
+
+enum TypeInfoGrille : int
+    {
+        case Section = 1;
+        case Critère = 2;
+    }

@@ -1,22 +1,26 @@
 <?php
 
     require_once "./MODELS/EnseignantModel.php";
+    require_once "./MODELS/GrilleModel.php";
     require_once __DIR__ . "/../SCRIPTS/PHP/start_session.php";
     require_once __DIR__ . "/../Utils/errorCode.php";
     require_once __DIR__ . "/../Utils/Status.php";
     require_once "./Utils/user.php";
     require_once "./Utils/admin.php";
+    require_once __DIR__ . "/../Utils/typeGrille.php";
 
 
     class CUserController
     {
 
         private CModelTeacher $m_model;
+        private CModelGrid $m_gridModel;
 
         private string $ViewsPaths = __DIR__ . "/../VIEWS/";
         public function __construct(PDO $pdo)
         {
             $this->m_model = new CModelTeacher($pdo);
+            $this->m_gridModel = new CModelGrid($pdo);
         }
         public function index() 
         {
@@ -228,14 +232,33 @@
 
         public function afficherGrilles($id)
         {
+            
+
             switch ($id)
             {
                 case 1:
-                    include __DIR__ . "/../VIEWS/users/Page_C_Grilles/noteStage.php";
+                    $type = "STAGE";
+
+                    include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
                     break;
+                    
                 case 2:
-                include __DIR__ . "/../VIEWS/users/Page_C_Grilles/portfolio.php";
-                break;
+                    $type = "PORTFOLIO";
+                    include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
+                    break;
+
+                case 3:
+                    $type = "RAPPORT";
+                    include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
+                    break;
+
+                case 4:
+                    // $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
+                    $type = "SOUTENANCE";
+                    $Grille = $this->m_gridModel->getModelGrille($type);
+                    include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
+                    break;
+
                 default:
                     $this->index();
             }

@@ -3,20 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/VIEWS/CSS/Page_C_Grilles/rapportStage.css">
+  <link rel="stylesheet" href="/VIEWS/CSS/nav.css">
   <title>Rapport de stage ou d'alternance</title>
 </head>
 <body>
+
   <header>
-    <div class="navbar">
-      <a href="#">
-        <img src="maison-blanc.png" alt="logo de maison" class="home-icone">
-      </a>
-      <div class="nav-right">
-        <span class="prof-name">Nom du prof</span>
-      </div>
-    </div>
-  </header> 
+        <?php include __DIR__ . "/../../Template/nav.php"; ?>
+    </header>
+
   <h1>Rapport de stage ou d'alternance</h1>
   <div class="table-container">
     <form>

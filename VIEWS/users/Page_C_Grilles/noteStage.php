@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Évaluation de Stage</title>
     <link rel="stylesheet" href="/VIEWS/CSS/Page_C_Grilles/noteStage.css">
     <link rel="stylesheet" href="/VIEWS/CSS/nav.css">
