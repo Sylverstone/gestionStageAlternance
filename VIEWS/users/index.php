@@ -20,7 +20,6 @@
     <div class="tempo">
         <h2 id = "pS">Les prochaines soutenances</h2>
 
-
     <!-- Bouton popup légende -->
         <div class="link">
             <span><a href="#" id="openPopup">Voir détails des couleurs</a></span>
@@ -83,7 +82,6 @@
     </div>
 
     <table>
-
             <tr id="help" class="<?= count($soutenances) == 0 ? "border-bottom" : ""?>">
                 <td>Nom étudiant</td>
                 <td>Votre role</td>

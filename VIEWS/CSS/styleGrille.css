@@ -1,0 +1,47 @@
+table, td,th
+{
+    border-collapse: collapse !important;
+    border: 1px solid black;
+
+}
+
+input
+{
+    max-width: 70% !important;
+    padding: 0 1em !important;
+    all: unset;
+}
+
+input[type=number]
+{
+    width: 3em;
+    text-align: center;
+}
+
+textarea
+{
+    text-align: center;
+    border: none;
+}
+
+textarea:active
+{
+    border: none;
+}
+
+textarea:focus
+{
+    border: none;
+}
+
+td 
+{
+    width: fit-content;
+}
+thead
+{
+    & th 
+    {
+        
+    }
+}

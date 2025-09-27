@@ -29,12 +29,13 @@
         exit;
     }
 
+
     $userController = new CUserController($pdo);
     $adminController = new CAdminController($pdo);
     $schedulingController = new CControllerDefense($pdo);
     $SalleController = new CSalleController($pdo);
 
-    $action = $_GET["action"] ?? "";
+    $action = $_GET["action"] ?? $_POST["action"] ?? "";
 
     if(!session_is_valid() && $action != "login")
     {
@@ -64,6 +65,32 @@
     switch($action)
     {
 
+        /**GESTION GRILLE */
+        case "Grille":
+            $adminController->Grille();
+            break;
+
+        case "ChangeGrille":
+            $adminController->ChangeGrille();
+            break;
+
+        case "addColumn":
+            $adminController->UpdateSectionWithNewColumn();
+            break;
+
+
+        case "rmColumn":
+            $adminController->RmSectionWithNewColumn();
+            break;
+
+        case "addSection":
+            $adminController->UpdateGrilleWithNewSection();
+            break;
+
+        case "rmSection":
+            $adminController->RmGrilleWithNewSection();
+            break;
+        /**************** */
         /**SALLE*/
 
         case 'Salles':

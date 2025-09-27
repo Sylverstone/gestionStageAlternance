@@ -44,6 +44,18 @@
             return $row ? $row['IdEtudiant'] : null;
         }
 
+        public function GetModelesStatus()
+        {
+            $stmt = $this->m_pdo->query("CALL GetModelExist()");
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
+        public function GetLastModele(string $type)
+        {
+            $stmt = $this->m_pdo->prepare("CALL PROCEDURE_GetInfo(?)");
+            $stmt->execute([$type]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
 
         //ajouter une soutenance STAGE/PORTFOLIO
         public function addStageDefense() {

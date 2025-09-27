@@ -268,7 +268,7 @@
                             }
                             if($hasPastInternship)
                             {
-                              echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalStage&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de soutenance de stage</a>";  
+                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalStage&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de soutenance de stage</a>";  
                             }
                         }
             

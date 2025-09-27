@@ -12,6 +12,19 @@
         case EvaluationStage = 6;
     }
 
+    function ETypePresentationToStr(ETypePresentation $eType)
+    {
+        return match($eType)
+        {
+            ETypePresentation::DefenseInternship => "SOUTENANCE",
+            ETypePresentation::RapportInternship => "RAPPORT",
+            ETypePresentation::English => "ANGLAIS",
+            ETypePresentation::EvaluationStage => "STAGE",
+            ETypePresentation::Portfolio => "PORTFOLIO",
+            default => null
+        };
+    }
+    
     enum ENoteStatus : string
     {
         case Saisie = 'SAISIE';

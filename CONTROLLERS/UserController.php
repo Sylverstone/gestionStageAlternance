@@ -88,23 +88,28 @@
         
         public function soutenanceEleve()
         {
+            error_log("here");
+            error_log(print_r($_POST));
             if(!canAccessUser())
             {
+                error_log("Quit user");
                 header("Location:/");
                 exit;
             }
             
             
-            if(!isset($_GET["id"]))
+            if(!isset($_POST["id"]))
             {
+                error_log("Quit id");
                 header("Location:/");
                 exit;
             }
 
             
-            $id = $_GET["id"];
+            $id = $_POST["id"];
             if(!$this->m_model->TeacherCanSeeDefenseOfStudent($id,$_SESSION["id"] ?? 10000000))
             {
+                error_log("Cannot see");
                 header("Location:/");
                 exit;
             }

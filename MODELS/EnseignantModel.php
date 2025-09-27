@@ -156,7 +156,6 @@
 
                     if(!is_array($rows))
                         return false;
-
                     return true;
                 
                 case ETypePresentation::English:

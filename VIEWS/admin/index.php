@@ -23,7 +23,7 @@
         <section>
             <div class="field-top">
 
-                <a href="">Modifier des grilles d'évaluation</a>
+                <a href="?action=Grille">Modifier des grilles d'évaluation</a>
                 <a href="">Diffuser des notes</a>
                 <a href="?action=PlanifierSoutenances">Modifier une soutenance</a>
 
