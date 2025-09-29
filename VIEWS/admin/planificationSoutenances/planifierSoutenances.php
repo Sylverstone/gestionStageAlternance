@@ -16,24 +16,24 @@
     <main>
         <section>
             <!-- à refaire et séparer eval stage et anglais-->
-            <h1> Eleve sans eval de stage </h1>
+            <h1> Élève sans éval de stage </h1>
             <div class="liste">
             <ul>
                 <?php foreach ($students as $student): ?>
                     <li>
-                        <p><?= strtoupper(htmlspecialchars($student['nom'])), " ", htmlspecialchars($student['prenom']) ?></p>
-                        <a href="?action=AjouterSoutenance&defenseType=stage&idEtu=<?= $student['IdEtudiant']?>">Ajouter une soutenance de stage</a>
+                        <p class="etudiants"><?= strtoupper(htmlspecialchars($student['nom'])), " ", htmlspecialchars($student['prenom']) ?></p>
+                        <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&defenseType=stage&idEtu=<?= $student['IdEtudiant']?>">Ajouter une soutenance de stage</a>
                     </li>
                 <?php endforeach; ?>
             </ul>
             </div>
-            <h1> Eleve sans eval d'anglais </h1>
+            <h1> Élève sans éval d'anglais </h1>
             <div class="liste">
             <ul>
                 <?php foreach ($english as $student): ?>
                     <li>
-                        <p><?= strtoupper(htmlspecialchars($student['nom'])), " ", htmlspecialchars($student['prenom']) ?></p>
-                        <a href="?action=AjouterSoutenance&defenseType=anglais&idEtu=<?= $student['IdEtudiant']?>">Ajouter une soutenance d'anglais</a>
+                        <p class="etudiants"><?= strtoupper(htmlspecialchars($student['nom'])), " ", htmlspecialchars($student['prenom']) ?></p>
+                        <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&defenseType=anglais&idEtu=<?= $student['IdEtudiant']?>">Ajouter une soutenance d'anglais</a>
                     </li>
                 <?php endforeach; ?>
             </ul>
