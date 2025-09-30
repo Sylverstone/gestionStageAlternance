@@ -5,7 +5,7 @@ table, td,th
 
 }
 
-input
+input:not([type=submit])
 {
     max-width: 70% !important;
     padding: 0 1em !important;

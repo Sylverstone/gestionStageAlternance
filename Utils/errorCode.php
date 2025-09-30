@@ -17,6 +17,7 @@
 
         case IntegrityViolation = 23000;
         case CannotDeleteTeacher = 5;
+        case NoModification = 69;
 
     }
 
