@@ -27,7 +27,7 @@
         //traitement des données
         public function planNewDefense() 
         {
-
+            $result = $this->m_model-> GetSoutenance(1);
             if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
                 if (!empty($_POST["defenseType"])) {

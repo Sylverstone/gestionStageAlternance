@@ -78,7 +78,8 @@
                 $alternance = isset($_POST['alternanceBUT3']);
 
 
-                $data = ["presenceMaitreStageApp" => $presenceMaitreStage , "confidentiel" => $confidentiel,
+                $data = ["presenceMaitreStageApp" => $presenceMaitreStage , 
+                        "confidentiel" => $confidentiel,
                         "date_h" => $date_h, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
                         "IdEnseignantTuteur" => $IdEnseignantTuteur, 
                         "IdSecondEnseignant" => $IdSecondEnseignant, 
@@ -231,5 +232,43 @@
                                       );
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
+
+        public function GetSoutenance($date)
+{
+    $stmt = $this->m_pdo->query("SELECT  evalstage.IdSalle as NomSalle,
+                                concat(etudiantsbut2ou3.nom,' ',etudiantsbut2ou3.prenom) as Etudiant,
+                                concat(enseignant_tuteur.nom,' ',enseignant_tuteur.prenom) as EnseignantTuteur,
+                                concat(enseignant_second.nom,' ',enseignant_second.prenom) as EnseignantSecond,
+                               TIME(evalstage.date_h) as HeureDebut, entreprises.nom as NomEntreprise
+        FROM evalstage
+        INNER JOIN etudiantsbut2ou3 ON etudiantsbut2ou3.IdEtudiant = evalstage.IdEtudiant
+        INNER JOIN enseignants enseignant_tuteur ON enseignant_tuteur.IdEnseignant = evalstage.IdEnseignantTuteur
+        INNER JOIN enseignants enseignant_second ON enseignant_second.IdEnseignant = evalstage.IdSecondEnseignant
+        INNER JOIN anneestage ON anneestage.IdEtudiant = etudiantsbut2ou3.IdEtudiant 
+        INNER JOIN entreprises ON anneestage.IdEntreprise = entreprises.IdEntreprise
+    ");
+    $stmt->execute();
+
+    $result = [];  // tableau final
+
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $heure = $row['HeureDebut'];
+        $salle = $row['NomSalle'];
+
+        if (!isset($result[$heure])) 
+        {
+            $result[$heure] = [];
+        }
+
+        $result[$heure][$salle] = [
+            'etudiant'        => $row['Etudiant'],
+            'enseignantTuteur'=> $row['EnseignantTuteur'],
+            'enseignantSecond'=> $row['EnseignantSecond'],
+            'entreprise'      => $row['NomEntreprise']
+        ];
     }
+
+    return $result;
+}
+}
 

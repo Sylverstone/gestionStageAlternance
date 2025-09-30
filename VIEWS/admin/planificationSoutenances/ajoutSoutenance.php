@@ -15,6 +15,33 @@
     </header>
     <main>
         <section>
+            <table border="1">
+            <tr>
+                <th>Heure</th>
+                <!--faire un foreach-->
+                <th>Amphi B1</th>
+                <th>261</th>
+                <th>264</th>
+                <th>355</th>
+            </tr>
+
+            <?php foreach ($result as $heure => $salles): ?>
+                <tr>
+                <td><?= htmlspecialchars($heure) ?></td>
+                <?php foreach (['Amphi B1','261','264','355'] as $salle): ?>
+                    <td>
+                    <?php if (isset($salles[$salle])): 
+                            $data = $salles[$salle]; ?>
+                            <b><?= htmlspecialchars($data['etudiant']) ?></b><br>
+                            <?= htmlspecialchars($data['enseignantTuteur']) ?><br>
+                            <?= htmlspecialchars($data['enseignantSecond']) ?><br>
+                            <i><?= htmlspecialchars($data['entreprise']) ?></i>
+                <?php endif; ?>
+                </td>
+                <?php endforeach; ?>
+            </tr>
+            <?php endforeach; ?>
+            </table>
             <div id="title">Ajouter une soutenance de stage</div>
             <form method="POST" class="form-grid">
                 <div class="row">
