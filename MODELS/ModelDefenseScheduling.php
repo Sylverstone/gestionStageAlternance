@@ -47,24 +47,19 @@
 
         //ajouter une soutenance STAGE/PORTFOLIO
         public function addStageDefense() {
-            if (!empty($_POST['date'])                          && !empty($_POST['heure']) 
-                && !empty($_POST["IdSalle"])                    && !empty($_POST["nomEnseignantTuteur"]) 
-                && !empty($_POST["prenomEnseignantTuteur"])     && !empty($_POST["nomMaitreStageApp"])
-                && !empty($_POST["nomEntreprise"])              && !empty($_POST["villeE"]) 
-                && !empty($_POST["codePostal"])                 && !empty($_POST["sujet"]) 
+            if (!empty($_POST['date'])                          && !empty($_POST['heure'])
+                && !empty($_POST["IdSalle"])                    && !empty($_POST["nomEnseignantTuteur"])
+                && !empty($_POST["prenomEnseignantTuteur"])     && !empty($_POST["nomSecondEnseignant"])
+                && !empty($_POST["prenomSecondEnseignant"])        && !empty($_POST["nomMaitreStageApp"])
+                && !empty($_POST["nomEntreprise"])              && !empty($_POST["villeE"])
+                && !empty($_POST["codePostal"])                 && !empty($_POST["sujet"])
                 )
             {
 
-                if (!empty($_POST['nomSecondEnseignant']) && !empty($_POST['prenomSecondEnseignant'])) {
-                    $IdSecondEnseignant = $this->getTeacherByName(
-                                                                htmlspecialchars($_POST['nomSecondEnseignant']),
-                                                                htmlspecialchars($_POST['prenomSecondEnseignant']));
-}               else {
-                        $IdSecondEnseignant = null;
-                     }
-
                 $IdEtudiant = $_POST['IdEtudiant'];
                 $IdEnseignantTuteur = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignantTuteur']), htmlspecialchars($_POST['prenomEnseignantTuteur']));
+                $IdSecondEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomSecondEnseignant']),
+                                                           htmlspecialchars($_POST['prenomSecondEnseignant']));
                 
                 $dateObj = DateTime::createFromFormat('Y-m-d H:i', $_POST["date"] . ' ' . $_POST["heure"]);
                 $date_h = $dateObj->format('Y-m-d H:i:s');
@@ -72,10 +67,11 @@
                 
                 $sujet = htmlspecialchars($_POST['sujet']);
                 $nomMaitreStage = htmlspecialchars($_POST['nomMaitreStageApp']);
-                $presenceMaitreStage = isset($_POST["maitreStage"]);
-                $confidentiel = isset($_POST["confidentiel"]);
-                $but3sinon2 = isset($_POST['but3sinon2']);
-                $alternance = isset($_POST['alternanceBUT3']);
+                // on convertit le true ou false de la checkbox en 1 ou 0
+                $presenceMaitreStage = isset($_POST["maitreStage"]);    $presenceMaitreStage = $_POST['maitreStage'] === 'true' ? 1 : 0;
+                $confidentiel = isset($_POST["confidentiel"]);          $confidentiel = $_GET['confidentiel'] === 'true' ? 1 : 0;
+                $but3sinon2 = isset($_POST['but3sinon2']);              $but3sinon2 = $_GET['but3sinon2'] === 'true' ? 1 : 0;
+                $alternance = isset($_POST['alternanceBUT3']);          $alternance = $_GET['alternanceBUT3'] === 'true' ? 1 : 0;
 
 
                 $data = ["presenceMaitreStageApp" => $presenceMaitreStage , "confidentiel" => $confidentiel,

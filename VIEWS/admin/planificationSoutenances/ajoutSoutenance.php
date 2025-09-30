@@ -6,7 +6,7 @@
     <link rel="stylesheet" type="text/css" href="VIEWS/CSS/planifierSoutenances.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
-    <title>Ajout de soutenance</title>
+    <title>Ajout de soutenance Stage</title>
 </head>
 <body>
     <header>
@@ -61,16 +61,16 @@
                 
                     <!-- Ligne 2 -->
                      <div class="cell">
-                        <label><input type="checkbox" name="confidentiel"> Confidentiel ?</label>
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="confidentiel"> Confidentiel ?</label>
                     </div>
                     <div class="cell">
-                        <label><input type="checkbox" name="maitreStage"> Presence du maitre de stage ?</label>
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="maitreStage"> Presence du maitre de stage ?</label>
                     </div>
                     <div class="cell">
-                        <label><input type="checkbox" name="but3sinon2"> Cocher si BUT3, sinon BUT2</label>
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="but3sinon2"> Cocher si BUT3, sinon BUT2</label>
                     </div>
                     <div class="cell">
-                        <label><input type="checkbox" name="alternanceBUT3"> Cocher si alternant</label>
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="alternanceBUT3"> Cocher si alternant</label>
                     </div>
                 
                     <div class="cell">
@@ -100,5 +100,15 @@
               </form>
         </section>
     </main>
+    
+    <!--<script>
+        document.getElementsByClassName('form-grid').addEventListener('submit', function(event) {
+            //les checkbox ne renvoient plus true ou null, mais true ou false
+            document.getElementById('hiddenConf').value = document.getElementById('confidentiel').checked ? 1 : 0;
+            document.getElementById('hiddenPres').value = document.getElementById('presenceMaitre').checked ? 1 : 0;
+            document.getElementById('hiddenBUT').value = document.getElementById('BUT3ou2').checked ? 1 : 0;
+            document.getElementById('hiddenAlt').value = document.getElementById('alternant').checked ? 1 : 0;
+        });
+    </script>-->
 </body>
 </html>

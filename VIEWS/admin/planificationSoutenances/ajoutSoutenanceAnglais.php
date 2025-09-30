@@ -6,7 +6,7 @@
     <link rel="stylesheet" type="text/css" href="VIEWS/CSS/planifierSoutenances.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
-    <title>Ajout de soutenance</title>
+    <title>Ajout de soutenance Anglais</title>
 </head>
 <body>
     <header>
@@ -18,13 +18,6 @@
             <div id="title">Ajouter une soutenance d'anglais</div>
             <form method="post" class="form-grid">
                 <div class="row">
-                    <!-- Étudiant -->
-                    <div class="cell">
-                        <input type="text" placeholder="Nom étudiant" name="nomEtudiant">
-                    </div>
-                    <div class="cell">
-                        <input type="text" placeholder="Prénom étudiant" name="prenomEtudiant">
-                    </div>
                 
                     <!-- Enseignant tuteur -->
                     <div class="cell">
