@@ -1,5 +1,5 @@
 <?php
-require_once "models/SalleModel.php";
+require_once "MODELS/SalleModel.php";
 class CSalleController {
     private $salleMode;
 

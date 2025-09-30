@@ -6,54 +6,63 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/VIEWS/CSS/styleGrille.css">
     <link rel="stylesheet" href="/VIEWS/CSS/shared.css">
+    <link rel="stylesheet" href="/VIEWS/CSS/ajout.css">
+    <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">    
+    <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <title>Gestion des modèles d'évaluation</title>
 </head>
 <body>    
-
-    <h1><?=$type?></h1>
-    <form method="post">
-        <input type="hidden" name="anneeDebut" value="<?=$modification ? date("Y") : date("Y") + 1 ?>" />
-        <input type="hidden" name="type" value="<?=$_GET["type"]?>" />
-        <input type="hidden" name="modification" value="<?=$_GET["modification"]?>" />
-        <input type="hidden" name="IdModeleEval" value="<?=$_SESSION["IdModele"]?>" />
-        <section id="grille">
-            <?php $sectionId = 1;
-            foreach($GrilleData as $sectionName => $datas) : ?>
-                <table>
-                    <thead>
-                        <th>
-                            <input type="text" name="SectionName<?=$sectionId?>" value="<?=$sectionName?>"/>
-                        </th>
-                    </thead>                      
-                        
-                    <tbody>
-                        <?php $iter = 1?>
-                        <?php foreach($datas as $data) : ?>
-                            <?php include __DIR__ . "/../../Template/tr.php"?>
-                            <?php $iter++?>
-                        <?php endforeach ?>
-                    </tbody>
-                    <?php include __DIR__ . "/../../Template/tfoot.php" ?>
-                </table>
-                <?php $sectionId++; ?>
-            <?php endforeach; ?>
-            <button type="button" onclick="UpdateGrilleWithNewSection(event)" <?=count($GrilleData) >= 3 ? "disabled" : ""?>>Add section</button>
-            <button type="button" onclick="UpdateGrilleWithNewSection(event,false)" <?=count($GrilleData) <= 1 ? "disabled" : ""?>>Remove section</button>
-            <button type="button" onclick="save()">Enregistrer</button>
-            <button type="button" onclick="submitGrille()">Validée</button>
-        </section>
-        <button type="button" onclick="resetGrille()">reset</button>
-        <table>
-            <thead>
-                <th>Total</th>
-            </thead>
-            <tbody>
-                <tr>
-                    <th id="total">0</th>
-                </tr>
-            </tbody>
-        </table>
-    </form>
+    <header>
+        <?php $nav = true ?>
+        <?php include __DIR__ . "/../../Template/nav.php" ?>
+    </header>
+    <main>
+        <h1><?=$type?></h1>
+        <form method="post">
+            <input type="hidden" name="anneeDebut" value="<?=$modification ? date("Y") : date("Y") + 1 ?>" />
+            <input type="hidden" name="type" value="<?=$_GET["type"]?>" />
+            <input type="hidden" name="modification" value="<?=$_GET["modification"]?>" />
+            <input type="hidden" name="IdModeleEval" value="<?=$_SESSION["IdModele"]?>" />
+            <section id="grille">
+                <?php $sectionId = 1;
+                foreach($GrilleData as $sectionName => $datas) : ?>
+                    <table>
+                        <thead>
+                            <th>
+                                <input type="text" name="SectionName<?=$sectionId?>" value="<?=$sectionName?>"/>
+                            </th>
+                        </thead>                      
+                            
+                        <tbody>
+                            <?php $iter = 1?>
+                            <?php foreach($datas as $data) : ?>
+                                <?php include __DIR__ . "/../../Template/tr.php"?>
+                                <?php $iter++?>
+                            <?php endforeach ?>
+                        </tbody>
+                        <?php include __DIR__ . "/../../Template/tfoot.php" ?>
+                    </table>
+                    <?php $sectionId++; ?>
+                <?php endforeach; ?>
+                <button type="button" onclick="UpdateGrilleWithNewSection(event)" <?=count($GrilleData) >= 3 ? "disabled" : ""?>>Add section</button>
+                <button type="button" onclick="UpdateGrilleWithNewSection(event,false)" <?=count($GrilleData) <= 1 ? "disabled" : ""?>>Remove section</button>
+                <button type="button" onclick="save()">Enregistrer</button>
+                <button type="button" onclick="submitGrille()">Validée</button>
+            </section>
+            <button type="button" onclick="resetGrille()">reset</button>
+            <table>
+                <thead>
+                    <th>Total</th>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th id="total">0</th>
+                    </tr>
+                </tbody>
+            </table>
+        </form>
+    </main>
+    
 </body>
 <script>
 

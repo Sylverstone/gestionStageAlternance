@@ -151,8 +151,7 @@
                     $modification = $existence["existence"] <= 0 ? 0 : 1;
                 }
 
-                echo $modification;
-                exit;
+
 
                 if(!$type)
                 {
