@@ -1,0 +1,202 @@
+/*navbar*/
+header {
+    position: sticky;
+    top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: black;
+      padding: 20px 20px;
+      color: #4be852;
+    }
+    
+    .home-icone {
+      width: 45px;
+      height: auto;
+    }
+    
+    .home-icone:hover {
+      transform: scale(1.09);
+    }
+    
+    .prof-name {
+      font-weight: bold;
+      font-size: xx-large;
+      display: flex;
+      align-items: center;
+    }
+
+    
+  /*body*/
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: black;
+    background-image: url("../Images/Fond.webp");
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  main {
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    color: #4be852;
+    background-color: black;
+    box-shadow: 1px 1px 50px 100px black;
+    text-align: center;
+  
+
+
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 55px;
+        height: 25px;
+      }
+      
+      /* Hide default HTML checkbox */
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      
+      /* The slider */
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #868686;
+        -webkit-transition: .4s;
+        transition: .4s;
+      }
+      
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 15px;
+        width: 15px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+
+      }
+      
+      input:checked + .slider {
+        background-color: #4be852;
+      }
+      
+      input:focus + .slider {
+        box-shadow: 0 0 1px #4be852;
+      }
+      
+      input:checked + .slider:before {
+        -webkit-transform: translateX(20px);
+        -ms-transform: translateX(20px);
+        transform: translateX(20px);
+      }
+      
+      /* Rounded sliders */
+      .slider.round {
+        border-radius: 10px;
+        border: #4be852 2px solid;
+      }
+      
+      .slider.round:before {
+        border-radius: 50%;
+      }
+
+  button {
+    color: #4be852;
+    background-color: black;
+    border-style: solid;
+    border-color: #4be852;
+    border-width: 2px;
+    padding: 10px;
+    border-radius: 10px;
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 10px;
+    text-decoration: none;
+  }
+
+  div {
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+    width: 100%;
+    align-items: center;
+  }
+
+  span {
+    margin-right: 10px;
+  }
+
+ .submit{
+  color: #4be852;
+  padding: 5px;
+  background-color: black;
+  border-style: solid;
+  border-color: #4be852;
+  border-radius: 5px;
+ }
+
+
+
+}
+  
+.MDP{
+  display: none;
+ }
+
+ .Email{
+  display: none;
+ }
+
+ .content{
+  border-style: solid;
+  border-color: #4be852;
+  border-radius: 35px;
+  max-width: 800px;
+  height: 25%;
+  width: 20%;
+  animation: fadeIn 0.3s ease;
+  z-index: 0;
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  color: #4be852;
+  background-color: black;
+  text-align: center;
+
+
+  input{
+    background-color: black;
+    color: #4be852;
+    border-style: solid;
+    border-color: #4be852;
+    border-radius: 5px;
+    margin: 5px;
+    padding: 10px;
+
+  }
+
+  input::placeholder{
+    color: #49994d;
+  }
+  
+ }

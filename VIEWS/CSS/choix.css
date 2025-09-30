@@ -1,0 +1,37 @@
+body{
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-image: url("../Images/Fond.webp"); 
+  background-size: contain; 
+  background-repeat: no-repeat; 
+  height: 100vh;    
+  background-color: black; 
+  color: #4be852;
+}
+
+.group {
+  margin: 200px;
+  text-align: center;
+}
+
+.link
+{
+  margin: 10px;
+  display: inline-block;
+  text-decoration: none;
+  color: #4be852;
+  border: #4be852 2px solid;
+  padding: 5px;
+  border-radius: 8px;
+  background-color: black   ;
+    box-shadow: #4be852 0px 0px 5px;
+}
+
+.link:hover
+{
+  background-color: #4be852;
+  color: black;
+  transition: 0.3s;
+  box-shadow: #4be852 0px 0px 10px;
+}
