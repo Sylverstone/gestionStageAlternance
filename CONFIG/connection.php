@@ -33,11 +33,9 @@ function getPDO() {
         $pwd = $jsonData["pwd"] ?? "r";
         $host = $jsonData["host"] ?? "host";
 
-        $PDO = new PDO("mysql:host=$host;dbname=railway;port=39831;charset=utf8",  'root', $pwd,[
-            PDO::ATTR_PERSISTENT => true,
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-        
-        return $PDO;
+        $pdo = new PDO("mysql:host=127.0.0.1;dbname=gestionsoutenance;charset=utf8mb4", "root", "");
+
+        return $pdo;
 
 }
 
