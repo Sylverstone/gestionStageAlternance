@@ -15,6 +15,32 @@
     </header>
     <main>
         <section>
+            <table>
+            <tr>
+                <th>Heure</th>
+                <!--faire un foreach-->
+                <?php foreach($salleTest as $test): ?>
+                    <th><?=$test ?></th>
+                <?php endforeach?>
+            </tr>
+
+            <?php foreach ($result as $heure => $salles): ?>
+                <tr>
+                <td><?= htmlspecialchars($heure) ?></td>
+                <?php foreach ($salleTest as $salle): ?>
+                    <td>
+                    <?php if (isset($salles[$salle])): 
+                            $data = $salles[$salle]; ?>
+                            <b><?= htmlspecialchars($data['etudiant']) ?></b><br>
+                            <?= htmlspecialchars($data['enseignantTuteur']) ?><br>
+                            <?= htmlspecialchars($data['enseignantSecond']) ?><br>
+                            <i><?= htmlspecialchars($data['entreprise']) ?></i>
+                <?php endif; ?>
+                </td>
+                <?php endforeach; ?>
+            </tr>
+            <?php endforeach; ?>
+            </table>
             <div id="title">Ajouter une soutenance de stage</div>
             <form method="POST" class="form-grid">
                 <div class="row">
@@ -51,7 +77,17 @@
                 
                     <!-- Heure -->
                     <div class="cell">
-                        <input type="time" name="heure">
+                     <select name="heure">
+                            <option value= 8 30>8h30</option>
+                            <option value= 9 30>9h30</option>
+                            <option value= 10 30>10h30</option>
+                            <option value= 11 30>11h30</option>
+                            <option value= 14>14h</option>
+                            <option value= 15>15h</option>
+                            <option value= 16>16h</option>
+                            <option value= 17>17h</option>
+                    </select>
+                        <!--test-->
                     </div>
                 
                     <!-- Salle -->
@@ -98,6 +134,7 @@
                   <button type="submit" id="ajouter">Ajouter</button>
                 </div>
               </form>
+             
         </section>
     </main>
     
