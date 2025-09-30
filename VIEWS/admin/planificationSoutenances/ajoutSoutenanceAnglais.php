@@ -21,10 +21,10 @@
                 
                     <!-- Enseignant tuteur -->
                     <div class="cell">
-                        <input type="text" placeholder="Nom Enseignant" name="nomEnseignantTuteur">
+                        <input type="text" placeholder="Nom Enseignant" name="nomEnseignant">
                     </div>
                     <div class="cell">
-                        <input type="text" placeholder="Prénom enseignant" name="prenomEnseignantTuteur">
+                        <input type="text" placeholder="Prénom enseignant" name="prenomEnseignant">
                     </div>
                 </div>
 
@@ -46,7 +46,7 @@
                 </div>
               
                 <input type="hidden" value="anglais" name="defenseType">
-              
+                <input type="hidden" name="IdEtudiant" value="<?= htmlspecialchars($_GET['idEtu'] ?? '') ?>">
                 <div id="button">
                   <button type="submit" id="ajouter">Ajouter</button>
                 </div>

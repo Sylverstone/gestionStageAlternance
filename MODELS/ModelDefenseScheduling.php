@@ -79,7 +79,7 @@
                         "IdEnseignantTuteur" => $IdEnseignantTuteur, 
                         "IdSecondEnseignant" => $IdSecondEnseignant, 
                         'IdEtudiant' => $IdEtudiant, 
-                        'anneeDebut' => 2025,
+                        'anneeDebut' => $anneeDebut,
                         "IdModeleEval" => 1, "Statut" => "SAISIE"
                         ];
            
@@ -109,20 +109,28 @@
 //ajouter une soutenance ANGLAIS
         public function addEnglishDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['date']) && !empty($_POST['heure']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignant"]) && !empty($_POST["prenomEnseignant"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
+            if (!empty($_POST['date'])                  && !empty($_POST['heure'])
+                && !empty($_POST["IdSalle"])            && !empty($_POST["nomEnseignant"])
+                && !empty($_POST["prenomEnseignant"])
+                )
             {
                 $IdEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignant']), htmlspecialchars($_POST['prenomEnseignant']));
-                $IdEtudiant = $this->getStudentByName(htmlspecialchars($_POST['nomEtudiant']), htmlspecialchars($_POST['prenomEtudiant']));
-                $dateS = strtotime(htmlspecialchars($_POST["date"]) . ' ' . htmlspecialchars($_POST["heure"]));
-                $date = date_parse(htmlspecialchars($_POST['dateS']));
-                $anneeDebut = $date['year'];
+                $IdEtudiant = $_POST['IdEtudiant'];
 
-                $data = ['dateS'=>$dateS, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
-                        'IdEnseignant'=>$IdEnseignant, 'IdEtudiant'=>$IdEtudiant, 'anneeDebut'=>$anneeDebut];
+                $dateObj = DateTime::createFromFormat('Y-m-d H:i', $_POST["date"] . ' ' . $_POST["heure"]);
+                $dateS = $dateObj->format('Y-m-d H:i:s');
+                $anneeDebut = $dateObj->format('Y');
+                
+                $data = ["dateS"=>$dateS, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
+                        'IdEnseignant'=>$IdEnseignant, 'IdEtudiant'=>$IdEtudiant, 'anneeDebut'=>$anneeDebut,
+                        "IdModeleEval" => 1, "Statut" => "SAISIE"];
            
-            
+
                 //préparation requête
-                $stmt = $this->m_pdo->prepare("INSERT INTO evalanglais ('dateS', 'IdSalle', 'IdEnseignant', 'IdEtudiant', 'anneeDebut', 'Statut' ) VALUES ( :dateS, :IdSalle, :IdEnseignant, :IdEtudiant, :anneeDebut, 'SAISIE');");
+                $stmt = $this->m_pdo->prepare("INSERT INTO evalanglais (dateS, IdSalle, IdEnseignant, IdEtudiant, anneeDebut, Statut, IdModeleEval )
+                                                VALUES (:dateS, :IdSalle, :IdEnseignant, :IdEtudiant, :anneeDebut, :Statut, :IdModeleEval);"
+                                            );
+
                 //exécution de la requête
                 $stmt->execute($data);
             }
