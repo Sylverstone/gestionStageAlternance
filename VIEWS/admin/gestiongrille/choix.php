@@ -1,4 +1,7 @@
-<?php require_once "./Utils/Status.php"; ?>
+<?php require_once "./Utils/Status.php";
+    require_once "./Utils/errorCode.php";
+    require_once "./VIEWS/Template/error.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +11,7 @@
     <link rel="stylesheet" href="VIEWS/CSS/choix.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">    
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
-
+    <link rel="stylesheet" href="VIEWS/CSS/shared.css">
 </head>
 <body>
 
@@ -17,33 +20,58 @@
     <?php include __DIR__ . "/../../Template/nav.php" ?>
 </header>
 <main>
+    <?php
+        switch($code)
+        {
+      
+            case errorCode::sucess:
+                error("Le changement a été validé !", "sucess");
+                break;
+                
+            case errorCode::UnknowError:
+                error("Une erreur inconnu a eu lieu !");
+                break;
+        } 
+    ?>
     <div class="group">
-        <?php if($soutenanceStage) : ?>
-            <a href="?action=ChangeGrille&type=<?=ETypePresentation::DefenseInternship->value?>">créer une nouvelle grille de soutenance de stag/alternance</a>
-        <?php else : ?>
-            <a href="?action=ChangeGrille&type=<?=ETypePresentation::DefenseInternship->value?>">Ajouter/modifier la grille de soutenance de stag/alternance</a>
-        <?php endif; ?>
+        
+        <a class="link" href="?action=ChangeGrille&type=<?=ETypePresentation::DefenseInternship->value?>">
+            <?php if($soutenanceStageAlreadyInUse) : ?>
+                créer une nouvelle grille de soutenance de stag/alternance</a>
+            <?php else : ?>
+                <?=$soutenanceExist ? "Modifier" : "Ajouter"?>la grille de soutenance de stag/alternance
+            <?php endif; ?>
+        </a>
         <br />
 
-        <?php if($soutenancePortfolio) : ?>
-            <a href="?action=ChangeGrille&type=<?=ETypePresentation::Portfolio->value?>">Créer une nouvelle grille de portfolio</a>
-        <?php else : ?>
-            <a href="?action=ChangeGrille&type=<?=ETypePresentation::Portfolio->value?>">Ajouter/modifier la grille de portfolio</a>
-        <?php endif; ?>
+        <a class="link" href="?action=ChangeGrille&type=<?=ETypePresentation::Portfolio->value?>">
+            <?php if($soutenancePortfolioInUse) : ?>
+                Créer une nouvelle grille de portfolio
+            <?php else : ?>
+                <?=$portfolioExist ? "Modifier" : "Ajouter"?> la grille de portfolio
+            <?php endif; ?>
+        </a>        
+
         <br />    
 
-        <?php if($anglais) : ?>
-            <a href="?action=ChangeGrille&type=<?=ETypePresentation::English->value?>">Créer une nouvelle grille d'anglais</a>
-        <?php else : ?>
-            <a href="?action=ChangeGrille&type=<?=ETypePresentation::English->value?>">Ajouter/modifier la grille d'Anglais</a>
-        <?php endif; ?>
+        <a class="link" href="?action=ChangeGrille&type=<?=ETypePresentation::English->value?>">
+            <?php if($anglaisInUse) : ?>
+                Créer une nouvelle grille d'anglais
+            <?php else : ?>
+                <?=$anglaisExist ? "Modifier" : "Ajouter"?> la grille d'Anglais
+            <?php endif; ?>
+        </a>
+
         <br />
+
+        <a class="link" href="?action=ChangeGrille&type=<?=ETypePresentation::RapportInternship->value?>">
+            <?php if($rapportInUse) : ?>
+                Créer une nouvelle grille de rapport de stage/alternance
+            <?php else : ?>
+                <?=$rapportExist ? "Modifier" : "Ajouter"?> la grille de rapport de stage/alternance
+            <?php endif; ?>
+        </a>
         
-        <?php if($rapport) : ?>
-            <a href="?action=ChangeGrille&type=<?=ETypePresentation::RapportInternship->value?>">Créer une nouvelle grille de rapport de stage/alternance</a>
-        <?php else : ?>
-            <a href="?action=ChangeGrille&type=<?=ETypePresentation::RapportInternship->value?>">Ajouter/modifier la grille de rapport de stage/alternance</a>
-        <?php endif; ?>
     </div>
 </main>
 </body>

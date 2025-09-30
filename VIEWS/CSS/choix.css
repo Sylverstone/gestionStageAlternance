@@ -11,21 +11,31 @@ body{
 }
 
 .group {
-  margin: 200px;
-  text-align: center;
+  margin-top: 2em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
 }
 
 .link
 {
-  margin: 10px;
+  text-align: center;
+  margin: 1em;
   display: inline-block;
   text-decoration: none;
   color: #4be852;
   border: #4be852 2px solid;
-  padding: 5px;
+  padding: .5em;
   border-radius: 8px;
   background-color: black   ;
-    box-shadow: #4be852 0px 0px 5px;
+  box-shadow: #4be852 0px 0px 5px;
+  
+}
+
+#sucess
+{
+  text-shadow: black 0px 0px 5px;
 }
 
 .link:hover

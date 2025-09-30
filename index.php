@@ -175,7 +175,10 @@
             break;
             
         case "parametre":
-            $userController->param();
+            if(canAccessAdmin())
+                $adminController->param();
+            else
+                $userController->param();
             break;
             
         case "Analyse":
@@ -183,6 +186,7 @@
             break;
             
         default:
+            
             if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();
             else

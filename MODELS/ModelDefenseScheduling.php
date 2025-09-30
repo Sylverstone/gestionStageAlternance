@@ -50,6 +50,12 @@
             return $stmt->fetch(PDO::FETCH_ASSOC);
         }
 
+        public function GetModelesExistence()
+        {
+            $stmt = $this->m_pdo->query("CALL GetModelExist()");
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+        
         public function GetLastModeleYear(string $type)
         {
             //GetLastYearOfGrille
@@ -125,7 +131,6 @@
                 $sectionData[$key] = -1; //val par défaut
             }
 
-            var_dump($sectionData);
             $stmt = $this->m_pdo->prepare("INSERT INTO sectioncritereeval(titre) VALUES (?)");
             foreach(array_keys($sectionData) as $titre)
             {
@@ -200,7 +205,6 @@
             else
                 $idModele = $modeleEval;
             //On met les sections au modèles
-            var_dump($sectionData);
             if($modification)
             {
                 //Si modification alors on supprime tout les anciens trucs
@@ -209,7 +213,6 @@
                 $stmt->closeCursor();
             }
 
-            echo $idModele;
             foreach($sectionData as $titre => &$id)
             {
                 $stmt = $this->m_pdo->prepare("INSERT INTO sectionseval(IdModeleEval,IdSection) VALUES (?,?)");

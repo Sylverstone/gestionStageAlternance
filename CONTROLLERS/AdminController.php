@@ -7,7 +7,7 @@
     require_once __DIR__ . "/../Utils/Status.php";
     require_once "./Utils/admin.php";
     require_once __DIR__ . "/ControllerDefenseScheduling.php";
-
+    require_once "./Utils/remonte.php";
     class CAdminController
     {
         private CModelTeacher $m_model;
@@ -36,18 +36,42 @@
                 header("Location: /");
         }
 
+        public function param()
+        {
+            if($_SERVER["REQUEST_METHOD"] === "POST")
+            {
+                $ERemonteValue = ERemonte::tryFrom($_POST["remonte"] ?? "Remonte manuelle") ?? ERemonte::RemonteManuelle;
+                $this->m_model->SetParametrage($ERemonteValue);
+                header("Location:?action=parametre&code=" . errorCode::sucess);
+                exit;                
+            }
+            $params = $this->m_model->GetParametrage();
+            if(!is_array($params))
+                $params = ["remonteAuto" => 0, "remontePeriodique" => 0, "remonteManuelle" => 1];
+            include __DIR__ . "/../VIEWS/admin/OutilsParametrageAdmin.php";
+        }
+
         public function Grille()
         {
             if(canAccessAdmin())
             {
 
                 $ModelStatus = $this->m_defenseModel->GetModelesStatus();
+                $ModelExist = $this->m_defenseModel->GetModelesExistence();
 
-                $soutenanceStage = $ModelStatus["soutenanceInUse"];
-                $soutenancePortfolio = $ModelStatus["portfolioInUse"];
-                $rapport = $ModelStatus["rapportInUse"];
-                $anglais = $ModelStatus["anglaisInUse"];
-                $stage = $ModelStatus["stageInUse"];
+                $soutenanceStageAlreadyInUse = $ModelStatus["soutenanceInUse"];
+                $soutenancePortfolioInUse = $ModelStatus["portfolioInUse"];
+                $rapportInUse = $ModelStatus["rapportInUse"];
+                $anglaisInUse = $ModelStatus["anglaisInUse"];
+                $stageInUse = $ModelStatus["stageInUse"];
+
+                $soutenanceExist = $ModelExist["SOUTENANCEEXIST"];
+                $anglaisExist = $ModelExist["ANGLAISEXIST"];
+                $portfolioExist = $ModelExist["PORTFOLIOEXIST"];
+                $stageExist = $ModelExist["STAGEEXIST"];
+                $rapportExist = $ModelExist["RAPPORTEXIST"];
+
+                $code = errorCode::tryFrom($_GET["code"] ?? 0) ?? errorCode::NoError;
 
                 include __DIR__ . "/../VIEWS/admin/gestiongrille/choix.php";
             }
@@ -96,12 +120,11 @@
                     $IdModeleEval = $_POST["IdModeleEval"];
         
                     $lastYearOfGrille = $this->m_defenseModel->GetLastYearGrille($_POST["type"]);
-                    $anneeDebut = $lastYearOfGrille == date("Y") ? (int)date("Y") + 1 : (int)date("Y");
+                    $anneeDebut = $lastYearOfGrille["anneeDebut"] == date("Y") ? (int)date("Y") + 1 : (int)date("Y");
 
                     if($_SESSION["GrilleData"] === $_SESSION["AncienGrilleData"])
                     {
                         header("Location:?action=Grille");
-                        error_log("Rien a changer redirection vers le menu");
                         exit;
                     }
 
@@ -138,6 +161,7 @@
                         "RAPPORT" => ETypePresentation::RapportInternship
                     }, $anneeDebut, (int)$IdModeleEval, $modification);
 
+                    header("Location:?action=Grille&code=" . errorCode::sucess->value);
                     exit;
                 }
 

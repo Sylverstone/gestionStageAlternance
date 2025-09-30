@@ -1,6 +1,7 @@
 <?php
 
     require_once __DIR__ . "/../Utils/Status.php";
+    require_once "./Utils/remonte.php";
     class CModelTeacher
     {
         private PDO $m_pdo;
@@ -124,6 +125,28 @@
             error_log($whereClause);
             $stmt = $this->m_pdo->query("SELECT * FROM tmpGrille $whereClause;");
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        public function GetParametrage()
+        {
+            $stmt = $this->m_pdo->query("CALL GetParametrage()");
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
+        public function SetParametrage(ERemonte &$value)
+        {
+            switch($value)
+            {
+                case ERemonte::RemonteAuto:
+                    $this->m_pdo->query("UPDATE Parametrage SET remonteAuto = 1 WHERE id = 0");
+                    break;
+                case ERemonte::RemonteManuelle:
+                    $this->m_pdo->query("UPDATE Parametrage SET remonteManuelle = 1 WHERE id = 0");
+                    break;
+                case ERemonte::RemontePeriodique:
+                    $this->m_pdo->query("UPDATE Parametrage SET remontePeriodique = 1 WHERE id = 0");
+                    break;
+            }
         }
 
         public function GetID(string $mail)

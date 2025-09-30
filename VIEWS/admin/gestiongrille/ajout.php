@@ -20,7 +20,7 @@
         <h1><?=$type?></h1>
         <form method="post">
             <input type="hidden" name="type" value="<?=$_GET["type"]?>" />
-            <input type="hidden" name="modification" value="<?=$_GET["modification"]?>" />
+            <input type="hidden" name="modification" value="<?=$modification?>" />
             <input type="hidden" name="IdModeleEval" value="<?=$_SESSION["IdModele"]?>" />
             <section id="grille">
                 <?php $sectionId = 1;
@@ -43,13 +43,19 @@
                     </table>
                     <?php $sectionId++; ?>
                 <?php endforeach; ?>
-                <button type="button" onclick="UpdateGrilleWithNewSection(event)" <?=count($GrilleData) >= 3 ? "disabled" : ""?>>Add section</button>
-                <button type="button" onclick="UpdateGrilleWithNewSection(event,false)" <?=count($GrilleData) <= 1 ? "disabled" : ""?>>Remove section</button>
-                <button type="button" onclick="save()">Enregistrer</button>
-                <button type="button" onclick="submitGrille()">Validée</button>
+                <aside id="button-field">
+                    <div id="section-management">
+                        <button type="button" onclick="UpdateGrilleWithNewSection(event)" <?=count($GrilleData) >= 3 ? "disabled" : ""?>>Ajouter section</button>
+                        <button type="button" onclick="UpdateGrilleWithNewSection(event,false)" <?=count($GrilleData) <= 1 ? "disabled" : ""?>>Retirer section</button>
+                    </div>
+                    <div id="save-management">
+                        <button type="button" onclick="save()">Enregistrer</button>
+                        <button type="button" onclick="submitGrille()">Valider</button>
+                    </div>
+                </aside>
             </section>
-            <button type="button" onclick="resetGrille()">reset</button>
-            <table>
+            <!--<button type="button" onclick="resetGrille()">reset</button>-->
+            <table id="totalTable">
                 <thead>
                     <th>Total</th>
                 </thead>

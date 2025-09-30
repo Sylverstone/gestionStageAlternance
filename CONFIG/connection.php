@@ -26,14 +26,14 @@ class DB
     }
 }
 function getPDO() {
-
-
         $json = file_get_contents(__DIR__ . "/../config.json",true);
         $jsonData = json_decode($json,true);
         $pwd = $jsonData["pwd"] ?? "r";
         $host = $jsonData["host"] ?? "host";
 
-        $pdo = new PDO("mysql:host=127.0.0.1;dbname=gestionsoutenance;charset=utf8mb4", "root", "");
+        $pdo = new PDO("mysql:host=$host;dbname=railway;charset=utf8mb4", "root", $pwd,
+        [PDO::ATTR_PERSISTENT => true]
+        );
 
         return $pdo;
 
