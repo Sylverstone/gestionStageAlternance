@@ -250,11 +250,15 @@
     $stmt->execute();
 
     $result = [];  // tableau final
+    $salles = []; // tableau des salles
 
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $heure = $row['HeureDebut'];
         $salle = $row['NomSalle'];
-
+        if(!in_array($salle,$salles))
+        {
+            $salles[]=$salle;
+        }
         if (!isset($result[$heure])) 
         {
             $result[$heure] = [];
@@ -264,11 +268,11 @@
             'etudiant'        => $row['Etudiant'],
             'enseignantTuteur'=> $row['EnseignantTuteur'],
             'enseignantSecond'=> $row['EnseignantSecond'],
-            'entreprise'      => $row['NomEntreprise']
+            'entreprise'      => $row['NomEntreprise'],
         ];
     }
 
-    return $result;
+    return ['soutenances' => $result, 'salles' => $salles];
 }
 }
 
