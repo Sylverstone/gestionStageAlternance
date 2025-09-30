@@ -95,7 +95,9 @@
                     $modification = $_POST["modification"] == "1" ? true : false;
                     $IdModeleEval = $_POST["IdModeleEval"];
         
-                    
+                    $lastYearOfGrille = $this->m_defenseModel->GetLastYearGrille($_POST["type"]);
+                    $anneeDebut = $lastYearOfGrille == date("Y") ? (int)date("Y") + 1 : (int)date("Y");
+
                     if($_SESSION["GrilleData"] === $_SESSION["AncienGrilleData"])
                     {
                         header("Location:?action=Grille");
@@ -134,7 +136,7 @@
                         "STAGE" => ETypePresentation::EvaluationStage,
                         "ANGLAIS" => ETypePresentation::English,
                         "RAPPORT" => ETypePresentation::RapportInternship
-                    }, (int)$_POST["anneeDebut"], (int)$IdModeleEval, $modification);
+                    }, $anneeDebut, (int)$IdModeleEval, $modification);
 
                     exit;
                 }
@@ -142,7 +144,7 @@
                 $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
 
                 $r = $this->m_defenseModel->GetModelInUse($type);
-                $modification = $r["ModelInUse"];
+                $modification = $r["ModelInUse"] <= 0 ? 1 : 0;
                 if($modification == 1)
                 {
                     $existence  = $this->m_defenseModel->GetOneModelExist($type);
@@ -150,15 +152,12 @@
                     //La modification est mise a vrai quand model n'est pas en utilisation, mais quand il n'existe pas il n'est pas en utilisation aussi !
                     $modification = $existence["existence"] <= 0 ? 0 : 1;
                 }
-
-                echo $modification;
-                exit;
-
                 if(!$type)
                 {
                     echo "";
                     exit;
                 }
+                
                 if(!isset($_SESSION["GrilleData"]) || (isset($_SESSION["GrilleData"]) && $_SESSION["typeGrille"] != $type))
                 {
                     error_log("fetch from db");

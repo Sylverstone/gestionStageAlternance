@@ -50,6 +50,14 @@
             return $stmt->fetch(PDO::FETCH_ASSOC);
         }
 
+        public function GetLastModeleYear(string $type)
+        {
+            //GetLastYearOfGrille
+            $stmt = $this->m_pdo->prepare("CALL GetLastYearOfGrille(?)");
+            $stmt->execute([$type]);
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
         public function GetModelInUse(string $type)
         {
             $stmt = $this->m_pdo->prepare("CALL GetModelInUse(?)");
@@ -181,10 +189,11 @@
 
 
 
+            $t = ETypePresentationToStr($type);
             if(!$modification)
             {
                 $stmt = $this->m_pdo->prepare("INSERT INTO modelesgrilleeval(natureGrille,noteMaxGrille,nomModuleGrilleEvaluation,anneeDebut) VALUES (?,?,?,?)");
-                $stmt->execute([ETypePresentationToStr($type), 20, $nomGrille, $anneeDebut]);
+                $stmt->execute([$t, $total, $nomGrille, $anneeDebut]);
                 $idModele = $this->m_pdo->lastInsertId();
                 $stmt->closeCursor();
             }

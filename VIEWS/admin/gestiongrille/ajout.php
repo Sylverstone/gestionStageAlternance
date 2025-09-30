@@ -12,9 +12,8 @@
 
     <h1><?=$type?></h1>
     <form method="post">
-        <input type="hidden" name="anneeDebut" value="<?=$modification ? date("Y") : date("Y") + 1 ?>" />
         <input type="hidden" name="type" value="<?=$_GET["type"]?>" />
-        <input type="hidden" name="modification" value="<?=$_GET["modification"]?>" />
+        <input type="hidden" name="modification" value="<?=$modification?>" />
         <input type="hidden" name="IdModeleEval" value="<?=$_SESSION["IdModele"]?>" />
         <section id="grille">
             <?php $sectionId = 1;

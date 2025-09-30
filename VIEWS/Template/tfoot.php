@@ -2,12 +2,12 @@
     <tr>
         <td>
             <button type="button" onclick="UpdateSectionWithNewRows(event)" class="addCritere cliquable" sectionName="<?=$sectionName?>" <?=count($datas) >= 5 ? "disabled" : ""?>>
-                New column
+                rajouter critère
             </button>
         </td>        
         <td>
             <button type="button" onclick="UpdateSectionWithNewRows(event,false)" class="rmCritere cliquable" sectionName="<?=$sectionName?>" <?=count($datas) <= 1 ? "disabled" : ""?>>
-                Remove column
+                retirer un critère
             </button>
         </td>
     </tr>                        
