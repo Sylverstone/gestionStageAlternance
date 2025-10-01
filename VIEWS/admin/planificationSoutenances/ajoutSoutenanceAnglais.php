@@ -6,7 +6,7 @@
     <link rel="stylesheet" type="text/css" href="VIEWS/CSS/planifierSoutenances.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
-    <title>Ajout de soutenance</title>
+    <title>Ajout de soutenance Anglais</title>
 </head>
 <body>
     <header>
@@ -18,20 +18,13 @@
             <div id="title">Ajouter une soutenance d'anglais</div>
             <form method="post" class="form-grid">
                 <div class="row">
-                    <!-- Étudiant -->
-                    <div class="cell">
-                        <input type="text" placeholder="Nom étudiant" name="nomEtudiant">
-                    </div>
-                    <div class="cell">
-                        <input type="text" placeholder="Prénom étudiant" name="prenomEtudiant">
-                    </div>
                 
                     <!-- Enseignant tuteur -->
                     <div class="cell">
-                        <input type="text" placeholder="Nom Enseignant" name="nomEnseignantTuteur">
+                        <input type="text" placeholder="Nom Enseignant" name="nomEnseignant">
                     </div>
                     <div class="cell">
-                        <input type="text" placeholder="Prénom enseignant" name="prenomEnseignantTuteur">
+                        <input type="text" placeholder="Prénom enseignant" name="prenomEnseignant">
                     </div>
                 </div>
 
@@ -53,7 +46,7 @@
                 </div>
               
                 <input type="hidden" value="anglais" name="defenseType">
-              
+                <input type="hidden" name="IdEtudiant" value="<?= htmlspecialchars($_GET['idEtu'] ?? '') ?>">
                 <div id="button">
                   <button type="submit" id="ajouter">Ajouter</button>
                 </div>

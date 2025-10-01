@@ -6,7 +6,7 @@
     <link rel="stylesheet" type="text/css" href="VIEWS/CSS/planifierSoutenances.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
-    <title>Ajout de soutenance</title>
+    <title>Ajout de soutenance Stage</title>
 </head>
 <body>
     <header>
@@ -15,16 +15,42 @@
     </header>
     <main>
         <section>
+            <table>
+            <tr>
+                <th>Heure</th>
+                <!--faire un foreach-->
+                <?php foreach($salleTest as $test): ?>
+                    <th><?=$test ?></th>
+                <?php endforeach?>
+            </tr>
+
+            <?php foreach ($result as $heure => $salles): ?>
+                <tr>
+                <td><?= htmlspecialchars($heure) ?></td>
+                <?php foreach ($salleTest as $salle): ?>
+                    <td>
+                    <?php if (isset($salles[$salle])): 
+                            $data = $salles[$salle]; ?>
+                            <b><?= htmlspecialchars($data['etudiant']) ?></b><br>
+                            <?= htmlspecialchars($data['enseignantTuteur']) ?><br>
+                            <?= htmlspecialchars($data['enseignantSecond']) ?><br>
+                            <i><?= htmlspecialchars($data['entreprise']) ?></i>
+                <?php endif; ?>
+                </td>
+                <?php endforeach; ?>
+            </tr>
+            <?php endforeach; ?>
+            </table>
             <div id="title">Ajouter une soutenance de stage</div>
             <form method="POST" class="form-grid">
                 <div class="row">
                     <!-- Étudiant -->
-                    <div class="cell">
-                        <input type="text" placeholder="Nom étudiant" name="nomEtudiant">
+                    <!--<div class="cell">
+                        <input type="text" placeholder="Nom étudiant" name="nomEtudiant" value = >
                     </div>
                     <div class="cell">
                         <input type="text" placeholder="Prénom étudiant" name="prenomEtudiant">
-                    </div>
+                    </div>-->
                 
                     <!-- Enseignant tuteur -->
                     <div class="cell">
@@ -51,7 +77,17 @@
                 
                     <!-- Heure -->
                     <div class="cell">
-                        <input type="time" name="heure">
+                     <select name="heure">
+                            <option value= 08 30>8h30</option>
+                            <option value= 9 30>9h30</option>
+                            <option value= 10 30>10h30</option>
+                            <option value= 11 30>11h30</option>
+                            <option value= 14>14h</option>
+                            <option value= 15>15h</option>
+                            <option value= 16>16h</option>
+                            <option value= 17>17h</option>
+                    </select>
+                        <!--test-->
                     </div>
                 
                     <!-- Salle -->
@@ -60,11 +96,19 @@
                     </div>
                 
                     <!-- Ligne 2 -->
-                    <div class="cell">
-                        <label><input type="checkbox" name="but3sinon2">BUT3</label>
+
+                     <div class="cell">
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="confidentiel"> Confidentiel ?</label>
                     </div>
                     <div class="cell">
-                        <label><input type="checkbox" name="alternanceBUT3">Alternant</label>
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="maitreStage"> Presence du maitre de stage ?</label>
+                    </div>
+                    <div class="cell">
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="but3sinon2"> Cocher si BUT3, sinon BUT2</label>
+                    </div>
+                    <div class="cell">
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="alternanceBUT3"> Cocher si alternant</label>
+
                     </div>
                 
                     <div class="cell">
@@ -87,12 +131,23 @@
                 </div>
               
                 <input type="hidden" value="stage" name="defenseType">
-              
+                <input type="hidden" name="IdEtudiant" value="<?= htmlspecialchars($_GET['idEtu'] ?? '') ?>">
                 <div id="button">
                   <button type="submit" id="ajouter">Ajouter</button>
                 </div>
               </form>
+             
         </section>
     </main>
+    
+    <!--<script>
+        document.getElementsByClassName('form-grid').addEventListener('submit', function(event) {
+            //les checkbox ne renvoient plus true ou null, mais true ou false
+            document.getElementById('hiddenConf').value = document.getElementById('confidentiel').checked ? 1 : 0;
+            document.getElementById('hiddenPres').value = document.getElementById('presenceMaitre').checked ? 1 : 0;
+            document.getElementById('hiddenBUT').value = document.getElementById('BUT3ou2').checked ? 1 : 0;
+            document.getElementById('hiddenAlt').value = document.getElementById('alternant').checked ? 1 : 0;
+        });
+    </script>-->
 </body>
 </html>

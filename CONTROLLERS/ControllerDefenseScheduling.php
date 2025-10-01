@@ -15,7 +15,28 @@
         //passage d'un fichier à l'autre
         public function schedulingDefense() {
             if(canAccessAdmin())
+            {
+                if(!empty($_GET["defenseType"]))
+                    $defenseType = htmlspecialchars($_GET["defenseType"]);
+                else 
+                    $defenseType = "Stage";
+                
+                if($defenseType == "Stage")
+                    $students = $this->m_model->GetStudentWithoutStage();
+                elseif ($defenseType=="Anglais") 
+                    $students = $this->m_model->GetStudentWithoutEnglish();
+                elseif($defenseType == "AllStage")
+                {
+                    $search = empty($_GET["search"]) ? "" : $_GET["search"];
+                    $students = $this->m_model->GetAllStudentWithStage($search);
+                }
+                else
+                {
+                    $search = empty($_GET["search"]) ? "" : $_GET["search"];
+                    $students = $this->m_model->GetAllStudentWithEnglish($search);
+                }
                 include __DIR__ . "/../VIEWS/admin/planificationSoutenances/planifierSoutenances.php";
+            } 
             else
                 header("Location: /");
         }
@@ -23,12 +44,15 @@
         //traitement des données
         public function planNewDefense() 
         {
-
+            $temp = $this->m_model-> GetSoutenance(1);
+            $result = $temp['soutenances'];
+            $salleTest = $temp['salles'];
+            
             if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
                 if (!empty($_POST["defenseType"])) {
                     $defenseType = htmlspecialchars($_POST["defenseType"]);
-                    if ($defenseType == "stage") 
+                    if ($defenseType == "Stage") 
                     {
                         $this->m_model->addStageDefense();
                     } else {
@@ -42,7 +66,7 @@
             }
             else
             {
-                if($_GET['defenseType'] == "stage")
+                if($_GET['defenseType'] == "Stage")
                 {
                      include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
                 }
