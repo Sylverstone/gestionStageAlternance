@@ -70,7 +70,7 @@
                 {
                      include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
                 }
-                else
+                elseif($_GET['defenseType'] == "Anglais")
                 {
                     include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenanceAnglais.php";
                 }

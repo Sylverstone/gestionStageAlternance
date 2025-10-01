@@ -50,7 +50,7 @@
             if (!empty($_POST['date'])                          && !empty($_POST['heure'])
                 && !empty($_POST["IdSalle"])                    && !empty($_POST["nomEnseignantTuteur"])
                 && !empty($_POST["prenomEnseignantTuteur"])     && !empty($_POST["nomSecondEnseignant"])
-                && !empty($_POST["prenomSecondEnseignant"])        && !empty($_POST["nomMaitreStageApp"])
+                && !empty($_POST["prenomSecondEnseignant"])     && !empty($_POST["nomMaitreStageApp"])
                 && !empty($_POST["nomEntreprise"])              && !empty($_POST["villeE"])
                 && !empty($_POST["codePostal"])                 && !empty($_POST["sujet"])
                 )
@@ -59,19 +59,19 @@
                 $IdEtudiant = $_POST['IdEtudiant'];
                 $IdEnseignantTuteur = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignantTuteur']), htmlspecialchars($_POST['prenomEnseignantTuteur']));
                 $IdSecondEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomSecondEnseignant']),
-                                                           htmlspecialchars($_POST['prenomSecondEnseignant']));
+                                                              htmlspecialchars($_POST['prenomSecondEnseignant']));
                 
-                $dateObj = DateTime::createFromFormat('Y-m-d H:i', $_POST["date"] . ' ' . $_POST["heure"] . '00');
-                $date_h = $dateObj->format('Y-m-d H:i:s');
+                $dateObj = DateTime::createFromFormat('Y-m-d H:i', $_POST["date"] . ' ' . $_POST["heure"]); 
+                $date_h = $dateObj->format('Y-m-d H:i');
                 $anneeDebut = $dateObj->format('Y');
                 
                 $sujet = htmlspecialchars($_POST['sujet']);
                 $nomMaitreStage = htmlspecialchars($_POST['nomMaitreStageApp']);
+
                 // on convertit le true ou false de la checkbox en 1 ou 0
                 $presenceMaitreStage = isset($_POST["maitreStage"]);    $presenceMaitreStage = $_POST['maitreStage'] === 'true' ? 1 : 0;
-                $confidentiel = isset($_POST["confidentiel"]);          $confidentiel = $_GET['confidentiel'] === 'true' ? 1 : 0;
-                $but3sinon2 = isset($_POST['but3sinon2']);              $but3sinon2 = $_GET['but3sinon2'] === 'true' ? 1 : 0;
-                $alternance = isset($_POST['alternanceBUT3']);          $alternance = $_GET['alternanceBUT3'] === 'true' ? 1 : 0;
+                $confidentiel = isset($_POST["confidentiel"]);          $confidentiel = $_POST['confidentiel'] === 'true' ? 1 : 0;
+                $alternance = isset($_POST['alternanceBUT3']);          $alternance = $_POST['alternanceBUT3'] === 'true' ? 1 : 0;
 
 
                 $data = ["presenceMaitreStageApp" => $presenceMaitreStage , 
@@ -99,6 +99,10 @@
                 $IdEntreprise = $this->m_pdo->lastInsertId();
                 
                 //liaison dans la table anneeStage
+                $stmt = $this->m_pdo->prepare("select IsBut3(?)"); 
+                $stmt->execute([$IdEtudiant]);           
+                $but3sinon2 = $stmt->fetch(PDO::FETCH_ASSOC);
+
                 $stmt = $this->m_pdo->prepare("INSERT INTO anneestage(anneeDebut,IdEtudiant,IdEntreprise,but3sinon2,alternanceBUT3,nomMaitreStageApp,sujet) 
                                                VALUES (?,?,?,?,?,?,?);"
                                              );
@@ -293,6 +297,18 @@
                                      inner join evalanglais  on evalanglais.IdEtudiant = etudiantsbut2ou3.IdEtudiant 
                                      Where nom LIKE '%$search%'
                                      ORDER BY nom ASC");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function GetAllProfesseurs()
+    {
+        $stmt = $this->m_pdo->query("SELECT enseignants.nom, enseignants.prenom FROM enseignants");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function GetAllSalles()
+    {
+        $stmt = $this->m_pdo->query("SELECT salles.IdSalle FROM salles");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
