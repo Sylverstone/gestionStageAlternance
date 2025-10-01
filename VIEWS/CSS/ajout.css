@@ -1,0 +1,114 @@
+body{
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-image: url("../Images/Fond.webp"); 
+  background-size: contain; 
+  background-repeat: no-repeat; 
+  height: 100vh;    
+  background-color: black; 
+  color: #4be852;
+}
+
+main
+{
+  text-align: center;
+}
+
+#totalTable
+{
+  width: 25vw;
+  margin-bottom: 5em;
+}
+
+table {
+  border: 2px solid #4be852;
+  border-radius: 0px;
+  background-color: black;
+
+  box-shadow: 0 0 10px #4be852;
+  margin-bottom: 20px;
+}
+
+th, td {
+  border: 1px solid #4be852;
+  padding: 10px;
+}
+
+textarea {
+  width: 300px;
+  height: 100px;
+  padding: 10px;
+  background: black;
+
+  color: #4be852;
+  border-radius: 8px;
+}
+
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 10px #ffffff;
+  border: 2px solid #ffffff;
+}
+
+button {
+  background-color: black;
+  color: #4be852;
+  border: 2px solid #4be852;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 5px #4be852;
+    transition: 0.3s;
+    margin: 10px;
+}
+
+button:hover {
+  background-color: #4be852;
+  color: black;
+
+}
+
+input[type="number"] {
+  margin: 10px;
+  padding: none !important;
+  background: black;
+  border: 2px solid #4be852;
+  color: #4be852;
+  border-radius: 8px;
+  height: 3em;
+
+}
+
+input[type="number"]:focus {
+  outline: none;
+  box-shadow: 0 0 10px #ffffff;
+  border: 2px solid #ffffff;
+}
+
+form
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-bottom: 2em;
+}
+
+#button-field
+{
+  margin-bottom: 2em;
+}
+
+[id$="management"]
+{
+  
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+
+  & button 
+  {
+    width: 10em;
+  }
+}

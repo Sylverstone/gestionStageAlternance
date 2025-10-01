@@ -46,10 +46,44 @@
 
         public function GetModelesStatus()
         {
-            $stmt = $this->m_pdo->query("CALL GetModelExist()");
+            $stmt = $this->m_pdo->query("CALL MostRecentModelUse()");
             return $stmt->fetch(PDO::FETCH_ASSOC);
         }
 
+        public function GetModelesExistence()
+        {
+            $stmt = $this->m_pdo->query("CALL GetModelExist()");
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+        
+        public function GetLastModeleYear(string $type)
+        {
+            //GetLastYearOfGrille
+            $stmt = $this->m_pdo->prepare("CALL GetLastYearOfGrille(?)");
+            $stmt->execute([$type]);
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
+        public function GetModelInUse(string $type)
+        {
+            $stmt = $this->m_pdo->prepare("CALL GetModelInUse(?)");
+            $stmt->execute([$type]);
+            return $stmt->fetch(PDO::FETCH_ASSOC);            
+        }
+
+        public function GetOneModelExist(string $nature)
+        {
+            $stmt = $this->m_pdo->prepare("CALL GetOneModelExist(?)");
+            $stmt->execute([$nature]);
+            return $stmt->fetch(PDO::FETCH_ASSOC);            
+        }
+
+        public function GetLastYearGrille(string $type)
+        {
+            $stmt = $this->m_pdo->prepare("CALL GetLastYearOfGrille(?)");
+            $stmt->execute([$type]);
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
         public function GetLastModele(string $type)
         {
             $stmt = $this->m_pdo->prepare("CALL PROCEDURE_GetInfo(?)");
@@ -57,6 +91,142 @@
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
+        public function SaveNewModele(array $body, ETypePresentation $type, int $anneeDebut, int $modeleEval, bool $modification)
+        {
+
+            //Pour créer un nouveau modèle c'est bien, mais pour recréer un ancien c'est extrement mid ! faudrait récupérer l'id du modele actuelle déjà, puis fait des trucs en fonctions.
+            $nomGrille = "";
+            switch ($type) {
+                case ETypePresentation::DefenseInternship:
+                    $nomGrille = "Grille d'évaluation des soutenances $anneeDebut";
+                    break;
+                
+                case ETypePresentation::Portfolio:
+                    $nomGrille = "Grille d'évaluation des portfolios $anneeDebut";
+                    break;
+                
+                case ETypePresentation::English:
+                    $nomGrille = "Grille d'évaluation des soutenances d'anglais $anneeDebut";
+                    break;
+
+                case ETypePresentation::EvaluationStage:
+                    $nomGrille = "Grille d'évaluation du stage $anneeDebut";
+                    break;
+                
+                case ETypePresentation::RapportInternship:
+                    $nomGrille = "Grille d'évaluation du rapport de stage $anneeDebut";
+                    break;
+                
+                default:
+                    $nomGrille = "Grille d'évaluation inconnu $anneeDebut";
+                    break;
+            }
+
+            //titre et id des sections
+            $sectionData = [];
+            foreach(array_keys($body) as $key)
+            {
+                if(array_key_exists($key,$sectionData))
+                    continue;
+                $sectionData[$key] = -1; //val par défaut
+            }
+
+            $stmt = $this->m_pdo->prepare("INSERT INTO sectioncritereeval(titre) VALUES (?)");
+            foreach(array_keys($sectionData) as $titre)
+            {
+                //On crée la section                
+                $stmt->execute([$titre]);
+                $sectionData[$titre] = $this->m_pdo->lastInsertId();
+                $stmt->closeCursor();
+            }            
+            $total = 0;
+            foreach($body as $sectionTitre => &$critereData)
+            {
+                foreach($critereData as &$critere)
+                {
+                    $idCritere = &$critere["IdCritere"];
+                    $idSection = (int)$sectionData[$sectionTitre];
+                    $noteMax = (int)$critere["noteMax"];
+                    $total += $noteMax;
+                    $descLongue = $critere["descLongue"];
+                    $descCourte = $critere["descCourte"];
+
+                    $stmt = $this->m_pdo->prepare("CALL CritereIsInSection(?,?)");
+                    $stmt->execute([$idCritere,$idSection]);
+                    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+                    $stmt->closeCursor();
+
+                    $CritereExist = $idCritere != -1;
+
+                    if(!$CritereExist)
+                    {
+                        //Si le critère existe pas on le créer, sans soucis.
+                        $stmt = $this->m_pdo->prepare("INSERT INTO critereseval(descLongue,descCourte) VALUES (?,?)");
+                        $stmt->execute([$descLongue,$descCourte]);     
+                        $idCritere = $this->m_pdo->lastInsertId();         
+                        $stmt->closeCursor();      
+                    }
+                    else
+                    {
+                        $stmt = $this->m_pdo->query("SELECT descLongue,descCourte FROM critereseval WHERE IdCritere = $idCritere");
+                        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+                        $stmt->closeCursor();
+
+                        if(!($result["descLongue"] == $critere["descLongue"] && $result["descCourte"] == $critere["descCourte"]))
+                        {
+                            $change = true;
+                            //Le critere est pas le même que dans la bdd
+                            $stmt = $this->m_pdo->prepare("INSERT INTO critereseval(descLongue,descCourte) VALUES (?,?)");
+                            $stmt->execute([$descLongue,$descCourte]);
+                            $stmt->closeCursor();
+                            $critere["IdCritere"] = $this->m_pdo->lastInsertId();
+                            $idCritere = $this->m_pdo->lastInsertId();
+                        }
+                    }
+
+                    //Ajout des critères à la section;
+                    $stmt = $this->m_pdo->prepare("INSERT INTO sectioncontenircriteres(IdSection,IdCritere,ValeurMaxCritereEVal) VALUES(?,?,?)");
+                    $stmt->execute([$idSection,$idCritere,$noteMax]);
+                    $stmt->closeCursor();
+
+                }
+            }
+
+
+
+            $t = ETypePresentationToStr($type);
+            if(!$modification)
+            {
+                $stmt = $this->m_pdo->prepare("INSERT INTO modelesgrilleeval(natureGrille,noteMaxGrille,nomModuleGrilleEvaluation,anneeDebut) VALUES (?,?,?,?)");
+                $stmt->execute([$t, $total, $nomGrille, $anneeDebut]);
+                $idModele = $this->m_pdo->lastInsertId();
+                $stmt->closeCursor();
+            }
+            else
+                $idModele = $modeleEval;
+            //On met les sections au modèles
+            if($modification)
+            {
+                //Si modification alors on supprime tout les anciens trucs
+                $stmt = $this->m_pdo->prepare("DELETE FROM sectionseval WHERE IdModeleEval = ?");
+                $stmt->execute([$idModele]);
+                $stmt->closeCursor();
+            }
+
+            foreach($sectionData as $titre => &$id)
+            {
+                $stmt = $this->m_pdo->prepare("INSERT INTO sectionseval(IdModeleEval,IdSection) VALUES (?,?)");
+                $stmt->execute([$idModele,$id]);
+                $stmt->closeCursor();
+            }
+
+            unset($_SESSION["GrilleData"]);
+            unset($_SESSION["typeGrille"]);
+            unset($_SESSION["AncienGrilleData"]);
+
+        }
+
+    
         //ajouter une soutenance STAGE/PORTFOLIO
         public function addStageDefense() {
             ##récupération infos soutenance remettre && !empty($_POST['confidentiel'])

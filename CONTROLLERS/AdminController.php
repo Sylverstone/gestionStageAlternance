@@ -7,7 +7,7 @@
     require_once __DIR__ . "/../Utils/Status.php";
     require_once "./Utils/admin.php";
     require_once __DIR__ . "/ControllerDefenseScheduling.php";
-
+    require_once "./Utils/remonte.php";
     class CAdminController
     {
         private CModelTeacher $m_model;
@@ -15,7 +15,7 @@
         private CModelDefenseScheduling $m_defenseModel;
 
         private array $m_templateNewCritere = ["titre" => "Titre de section", "description" => "Une description",
-        "descCourte" => "Critère de section", "descLongue" => "Description du critère de section","noteMaxCritere" => 1,"IdCritere" => 0];
+        "descCourte" => "Critère de section", "descLongue" => "Description du critère de section","noteMaxCritere" => 1,"IdCritere" => -1];
 
        private array $m_templateNewSection;
        
@@ -26,7 +26,6 @@
             $this->m_defenseModel = new CModelDefenseScheduling($pdo);
             $this->m_templateNewSection = ["Nouvelle section" => []];
             array_push($this->m_templateNewSection["Nouvelle section"], $this->m_templateNewCritere);
-
         }
 
         public function AdminIndex()
@@ -37,125 +36,47 @@
                 header("Location: /");
         }
 
+        public function param()
+        {
+            if($_SERVER["REQUEST_METHOD"] === "POST")
+            {
+                $ERemonteValue = ERemonte::tryFrom($_POST["remonte"] ?? "Remonte manuelle") ?? ERemonte::RemonteManuelle;
+                $this->m_model->SetParametrage($ERemonteValue);
+                header("Location:?action=parametre&code=" . errorCode::sucess);
+                exit;                
+            }
+            $params = $this->m_model->GetParametrage();
+            if(!is_array($params))
+                $params = ["remonteAuto" => 0, "remontePeriodique" => 0, "remonteManuelle" => 1];
+            include __DIR__ . "/../VIEWS/admin/OutilsParametrageAdmin.php";
+        }
+
         public function Grille()
         {
             if(canAccessAdmin())
             {
 
                 $ModelStatus = $this->m_defenseModel->GetModelesStatus();
+                $ModelExist = $this->m_defenseModel->GetModelesExistence();
 
-                $soutenanceStage = $ModelStatus["SOUTENANCEEXIST"];
-                $soutenancePortfolio = $ModelStatus["PORTFOLIOEXIST"];
-                $rapport = $ModelStatus["RAPPORTEXIST"];
-                $anglais = $ModelStatus["ANGLAISEXIST"];
+                $soutenanceStageAlreadyInUse = $ModelStatus["soutenanceInUse"];
+                $soutenancePortfolioInUse = $ModelStatus["portfolioInUse"];
+                $rapportInUse = $ModelStatus["rapportInUse"];
+                $anglaisInUse = $ModelStatus["anglaisInUse"];
+                $stageInUse = $ModelStatus["stageInUse"];
+
+                $soutenanceExist = $ModelExist["SOUTENANCEEXIST"];
+                $anglaisExist = $ModelExist["ANGLAISEXIST"];
+                $portfolioExist = $ModelExist["PORTFOLIOEXIST"];
+                $stageExist = $ModelExist["STAGEEXIST"];
+                $rapportExist = $ModelExist["RAPPORTEXIST"];
+
+                $code = errorCode::tryFrom($_GET["code"] ?? 0) ?? errorCode::NoError;
 
                 include __DIR__ . "/../VIEWS/admin/gestiongrille/choix.php";
             }
             else
                 header("Location:/");
-        }
-
-        public function RmSectionWithNewColumn()
-        {
-            if(canAccessAdmin())
-            {
-                error_log("Updating");
-                $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
-                if(!$type)
-                {
-                    echo "";
-                    exit;
-                }
-                $GrilleData = $_SESSION["GrilleData"];
-                $copyTemp = array_slice($this->m_templateNewCritere, 0);
-
-                array_pop($GrilleData[$_GET["sectionName"]]);
-                $_SESSION["GrilleData"] = $GrilleData;
-                include __DIR__ . "/../VIEWS/admin/gestiongrille/Template/form.php";
-                
-            }
-            else
-            {
-                echo "";
-            }
-                
-        }
-    
-        public function UpdateSectionWithNewColumn()
-        {
-            if(canAccessAdmin())
-            {
-                error_log("Updating");
-                $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
-                if(!$type)
-                {
-                    echo "";
-                    exit;
-                }
-                $GrilleData = $_SESSION["GrilleData"];
-                $copyTemp = array_slice($this->m_templateNewCritere, 0);
-
-                $copyTemp["titre"] = $_GET["sectionName"];
-                $copyTemp["IdCritere"] = count($GrilleData[$_GET["sectionName"]]);
-                error_log(count($GrilleData[$_GET["sectionName"]]));
-                array_push($GrilleData[$_GET["sectionName"]],$copyTemp);
-                $_SESSION["GrilleData"] = $GrilleData;
-                include __DIR__ . "/../VIEWS/admin/gestiongrille/Template/form.php";
-                error_log(count($GrilleData[$_GET["sectionName"]]));
-                
-            }
-            else
-            {
-                error_log("else");
-                echo "";
-            }
-                
-        }
-
-        public function RmGrilleWithNewSection()
-        {
-            if(canAccessAdmin())
-            {
-                
-                $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
-                if(!$type)
-                {
-                    echo "";
-                    exit;
-                }
-                $GrilleData = $_SESSION["GrilleData"];    
-                if(count($GrilleData) > 1)
-                {
-                    array_pop($GrilleData);
-                    $_SESSION["GrilleData"] = $GrilleData;
-                    include __DIR__ . "/../VIEWS/admin/gestiongrille/Template/form.php";
-                }
-        
-
-  
-            }
-            else
-                echo "";
-        }
-
-        public function UpdateGrilleWithNewSection()
-        {
-            if(canAccessAdmin())
-            {
-                $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
-                if(!$type)
-                {
-                    echo "";
-                    exit;
-                }
-                $GrilleData = $_SESSION["GrilleData"];    
-                $GrilleData[array_keys($this->m_templateNewSection)[0]] = array_values($this->m_templateNewSection)[0];
-                $_SESSION["GrilleData"] = $GrilleData;
-                include __DIR__ . "/../VIEWS/admin/gestiongrille/Template/form.php";
-  
-            }
-            else
-                echo "";
         }
 
         private function ParseGrille(array $Grille)
@@ -193,25 +114,98 @@
         {
             if(canAccessAdmin())
             {
+                if($_SERVER["REQUEST_METHOD"] == "POST")
+                {
+                    $modification = $_POST["modification"] == "1" ? true : false;
+                    $IdModeleEval = $_POST["IdModeleEval"];
+        
+                    $lastYearOfGrille = $this->m_defenseModel->GetLastYearGrille($_POST["type"]);
+                    $anneeDebut = $lastYearOfGrille["anneeDebut"] == date("Y") ? (int)date("Y") + 1 : (int)date("Y");
+
+                    if($_SESSION["GrilleData"] === $_SESSION["AncienGrilleData"])
+                    {
+                        header("Location:?action=Grille");
+                        exit;
+                    }
+
+                    $GrilleData = [];
+                    $i = 1;
+                    while(isset($_POST["SectionName$i"]))
+                    {
+                        $GrilleData[$_POST["SectionName$i"]] = [];
+                        $i++;
+                    }
+
+                    $id = 1;
+                    foreach($GrilleData as $key => &$value)
+                    {
+                        $i = 1;
+                        while(isset($_POST["{$id}CritereEval$i"]))
+                        {
+                            $nomCritere = $_POST["{$id}CritereEval$i"];
+                            $desc = $_POST["{$id}DescriptionCritereEval$i"];
+                            $noteMax = (int)$_POST["{$id}NoteCritereEval$i"];
+                            $idCritere = $_POST["{$id}IdCritere$i"];
+
+                            array_push($value, ["descCourte" => $nomCritere, "descLongue" => $desc, "noteMax" => $noteMax, "IdCritere" => $idCritere]);
+                            $i++;
+                        }
+                        $id++;
+                    }
+
+                    $this->m_defenseModel->SaveNewModele($GrilleData, match($_SESSION["typeGrille"]){
+                        "SOUTENANCE" => ETypePresentation::DefenseInternship,
+                        "PORTFOLIO" => ETypePresentation::Portfolio,
+                        "STAGE" => ETypePresentation::EvaluationStage,
+                        "ANGLAIS" => ETypePresentation::English,
+                        "RAPPORT" => ETypePresentation::RapportInternship
+                    }, $anneeDebut, (int)$IdModeleEval, $modification);
+
+                    header("Location:?action=Grille&code=" . errorCode::sucess->value);
+                    exit;
+                }
+
                 $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
+
+                $r = $this->m_defenseModel->GetModelInUse($type);
+                $modification = $r["ModelInUse"] <= 0 ? 1 : 0;
+                if($modification == 1)
+                {
+                    $existence  = $this->m_defenseModel->GetOneModelExist($type);
+                    //Si la modification est activé, alors que le model n'existe pas encore, on met la modif a 0 car on doit l'ajouter.
+                    //La modification est mise a vrai quand model n'est pas en utilisation, mais quand il n'existe pas il n'est pas en utilisation aussi !
+                    $modification = $existence["existence"] <= 0 ? 0 : 1;
+                }
                 if(!$type)
                 {
                     echo "";
                     exit;
                 }
-                if(!isset($_SESSION["GrilleData"]))
+                
+                if(!isset($_SESSION["GrilleData"]) || (isset($_SESSION["GrilleData"]) && $_SESSION["typeGrille"] != $type))
                 {
+                    error_log("fetch from db");
                     $Grille = $this->m_defenseModel->GetLastModele($type);
-                    $GrilleData =$this->ParseGrille($Grille);
+                    $IdModele = count($Grille) == 0 ? -1 : $Grille[0]["IdModeleEval"];
+                    $_SESSION["IdModele"] = $IdModele;
+                    $GrilleData = $this->ParseGrille($Grille);
+                    $_SESSION["AncienGrilleData"] = $GrilleData;
                 }
                 else
                 {
+                    error_log("caching");
                     $GrilleData = $_SESSION["GrilleData"];
                 }
 
+                if(!isset($_SESSION["AncienGrilleData"]))
+                {
+                    $_SESSION["AncienGrilleData"] = $GrilleData;
+                }
 
                 $_SESSION["GrilleData"] = $GrilleData;
+                $_SESSION["typeGrille"] = $type;
 
+                $errorCode = errorCode::from($_GET["errorCode"] ?? 0) ?? errorCode::NoError;
                 include __DIR__ . "/../VIEWS/admin/gestiongrille/ajout.php" ;
             }
             else

@@ -28,7 +28,7 @@
                         <?php include __DIR__ . "/../../Template/grille.php" ?>
                         <?php $lastSection = $grille["titre"] ?>
                     <?php else: ?>
-                        <?php include __DIR__ . "/../../Template/tr.php"?>
+                        <?php include __DIR__ . "/../../Template/tr2.php"?>
                         <?php if($iter == count($Grille) - 1) :?>
                             
                         <?php endif ?>

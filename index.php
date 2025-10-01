@@ -61,6 +61,13 @@
             $_SESSION["IdEtudiant"]
         );
     }
+
+    if(!($action == "Grille" || $action == "ChangeGrille"))
+    {
+        unset($_SESSION["GrilleData"]);
+        unset($_SESSION["AncienGrilleData"]);
+        unset($_SESSION["typeGrille"]);
+    }
         
     switch($action)
     {
@@ -72,25 +79,10 @@
 
         case "ChangeGrille":
             $adminController->ChangeGrille();
-            break;
+            break; 
 
-        case "addColumn":
-            $adminController->UpdateSectionWithNewColumn();
-            break;
-
-
-        case "rmColumn":
-            $adminController->RmSectionWithNewColumn();
-            break;
-
-        case "addSection":
-            $adminController->UpdateGrilleWithNewSection();
-            break;
-
-        case "rmSection":
-            $adminController->RmGrilleWithNewSection();
-            break;
         /**************** */
+        
         /**SALLE*/
 
         case 'Salles':
@@ -183,7 +175,10 @@
             break;
             
         case "parametre":
-            $userController->param();
+            if(canAccessAdmin())
+                $adminController->param();
+            else
+                $userController->param();
             break;
         case "pageC":
             $userController->afficherGrilles($_GET['id']);
@@ -198,6 +193,7 @@
             break;
             
         default:
+            
             if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();
             else

@@ -1,10 +1,14 @@
 <tfoot>
     <tr>
-        <td onclick="UpdateSectionWithNewRows(event)" class="addCritere cliquable" sectionName="<?=$data["titre"]?>">
-            New column
+        <td>
+            <button type="button" onclick="UpdateSectionWithNewRows(event)" class="addCritere cliquable" sectionName="<?=$sectionName?>" <?=count($datas) >= 5 ? "disabled" : ""?>>
+                Rajouter critère
+            </button>
         </td>        
-        <td onclick="UpdateSectionWithNewRows(event,false)" class="rmCritere cliquable" sectionName="<?=$data["titre"]?>">
-            Remove column
+        <td>
+            <button type="button" onclick="UpdateSectionWithNewRows(event,false)" class="rmCritere cliquable" sectionName="<?=$sectionName?>" <?=count($datas) <= 1 ? "disabled" : ""?>>
+                Retirer un critère
+            </button>
         </td>
     </tr>                        
 </tfoot>
