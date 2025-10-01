@@ -312,13 +312,13 @@
 
     public function GetAllProfesseurs()
     {
-        $stmt = $this->m_pdo->query("SELECT enseignants.nom, enseignants.prenom FROM enseignants");
+        $stmt = $this->m_pdo->query("SELECT enseignants.nom as Nom, enseignants.prenom as Prenom FROM enseignants");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function GetAllSalles()
     {
-        $stmt = $this->m_pdo->query("SELECT salles.IdSalle FROM salles");
+        $stmt = $this->m_pdo->query("SELECT salles.IdSalle  as id FROM salles");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

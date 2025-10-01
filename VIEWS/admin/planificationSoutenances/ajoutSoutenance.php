@@ -15,15 +15,14 @@
     </header>
     <main>
         <section>
+            <!--tableau -->
             <table>
             <tr>
                 <th>Heure</th>
-                <!--faire un foreach-->
                 <?php foreach($salleTest as $test): ?>
                     <th><?=$test ?></th>
                 <?php endforeach?>
             </tr>
-
             <?php foreach ($result as $heure => $salles): ?>
                 <tr>
                 <td><?= htmlspecialchars($heure) ?></td>
@@ -41,18 +40,22 @@
             </tr>
             <?php endforeach; ?>
             </table>
+
+            <!--formulaire -->
             <div id="title">Ajouter une soutenance de stage</div>
             <form method="POST" class="form-grid">
                 <div class="row">
-                    <!-- Étudiant -->
-                    <!--<div class="cell">
-                        <input type="text" placeholder="Nom étudiant" name="nomEtudiant" value = >
-                    </div>
-                    <div class="cell">
-                        <input type="text" placeholder="Prénom étudiant" name="prenomEtudiant">
-                    </div>-->
-                
                     <!-- Enseignant tuteur -->
+                     <select>
+                        <?php foreach($salle_p as $s): ?>
+                            <option value= <?=$s['id']?>> <?= $s['id']?> </option>
+                        <?php endforeach; ?>
+                     </select>
+                     <select>
+                        <?php foreach($professeur as $p): ?>
+                            <option value= <?=$p['Nom'] . $p['Prenom']?>> <?= $p['Nom'] .' '. $p['Prenom']?> </option>
+                        <?php endforeach; ?>
+                     </select>
                     <div class="cell">
                         <input type="text" placeholder="Nom Enseignant tuteur" name="nomEnseignantTuteur">
                     </div>
