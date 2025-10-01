@@ -61,10 +61,10 @@
                 
                     <!-- Ligne 2 -->
                     <div class="cell">
-                        <label><input type="checkbox" name="but3sinon2"> Cocher si BUT3, sinon BUT2</label>
+                        <label><input type="checkbox" name="but3sinon2">BUT3</label>
                     </div>
                     <div class="cell">
-                        <label><input type="checkbox" name="alternanceBUT3"> Cocher si alternant</label>
+                        <label><input type="checkbox" name="alternanceBUT3">Alternant</label>
                     </div>
                 
                     <div class="cell">

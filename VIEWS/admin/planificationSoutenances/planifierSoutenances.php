@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="VIEWS/CSS/stylesAccueilAdmin.css">
+    <link rel="stylesheet" href="VIEWS/CSS/stylesPlanificationSoutenance.css">
+    <!-- <link rel="stylesheet" href="VIEWS/CSS/stylesAccueilAdmin.css"> -->
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
     <title>Planification soutenances</title>
@@ -15,12 +16,14 @@
     </header>
     <main>
         <section>
-            <div class="field-top"><!--affichez les soutenances ici -->
-
-            </div>
+            <div class="field-top"><!--affichez les soutenances ici --></div>
         </section>
-        <a href="?action=AjouterSoutenance&defenseType=stage">Ajouter une soutenance de stage</a>
-        <a href="?action=AjouterSoutenance&defenseType=anglais">Ajouter une soutenance d'anglais</a>
+
+
+        <div class="boutons">
+            <a href="?action=AjouterSoutenance&defenseType=stage">Ajouter une soutenance de stage</a>
+            <a href="?action=AjouterSoutenance&defenseType=anglais" class="">Ajouter une soutenance d'anglais</a>
+        </div>
     </main>
 </body>
 </html>

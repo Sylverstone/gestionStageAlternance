@@ -1,0 +1,65 @@
+
+body,html
+{
+  min-height: 100vh;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+
+    background-color: black;
+    background-image: url("../Images/Fond.webp");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+
+main{
+    
+    place-items: center;
+    height: 400px;
+    width: 100%;
+
+    .boutons{
+        height: 100%;
+        margin-top: 15%;
+        display: flex;
+        flex-direction: column;
+
+        a{
+            color: #4be852;
+            padding: 15px;
+            font-size: clamp(1rem,2vw,1.5em) ;
+            border-radius: 20px;
+            border: 2px solid #4be852;
+            background-color: #040d04;
+            margin-top: 2em;
+        }
+
+        & a:first-of-type
+        {
+            margin-top: none !important;
+        }
+    }
+}
+ 
+
+
+[class^="field"]
+{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+
+.field-middle {
+    display: grid;
+    grid-template-columns: auto auto;
+    place-items: center;
+    margin-top: 3.5em;
+    margin-bottom: 3.5em;
+  }
