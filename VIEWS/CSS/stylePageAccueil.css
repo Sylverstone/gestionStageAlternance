@@ -134,6 +134,34 @@ input{
   margin: 12px 0;
 }
 
+
+
+td 
+{
+  & a 
+  {
+    all : unset;
+    position: relative;
+
+
+  }
+}
+
+td 
+{
+  & form 
+  {
+    margin-bottom: 0;
+  }
+  
+  & input[type="submit"]
+  {
+    position: relative;
+    background-color: transparent !important;
+    text-decoration: underline;
+  }
+}
+
 input[type=checkbox]{
   margin-left: 20px;
 }
@@ -153,6 +181,22 @@ input[type=checkbox]{
   {
     border: none;
   }
+}
+
+
+.fondB3-alternance
+{
+  background-color: #e97c7c;
+}
+
+.fondB3-stage
+{
+  background-color: #be5fca;
+}
+
+.fond-stage 
+{
+  background-color: #6383c9;
 }
 
 
@@ -180,6 +224,7 @@ input[type=submit]{
   text-align: center;
   font-size: 25px;
 }
+
 
 
 

@@ -4,11 +4,11 @@
     class CModelDefenseScheduling
     {
         private PDO $m_pdo;
-
         public function __construct(PDO $pdo)
         {
             $this->m_pdo = $pdo;
         }
+
 
         public function getTeacherByName(string $nom, string $prenom) {
             //préparation requête
@@ -18,8 +18,17 @@
             $stmt->bindParam(2, $prenom);
             //exécution
             $stmt->execute();
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
             //retour de la valeur
-            return $stmt->fetch(PDO::FETCH_ASSOC);
+            return $row ? $row['IdEnseignant'] : null;
+        }
+
+        public function GetDefenses(string $filter)
+        {
+            $stmt = $this->m_pdo->prepare("CALL GetSoutenances(?)");
+            $stmt->execute([$filter]);
+            $stmt = $this->m_pdo->query("SELECT * FROM tmpSoutenances");
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);         
         }
 
         public function getStudentByName(string $nom, string $prenom) {
@@ -31,30 +40,68 @@
             //exécution
             $stmt->execute();
             //retour de la valeur
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $row ? $row['IdEtudiant'] : null;
+        }
+
+        public function GetModelesStatus()
+        {
+            $stmt = $this->m_pdo->query("CALL GetModelExist()");
             return $stmt->fetch(PDO::FETCH_ASSOC);
         }
 
+        public function GetLastModele(string $type)
+        {
+            $stmt = $this->m_pdo->prepare("CALL PROCEDURE_GetInfo(?)");
+            $stmt->execute([$type]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
 
         //ajouter une soutenance STAGE/PORTFOLIO
         public function addStageDefense() {
-            //récupération infos soutenance
-            if (!empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date_h']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignantTuteur"]) && !empty($_POST["prenomEnseignantTuteur"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
+            ##récupération infos soutenance remettre && !empty($_POST['confidentiel'])
+            ## à remettre : !empty($_POST['presenceMaitreStageApp'])  &&
+            if (!empty($_POST['date']) && !empty($_POST['heure']) 
+                && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignantTuteur"]) && !empty($_POST["prenomEnseignantTuteur"])
+                && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]) && !empty($_POST["nomMaitreStageApp"])
+                && !empty($_POST["nomEntreprise"]) && !empty($_POST["villeE"]) && !empty($_POST["codePostal"])
+                && isset($_POST["but3sinon2"]) && isset($_POST["alternanceBUT3"]) && !empty($_POST["sujet"])
+                )
             {
-                if (htmlspecialchars($_POST['nomSecondEnseignant'])!=NULL && htmlspecialchars($_POST['prenomSecondEnseignant'])!=NULL)
-                    $IdSecondEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomSecondEnseignant']), htmlspecialchars($_POST['prenomSecondEnseignant']));
-                else
-                    $IdSecondEnseignant = NULL;
+                ##verifier que c'est pas null ou alors le faire dans la fonction
+                if (!empty($_POST['nomSecondEnseignant']) && !empty($_POST['prenomSecondEnseignant'])) {
+                    $IdSecondEnseignant = $this->getTeacherByName(
+                                                                htmlspecialchars($_POST['nomSecondEnseignant']),
+                                                                htmlspecialchars($_POST['prenomSecondEnseignant']));
+}               else {
+                        $IdSecondEnseignant = null;
+                     }
+
                 $IdEtudiant = $this->getStudentByName(htmlspecialchars($_POST['nomEtudiant']), htmlspecialchars($_POST['prenomEtudiant']));
                 $IdEnseignantTuteur = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignantTuteur']), htmlspecialchars($_POST['prenomEnseignantTuteur']));
-                $date = date_parse(htmlspecialchars($_POST['date_h']));
-                $anneeDebut = $date['year'];
-                $data = ["presenceMaitreStageApp" => htmlspecialchars($_POST["presenceMaitreStageApp"]), "confidentiel" => htmlspecialchars($_POST["confidentiel"]),
-                        "date_h" => htmlspecialchars($_POST["date_h"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
-                        "IdEnseignantTuteur" => $IdEnseignantTuteur, "IdSecondEnseignant" => $IdSecondEnseignant, 'IdEtudiant' => $IdEtudiant, 'anneeDebut' => $anneeDebut];
+                
+                ##problème sur la gestion de la date (ne s'affiche pas correctement dans la base)
+                $date_h = strtotime(htmlspecialchars($_POST["date"]) . ' ' . htmlspecialchars($_POST["heure"]));
+                $anneeDebut = date("Y", $date_h);
+                
+                ##presence maitre de stage : htmlspecialchars($_POST["presenceMaitreStageApp"])
+                ## confidentiel :  htmlspecialchars($_POST["confidentiel"])
+                ##remettre les differents données 
+                $data = ["presenceMaitreStageApp" => 1, "confidentiel" => 1,
+                        "date_h" => $date_h, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
+                        "IdEnseignantTuteur" => $IdEnseignantTuteur, 
+                        "IdSecondEnseignant" => $IdSecondEnseignant, 
+                        'IdEtudiant' => $IdEtudiant, 
+                        'anneeDebut' => 2025,
+                        "IdModeleEval" => 1, "Statut" => "SAISIE"
+                        ];
            
                 //préparation requête
-                $stmt = $this->m_pdo->prepare("INSERT INTO evalstage ('presenceMaitreStageApp', 'confidentiel', 'date_h', 'IdSalle', 'IdEnseignantTuteur', 'IdSecondEnseignant', 'IdEtudiant', 'anneeDebut', 'Statut' )
-                                                VALUES (:presenceMaitreStageApp, :confidentiel, :date_h, :IdSalle, :IdEnseignantTuteur, :IdSecondEnseignant, :IdEtudiant, :anneeDebut, 'SAISIE');");
+                ##il faut que je mette l'id entreprise dans anneestage 
+                ##remettre les autres ajout dans les autres tables
+                $stmt = $this->m_pdo->prepare("INSERT INTO evalstage (presenceMaitreStageApp, confidentiel, date_h, IdSalle, IdEnseignantTuteur, IdSecondEnseignant, IdEtudiant, anneeDebut, Statut, IdModeleEval )
+                                                VALUES (:presenceMaitreStageApp, :confidentiel, :date_h, :IdSalle, :IdEnseignantTuteur, :IdSecondEnseignant, :IdEtudiant, :anneeDebut, :Statut , :IdModeleEval);"
+                                            );
                 //exécution de la requête
                 $stmt->execute($data);
             }
@@ -64,14 +111,15 @@
 //ajouter une soutenance ANGLAIS
         public function addEnglishDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['dateS']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignant"]) && !empty($_POST["prenomEnseignant"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
+            if (!empty($_POST['date']) && !empty($_POST['heure']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignant"]) && !empty($_POST["prenomEnseignant"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
             {
                 $IdEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignant']), htmlspecialchars($_POST['prenomEnseignant']));
                 $IdEtudiant = $this->getStudentByName(htmlspecialchars($_POST['nomEtudiant']), htmlspecialchars($_POST['prenomEtudiant']));
+                $dateS = strtotime(htmlspecialchars($_POST["date"]) . ' ' . htmlspecialchars($_POST["heure"]));
                 $date = date_parse(htmlspecialchars($_POST['dateS']));
                 $anneeDebut = $date['year'];
 
-                $data = ['dateS'=>htmlspecialchars($_POST["dateS"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
+                $data = ['dateS'=>$dateS, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
                         'IdEnseignant'=>$IdEnseignant, 'IdEtudiant'=>$IdEtudiant, 'anneeDebut'=>$anneeDebut];
            
             

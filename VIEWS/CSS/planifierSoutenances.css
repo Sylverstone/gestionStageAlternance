@@ -1,0 +1,109 @@
+/*AJOUT DE SOUTENANCE*/
+html, body {
+    min-height: 100vh;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: black;
+    background-image: url("../Images/Fond.webp");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+main {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    height: 92vh;
+    background-repeat: no-repeat;
+    background-size:contain;
+    background-position: center top;
+}
+
+section {
+    background-color: black;
+    box-shadow: 1px 1px 50px 30px black;
+}
+
+#title {
+    color: #4be852;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    text-decoration: underline;
+    font-size: 35px;
+}
+
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 85vw;
+  }
+  
+  /* Une ligne entière, avec bordure et coins arrondis */
+  .row {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: #040d04;
+    border: 2px solid #4be852;
+    border-radius: 20px;
+    box-shadow: 0 0 10px #2d8c32;
+    flex-wrap: wrap; /* Pour le responsive */
+  }
+  
+  /* Chaque cellule (input) dans la ligne */
+  .cell {
+    flex: 1;
+    min-width: 150px;
+    border: 1px solid #2d8c32;
+    border-radius: 10px;
+    padding: 0.5rem;
+    background-color: #000000;
+  }
+  
+  /* Style des inputs */
+  input {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    color: #4be852;
+    font-size: large;
+    outline: none;
+  }
+  
+  input::placeholder {
+    color: #2d8c32;
+    text-decoration: underline;
+  }
+  
+  /* Bouton centré */
+  #button {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  
+  .form-grid label {
+    color: #2d8c32;
+    display: flex;
+    text-decoration: underline;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  #ajouter {
+    text-decoration: underline;
+    font-size: 30px;
+    color: #4be852;
+    background-color: #040d04;
+    border: 2px solid #4be852;
+    border-radius: 25px;
+    box-shadow: 0 0 10px #2d8c32;
+    height: 5vh;
+    width: 8vw;
+  }

@@ -12,6 +12,7 @@
     require_once "./Utils/admin.php";
     require_once "./Utils/Status.php";
     require_once "./CONTROLLERS/ControllerDefenseScheduling.php";
+    require_once "./CONTROLLERS/SalleController.php";
 
     try
     {
@@ -28,12 +29,13 @@
         exit;
     }
 
+
     $userController = new CUserController($pdo);
     $adminController = new CAdminController($pdo);
     $schedulingController = new CControllerDefense($pdo);
-    
-    $action = $_GET["action"] ?? "";
+    $SalleController = new CSalleController($pdo);
 
+    $action = $_GET["action"] ?? $_POST["action"] ?? "";
 
     if(!session_is_valid() && $action != "login")
     {
@@ -49,12 +51,64 @@
             exit;
         }
     }
+
+    if($action != "grille")
+    {
+        unset(
+            $_SESSION["action"],
+            $_SESSION["idType"],
+            $_SESSION["modification"],
+            $_SESSION["IdEtudiant"]
+        );
+    }
         
     switch($action)
     {
+
+        /**GESTION GRILLE */
+        case "Grille":
+            $adminController->Grille();
+            break;
+
+        case "ChangeGrille":
+            $adminController->ChangeGrille();
+            break;
+
+        case "addColumn":
+            $adminController->UpdateSectionWithNewColumn();
+            break;
+
+
+        case "rmColumn":
+            $adminController->RmSectionWithNewColumn();
+            break;
+
+        case "addSection":
+            $adminController->UpdateGrilleWithNewSection();
+            break;
+
+        case "rmSection":
+            $adminController->RmGrilleWithNewSection();
+            break;
+        /**************** */
+        /**SALLE*/
+
+        case 'Salles':
+            $SalleController->list();
+            break;
+        case 'AjouterSalle':
+            $SalleController->add();
+            break;
+        case 'SupprimerSalle':
+            $SalleController->delete($_GET['id']);
+
+        /*********/
+
         case "Soutenances":
             $adminController->Soutenances();
             break;
+
+        /**Login/Logout */
 
         case "login":
             $userController->login();
@@ -65,12 +119,15 @@
             session_destroy();
             header("Location: ?action=login");
             break;
+
+        /*************** */
             
         case "Switch":
             $adminController->Switch();
             break;
 
-        /*Ajout/Supression prof; Ajout/Supression Etudiant*/
+        /*Gestion étudiant/professeur*/
+
         case "RetirerProf":
             $adminController->RetirerProf();
             break;
@@ -87,6 +144,26 @@
             $adminController->AjouterEtu();
             break;
 
+        /******************************/
+
+        case "SoutenanceEtudiant":
+            $userController->soutenanceEleve();
+            break;
+
+        case "grille":
+            $userController->grille();
+            break;
+
+        case "fakepost":
+            $userController->fakepost();
+            break;
+
+        /**Panification soutenances*/ 
+
+        case "PlanifierSoutenances":
+            $schedulingController->schedulingDefense();
+            break;
+
         case "AjouterSoutenance":
             $schedulingController->planNewDefense();
             break;
@@ -99,6 +176,8 @@
             $schedulingController->deletePlannedDefense();
             break;
 
+        /************************* */
+
         case "filterGrille":
             $adminController->filter();
             break;
@@ -110,7 +189,15 @@
             $userController->afficherGrilles($_GET['id']);
             break;
             
-        default :
+        case "Analyse":
+            include __DIR__ . "/VIEWS/admin/analyse.php";
+            break;
+
+        case "EnregistrerGrille":
+            $userController->saveGrille();
+            break;
+            
+        default:
             if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();
             else

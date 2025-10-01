@@ -6,17 +6,27 @@
     require_once __DIR__ . "/../Utils/errorCode.php";
     require_once __DIR__ . "/../Utils/Status.php";
     require_once "./Utils/admin.php";
+    require_once __DIR__ . "/ControllerDefenseScheduling.php";
 
     class CAdminController
     {
         private CModelTeacher $m_model;
         private CModelStudent $m_etuModel;
+        private CModelDefenseScheduling $m_defenseModel;
 
+        private array $m_templateNewCritere = ["titre" => "Titre de section", "description" => "Une description",
+        "descCourte" => "Critère de section", "descLongue" => "Description du critère de section","noteMaxCritere" => 1,"IdCritere" => 0];
+
+       private array $m_templateNewSection;
+       
         public function __construct(PDO $pdo)
         {
             $this->m_model = new CModelTeacher($pdo);
-
             $this->m_etuModel = new CModelStudent($pdo);
+            $this->m_defenseModel = new CModelDefenseScheduling($pdo);
+            $this->m_templateNewSection = ["Nouvelle section" => []];
+            array_push($this->m_templateNewSection["Nouvelle section"], $this->m_templateNewCritere);
+
         }
 
         public function AdminIndex()
@@ -26,6 +36,188 @@
             else
                 header("Location: /");
         }
+
+        public function Grille()
+        {
+            if(canAccessAdmin())
+            {
+
+                $ModelStatus = $this->m_defenseModel->GetModelesStatus();
+
+                $soutenanceStage = $ModelStatus["SOUTENANCEEXIST"];
+                $soutenancePortfolio = $ModelStatus["PORTFOLIOEXIST"];
+                $rapport = $ModelStatus["RAPPORTEXIST"];
+                $anglais = $ModelStatus["ANGLAISEXIST"];
+
+                include __DIR__ . "/../VIEWS/admin/gestiongrille/choix.php";
+            }
+            else
+                header("Location:/");
+        }
+
+        public function RmSectionWithNewColumn()
+        {
+            if(canAccessAdmin())
+            {
+                error_log("Updating");
+                $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
+                if(!$type)
+                {
+                    echo "";
+                    exit;
+                }
+                $GrilleData = $_SESSION["GrilleData"];
+                $copyTemp = array_slice($this->m_templateNewCritere, 0);
+
+                array_pop($GrilleData[$_GET["sectionName"]]);
+                $_SESSION["GrilleData"] = $GrilleData;
+                include __DIR__ . "/../VIEWS/admin/gestiongrille/Template/form.php";
+                
+            }
+            else
+            {
+                echo "";
+            }
+                
+        }
+    
+        public function UpdateSectionWithNewColumn()
+        {
+            if(canAccessAdmin())
+            {
+                error_log("Updating");
+                $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
+                if(!$type)
+                {
+                    echo "";
+                    exit;
+                }
+                $GrilleData = $_SESSION["GrilleData"];
+                $copyTemp = array_slice($this->m_templateNewCritere, 0);
+
+                $copyTemp["titre"] = $_GET["sectionName"];
+                $copyTemp["IdCritere"] = count($GrilleData[$_GET["sectionName"]]);
+                error_log(count($GrilleData[$_GET["sectionName"]]));
+                array_push($GrilleData[$_GET["sectionName"]],$copyTemp);
+                $_SESSION["GrilleData"] = $GrilleData;
+                include __DIR__ . "/../VIEWS/admin/gestiongrille/Template/form.php";
+                error_log(count($GrilleData[$_GET["sectionName"]]));
+                
+            }
+            else
+            {
+                error_log("else");
+                echo "";
+            }
+                
+        }
+
+        public function RmGrilleWithNewSection()
+        {
+            if(canAccessAdmin())
+            {
+                
+                $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
+                if(!$type)
+                {
+                    echo "";
+                    exit;
+                }
+                $GrilleData = $_SESSION["GrilleData"];    
+                if(count($GrilleData) > 1)
+                {
+                    array_pop($GrilleData);
+                    $_SESSION["GrilleData"] = $GrilleData;
+                    include __DIR__ . "/../VIEWS/admin/gestiongrille/Template/form.php";
+                }
+        
+
+  
+            }
+            else
+                echo "";
+        }
+
+        public function UpdateGrilleWithNewSection()
+        {
+            if(canAccessAdmin())
+            {
+                $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
+                if(!$type)
+                {
+                    echo "";
+                    exit;
+                }
+                $GrilleData = $_SESSION["GrilleData"];    
+                $GrilleData[array_keys($this->m_templateNewSection)[0]] = array_values($this->m_templateNewSection)[0];
+                $_SESSION["GrilleData"] = $GrilleData;
+                include __DIR__ . "/../VIEWS/admin/gestiongrille/Template/form.php";
+  
+            }
+            else
+                echo "";
+        }
+
+        private function ParseGrille(array $Grille)
+        {
+            $Sections = [];
+
+            foreach($Grille as $data)
+            {
+                if(in_array($data["titre"], $Sections))
+                    continue;
+                array_push($Sections,$data["titre"]);
+            }
+
+            $GrilleData = [];
+            foreach($Sections as $section)
+            {
+                $GrilleData[$section] = [];
+            }
+
+            foreach($GrilleData as $key => $value)
+            {
+                foreach($Grille as $grille)
+                {
+                    if($grille["titre"] != $key)
+                        continue;
+
+                    array_push($GrilleData[$key], $grille);
+                }
+            }
+
+            return $GrilleData;
+        }
+
+        public function ChangeGrille()
+        {
+            if(canAccessAdmin())
+            {
+                $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
+                if(!$type)
+                {
+                    echo "";
+                    exit;
+                }
+                if(!isset($_SESSION["GrilleData"]))
+                {
+                    $Grille = $this->m_defenseModel->GetLastModele($type);
+                    $GrilleData =$this->ParseGrille($Grille);
+                }
+                else
+                {
+                    $GrilleData = $_SESSION["GrilleData"];
+                }
+
+
+                $_SESSION["GrilleData"] = $GrilleData;
+
+                include __DIR__ . "/../VIEWS/admin/gestiongrille/ajout.php" ;
+            }
+            else
+                echo "";
+        }
+
 
         public function filter()
         {
@@ -48,6 +240,7 @@
             else
                 echo "";
         }
+
         public function Switch()
         {
             $to = $_GET["to"] ?? "";

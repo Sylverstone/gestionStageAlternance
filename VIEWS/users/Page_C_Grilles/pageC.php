@@ -11,32 +11,90 @@
         <?php include __DIR__ . "/../../Template/nav.php"; ?>
     </header>
 
-	<form method="post">
-    <section id="grille">
-        <?php $lastSection = ""; ?>
-        <?php $iter = 0 ?>
-        <?php foreach($Grille as $grille) : ?>
-            <?php if($lastSection == "") : ?>
-                <?php include __DIR__ . "/../../Template/grille.php" ?>;
-                <?php $lastSection = $grille["titre"] ?>
-            <?php elseif($lastSection != $grille["titre"]) : ?>
-                </tbody>
-                </table>
-                </section>
-                <?php include __DIR__ . "/../../Template/grille.php" ?>;
-                <?php $lastSection = $grille["titre"] ?>
-            <?php else: ?>
-                <?php include __DIR__ . "/../../Template/tr.php"?>;
-                <?php if($iter == count($Grille) - 1) :?>
-                    </tbody>
-                    </table>
-                <?php endif ?>
-            <?php endif; ?>
+<div class="table-container">
+    <form method="POST" action="?action=EnregistrerGrille&idEtu=<?= $idEtu ?>&idEval=<?= $idEval ?>&type=<?= $type ?>">
+        <table>
             
-            <?php $iter++ ?>
-        <?php endforeach; ?>
-    </section>
-</form>
+                <?php $lastSection = ""; ?>
+                <?php $iter = 0 ?>
+                <?php foreach($Grille as $grille) : ?>
+                    <?php if($lastSection == "") : ?>
+                        <?php include __DIR__ . "/../../Template/grille.php" ?>
+                        <?php $lastSection = $grille["titre"] ?>
+                    <?php elseif($lastSection != $grille["titre"]) : ?>
+                        </tbody>
+                        </table>
+                        </section><br><br>
+                        <?php include __DIR__ . "/../../Template/grille.php" ?>
+                        <?php $lastSection = $grille["titre"] ?>
+                    <?php else: ?>
+                        <?php include __DIR__ . "/../../Template/tr.php"?>
+                        <?php if($iter == count($Grille) - 1) :?>
+                            
+                        <?php endif ?>
+                    <?php endif; ?>
+                    
+                    <?php $iter++ ?>
+                <?php endforeach; ?>
+                                </tbody>
+                                <!-- le total -->
+                                <tr>
+                                    <td colspan="2" class="total"><strong>TOTAL</strong></td>
+                                    <?php 
+                                        $noteTotal = $this->m_gridModel->getNoteTotal($type, $idEval)
+                                    ?>
+                                    <td><input type="number" name="total" readonly class="no-spinner" inputmode="none" placeholder="note" value="<?= $noteTotal ?>"> /<?= $this->m_gridModel->getNoteMax($Grille); ?></td>
+                                </tr>
+                            </table>
+                        </table>
+                        <br><br>
+                
+                <div class="section">
+                    <div class="section-title-1">Commentaires</div>
+                    <textarea class="comment-textarea" placeholder="Ajoutez ici vos commentaires ou remarques sur le stage..." name="commentaire"></textarea>
+                </div>
+
+                <div class="button-row">
+                    <button type="submit" onclick="return confirm('Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.');" <?php if ($this->m_gridModel->isSaved($idEval, $type) == 0) echo 'disabled="disabled"'; ?> >Valider</button>
+                    <button type="submit" onclick="return confirm('Voulez-vous vraiment enregistrer les modifications ?\nVous pourrez les modifier plus tard.');">Enregistrer</button>
+                </div>
+    </form>
+
+<script>
+    const inputs = document.querySelectorAll("input[type=number]:not([name=total])");
+    const totalField = document.querySelector("input[name=total]");
+    function calculerTotal() 
+    {
+        let total = 0;
+        inputs.forEach(input => 
+        {
+            if (input.value) total += parseFloat(input.value);
+        });
+        totalField.value = total.toFixed(2);
+    }
+    inputs.forEach(input => input.addEventListener("input", calculerTotal));
+
+
+    const leftBtn = document.getElementById("leftBtn");
+    const rightBtn = document.getElementById("rightBtn");
+
+    rightBtn.addEventListener("click", () => 
+    {
+        leftBtn.disabled = false;
+    });
+</script>
+
+
+                                        
+                                        
+
+
+
+									
+
+
+
+
 
 </body>
 </html>

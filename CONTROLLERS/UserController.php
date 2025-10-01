@@ -7,18 +7,20 @@
     require_once __DIR__ . "/../Utils/Status.php";
     require_once "./Utils/user.php";
     require_once "./Utils/admin.php";
-    require_once __DIR__ . "/../Utils/typeGrille.php";
-
+    require_once "./Utils/CStudentGridInfos.php";
+    require_once "./Utils/CTeacherInfo.php";
 
     class CUserController
     {
 
         private CModelTeacher $m_model;
         private CModelGrid $m_gridModel;
+        private CModelStudent $m_studentModel;
 
         private string $ViewsPaths = __DIR__ . "/../VIEWS/";
         public function __construct(PDO $pdo)
         {
+            $this->m_studentModel = new CModelStudent($pdo);
             $this->m_model = new CModelTeacher($pdo);
             $this->m_gridModel = new CModelGrid($pdo);
         }
@@ -52,6 +54,7 @@
             }
             else
             {
+                $_SESSION["id"] = $this->m_model->GetID($UserData["mail"] ?? "")["IdEnseignant"];
                 $_SESSION["nom"] = $UserData["nom"] ?? "Inconnu";
                 $_SESSION["mail"] = $UserData["mail"] ?? "Inconnu@hotmail.com";
                 $_SESSION["role"] = $status->value;
@@ -60,7 +63,126 @@
             }
         }
 
+        public function fakepost()
+        {
 
+            foreach($_GET as $key => $value)
+            {
+                if($key == "nextAction")
+                    $_SESSION["action"] = $value;
+                else
+                    $_SESSION[$key] = $value;
+            }
+
+            header("Location: ?action={$_SESSION['action']}");
+            exit;
+        }
+
+        public function grille()
+        {
+            if($_SESSION["modification"] == 1 && !$this->m_model->TeacherCanModifyGrille(ETypePresentation::from($_SESSION["type"]), $_SESSION["IdEtudiant"], $_SESSION["id"],$_SESSION["idType"] ))
+            {
+                echo "Tricheur";
+                exit;
+            }
+            echo $_SESSION["type"] . " " . $_SESSION["modification"];
+            exit;
+        }
+        
+        public function soutenanceEleve()
+        {
+            error_log("here");
+            error_log(print_r($_POST));
+            if(!canAccessUser())
+            {
+                error_log("Quit user");
+                header("Location:/");
+                exit;
+            }
+            
+            
+            if(!isset($_POST["id"]))
+            {
+                error_log("Quit id");
+                header("Location:/");
+                exit;
+            }
+
+            
+            $id = $_POST["id"];
+            if(!$this->m_model->TeacherCanSeeDefenseOfStudent($id,$_SESSION["id"] ?? 10000000))
+            {
+                error_log("Cannot see");
+                header("Location:/");
+                exit;
+            }
+
+            $data = $this->m_studentModel->GetGrille((int)$id, $_SESSION["mail"] ?? "mail");
+
+            $IdStudent = $data["IdEtudiant"];
+            $IdEvalPortfolio = $data["IdEvalPortfolio"];
+            $IdEvalStage = $data["IdEvalStage"];
+            $IdEvalAnglais = $data["IdEvalAnglais"];
+            $StudentName = $data['Nom Étudiant'];
+            $CurrentDate = time();
+
+            // Informations sur le stage
+            $StageDate = $data['Date et Heure Soutenance Stage'];
+            $StageRoom = $data['Salle Soutenance Stage'];
+            $StageStatus = $data['Statut Soutenance Stage'];
+            $EnseignantCible = $data['enseignantCible'];
+            $statutEnseignantCible = $data["Statut"];
+            $AutreEnseignant = $data['autre Enseignant'];
+            $CompanyName = $data['Nom Entreprise'];
+            $InternshipSupervisor = $data['Maitre de Stage'];
+            $IsSupervisorPresent = $data['Presence Maitre de Stage'];
+            $IsPresentationConfidential = $data['Soutenance Confidentielle'];
+
+            $DateTimeStage = new DateTime($StageDate);
+            $DateStage = $DateTimeStage->format('Y-m-d');
+            $TimeStage = $DateTimeStage->format('H:i');
+
+            // Informations sur la soutenance en anglais
+            $EnglishExist = $data['Salle Soutenance Anglais'] != NULL;
+            $EnglishDate = $data['Date et Heure Soutenance Anglais'];
+            $EnglishRoom = $data['Salle Soutenance Anglais'];
+            $EnglishStatus = $data['Statut Soutenance Anglais'];
+
+            $DateTimeEnglish = new DateTime($EnglishDate);
+            $DateEnglish = $DateTimeEnglish->format('Y-m-d');
+            $TimeEnglish = $DateTimeEnglish->format('H:i');
+
+            // Informations sur le portfolio
+            $YearPortfolio = $data['Année Portfolio'];
+            $PortfolioStatus = $data['Statut Portfolio'];
+
+            // Informations sur le rapport de stage
+            $StatusRapport = $data['Statut Rapport de Stage'];
+
+            // -------------------------------------------------------
+
+            // Création des objets avec les valeurs retournées par la requête
+            $StudentDataInternship = new CStudentGridInfos($StudentName, $CompanyName, $InternshipSupervisor, $IsSupervisorPresent, $IsPresentationConfidential, $DateStage, $TimeStage, $StageRoom, ETypePresentation::Internship, ENoteStatus::from($StageStatus));
+            $StudentDataPortfolio = new CStudentGridInfos($StudentName, $CompanyName, $InternshipSupervisor, false, false, $DateStage, $TimeStage, $StageRoom, ETypePresentation::Portfolio, ENoteStatus::from($PortfolioStatus));
+            $StudentDataEnglish = $EnglishStatus != NULL ? new CStudentGridInfos($StudentName, $CompanyName, $InternshipSupervisor, false, false, $DateEnglish, $TimeEnglish, $EnglishRoom, ETypePresentation::English, ENoteStatus::from($EnglishStatus)) 
+                                                            : NULL;
+
+            $teacherInfo = new CTeacherInfo($statutEnseignantCible == "Tuteur" ? ETeacherStatus::Tuteur : ETeacherStatus::SecondEnseignant, $EnseignantCible);
+
+            // Gestion des soutenances à venir
+            $hasUpcomingInternship = strtotime($StudentDataInternship->getPresentationDate()) > $CurrentDate;
+            $hasUpcomingPortfolio = strtotime($StudentDataPortfolio->getPresentationDate()) > $CurrentDate;
+            $hasUpcomingEnglish = $StudentDataEnglish != NULL ? strtotime($StudentDataEnglish->getPresentationDate()) > $CurrentDate : false;
+            $hasUpcoming = $hasUpcomingInternship || $hasUpcomingPortfolio || $hasUpcomingEnglish;
+
+            // Gestion des soutenances passées
+            $hasPastInternship = strtotime($StudentDataInternship->getPresentationDate()) < $CurrentDate;
+            $hasPastPortfolio = strtotime($StudentDataPortfolio->getPresentationDate()) < $CurrentDate;
+            $hasPastEnglish = $StudentDataEnglish != NULL ? strtotime($StudentDataEnglish->getPresentationDate()) < $CurrentDate : false;
+            $hasPast = $hasPastInternship || $hasPastPortfolio || $hasPastEnglish;
+
+            include __DIR__ . "/../VIEWS/users/soutenanceEtudiant.php";
+        }
 
         public function param()
         {
@@ -82,6 +204,7 @@
                         }
 
                         $FieldNewPasswordValue = $_POST["NMDP"];
+
                         $FieldNewPasswordConfirm = $_POST["CNMDP"];
 
                         if(strcmp($FieldNewPasswordValue,$FieldNewPasswordConfirm) !== 0)
@@ -149,6 +272,7 @@
                 }
                 exit;
             }
+
             else
             {
                 $errorCode = errorCode::tryFrom($_GET["errorCode"] ?? 0) ?? errorCode::NoError;
@@ -174,6 +298,7 @@
             }
         }
 
+        
         public function login()
         {
             if($_SERVER["REQUEST_METHOD"] == "POST")
@@ -208,6 +333,7 @@
                 //http://localhost:8080/index.php?action=login&errorCode=SQLSTATE[HY000]:%20General%20error:%201267%20Illegal%20mix%20of%20collations%20(utf8mb4_general_ci,IMPLICIT)%20and%20(utf8mb4_0900_ai_ci,IMPLICIT)%20for%20operation%20%27=%27
                 catch(Exception $e)
                 {
+
                     header("Location: index.php?action=login&errorCode=" . errorCode::UnknowError->value);
                 }
             }
@@ -232,23 +358,25 @@
 
         public function afficherGrilles($id)
         {
-            
-
+            $idEtu = 1;
+            $idEval = 1;
             switch ($id)
             {
-                case 1:
+                case 6:
                     $type = "STAGE";
-
+                    $Grille = $this->m_gridModel->getModelGrille($type);
                     include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
                     break;
                     
-                case 2:
+                case 1:
                     $type = "PORTFOLIO";
+                    $Grille = $this->m_gridModel->getModelGrille($type);
                     include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
                     break;
 
-                case 3:
+                case 5:
                     $type = "RAPPORT";
+                    $Grille = $this->m_gridModel->getModelGrille($type);
                     include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
                     break;
 
@@ -258,11 +386,44 @@
                     $Grille = $this->m_gridModel->getModelGrille($type);
                     include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
                     break;
+                
+                case 2:
+                    $type = "ANGLAIS";
+                    $Grille = $this->m_gridModel->getModelGrille($type);
+                    include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
+                    break;
 
                 default:
                     $this->index();
             }
             
+        }
+
+        public function saveGrille()
+        {
+            if (isset($_POST['notes'])) 
+            {
+                $notes = $_POST["notes"];
+                $commentaire = $_POST["commentaire"];
+                $idEtu = $_GET["idEtu"];
+                $idEval = $_GET["idEval"];
+                $type = $_GET["type"];
+                $note = $_POST["total"];
+                $this->m_gridModel->saveGrille($notes, $idEval, $idEtu, $type, $note, $commentaire);
+                
+
+
+                //a faire :
+                    // - le null ne marche pas
+                    // - vérifier si y'a pas encore de notes pour les critères
+                    // - check s'il peut modif ou pas la grille
+                    // - gérer la modif et la validation
+                    // - adapter avc ce qu'a fait Sylvio
+                    // - adapter avc les status de Sylvio (lui demander)
+                    // - remplir automatiquement avc les notes déjà remplis
+
+            }
+            header("Location: /index.php?action=pageC&id=4");
         }
     }
 ?>

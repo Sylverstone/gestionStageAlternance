@@ -24,6 +24,7 @@ aside#link
 
 
 
+
 /*width: clamp(50em,80vw,80em);*/
 
 main {
@@ -117,5 +118,7 @@ main {
 a:visited {
   color: #4be852;
   text-decoration: none;
+
+  
 }
 

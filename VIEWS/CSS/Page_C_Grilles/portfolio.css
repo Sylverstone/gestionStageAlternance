@@ -118,6 +118,10 @@ button:hover {
   background-color: #0056b3;
 }
 
+button:disabled {
+  background-color: #cacaca;
+}
+
 .button-row {
   display: flex;
   justify-content: flex-end;

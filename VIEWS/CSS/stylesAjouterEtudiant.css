@@ -1,4 +1,4 @@
-/*navbar*/
+
    
   /*body*/
 
@@ -13,6 +13,7 @@
   }
 
   main {
+
     margin: 10em;
     align-self: center;
     color: #4be852;
@@ -20,6 +21,7 @@
     box-shadow: 1px 1px 50px 100px black;
     text-align: center;
   
+
     div
     {
         padding: 50px;
@@ -37,6 +39,7 @@
         max-width: 100%;
         position: relative;
     }
+
 
     input, button {
         background-color: black;

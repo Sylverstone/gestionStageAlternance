@@ -126,11 +126,58 @@
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
+        public function GetID(string $mail)
+        {
+            $stmt = $this->m_pdo->prepare("SELECT IdEnseignant FROM enseignants WHERE mail = ?");
+            $stmt->execute([$mail]);
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
         public function GetMDP(string $mail, bool $inEnseignantTable = true): mixed
         {
             $stmt = $this->m_pdo->prepare("CALL GetMDP(?,?)");
             $stmt->execute([$mail,$inEnseignantTable ? 1 : 0]);
             return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
+        public function TeacherCanModifyGrille(ETypePresentation $eTypePresentation, int $idEtudiant, int $idEnseignant, int $id)
+        {
+            switch ($eTypePresentation) {
+
+                case ETypePresentation::EvaluationStage:
+                case ETypePresentation::RapportInternship:
+                case ETypePresentation::DefenseInternship:
+                case ETypePresentation::Portfolio:
+                case ETypePresentation::Internship:
+                    //Vérification dans evalstage car c'est dans cette table là qu'il y a tout les éléments importants pour les soutenances de stages.
+                    $stmt = $this->m_pdo->prepare("SELECT IdEnseignantTuteur, Statut FROM evalstage WHERE IdEvalStage = ? AND IdEtudiant = ? AND IdEnseignantTuteur = ? AND Statut = 'SAISIE'");
+                    $stmt->execute([$id,$idEtudiant, $idEnseignant]);
+                    $rows = $stmt->fetch(PDO::FETCH_ASSOC);
+
+                    if(!is_array($rows))
+                        return false;
+                    return true;
+                
+                case ETypePresentation::English:
+                    $stmt = $this->m_pdo->prepare("SELECT IdEnseignant, Statut FROM evalanglais WHERE IdEvalAnglais = ? AND IdEtudiant = ? AND IdEnseignant = ? AND Statut = 'SAISIE'");
+                    $stmt->execute([$id,$idEtudiant, $idEnseignant]);
+                    $rows = $stmt->fetch(PDO::FETCH_ASSOC);
+
+                    if(!is_array($rows))
+                        return false;
+
+                    return true;         
+
+                default:
+                    return false;
+            }    
+        }
+
+        public function TeacherCanSeeDefenseOfStudent(int $id, int $idEnseignant)
+        {
+            $stmt = $this->m_pdo->prepare("SELECT * FROM evalstage WHERE IdEtudiant = ? AND (IdSecondEnseignant = ? OR IdEnseignantTuteur = ?) ");
+            $stmt->execute([$id,$idEnseignant,$idEnseignant]);
+            return is_array($stmt->fetch(PDO::FETCH_ASSOC));
         }
 
         public function GetNextSoutenanceTeacher(string $filter, string $mail)
@@ -166,6 +213,7 @@
             $stmt->execute([$mail]);
             return $stmt->fetch(PDO::FETCH_ASSOC);            
         }
+
 
         public function GetAllEnseignants($search)
         {
@@ -208,6 +256,7 @@
                     return $stmt->execute([$mail,$newMDP]);
                 
                 case Status::MaitreDesStage:
+
                     $stmt = $this->m_pdo->prepare("UPDATE enseignants SET mdp = ? WHERE mail = ?");
                     $stmt->execute([$newMDP,$mail]);
                     $stmt = $this->m_pdo->prepare("UPDATE utilisateursbackoffice SET mdp = ? WHERE mail = ? ");
@@ -218,6 +267,7 @@
                     return $stmt->execute([$newMDP,$mail]);
 
                 default:
+
                     error_log("Status inconnu");
                     break;
             }
@@ -248,6 +298,5 @@
             }
 
         }
-        
     }
 ?>

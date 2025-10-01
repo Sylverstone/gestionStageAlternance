@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="VIEWS\CSS\stylesAjouterEtudiant.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
@@ -11,6 +12,7 @@
 <body>
     
     <header>
+
         <?php $nav = true ?>
         <?php include __DIR__ . "/../Template/nav.php" ?>
     </header>
@@ -18,6 +20,7 @@
     <main>
         <div>
             <h2>Ajouter un étudiant</h2>
+
             <form method="POST">
                 <input type="text" name="nom" required placeholder="Nom de l'étudiant"><br><br>
                 <input type="text" name="prenom" required placeholder="Prenom de l'étudiant"><br><br>

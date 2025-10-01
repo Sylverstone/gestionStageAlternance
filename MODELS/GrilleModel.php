@@ -16,6 +16,183 @@
             $stmt->execute([$type]);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
+
+        public function getSectionNoteMax($Grille,$id)
+        {
+            $note =0;
+            foreach($Grille as $grille) :
+                if ($grille["IdSection"]==$id) :
+                    $note+= $grille["noteMaxCritere"];
+                endif;
+            endforeach;
+            return $note;
+        }
+
+        public function getNoteMax($Grille)
+        {
+            $note =0;
+            foreach($Grille as $grille) :
+                $note+= $grille["noteMaxCritere"];
+            endforeach;
+            return $note;
+        }
+
+        public function getNoteCritere($idCritere, $type, $idEval)
+        {
+            switch ($type) {
+                case "ANGLAIS":
+                    $tableCritere = "lescriteresnotesanglais";
+                    $id = "IdEvalAnglais";
+                    break;
+                case "PORTFOLIO":
+                    $tableCritere = "lescriteresnotesportfolio";
+                    $id = "IdEvalPortfolio";
+                    break;
+                case "RAPPORT":
+                    $tableCritere = "lescriteresnotesrapport";
+                    $id = "IdEvalRapport";
+                    break;
+                case "SOUTENANCE":
+                    $tableCritere = "lescriteresnotessoutenance";
+                    $id = "IdEvalSoutenance";
+                    break;
+                case "STAGE":
+                    $tableCritere = "lescriteresnotesstage";
+                    $id = "IdEvalStage";
+                    break;
+                }
+
+            $stmt = $this->m_pdo->prepare("SELECT noteCritere FROM $tableCritere WHERE IdCritere= ? AND $id = ?");
+            $stmt->execute([$idCritere, $idEval]);
+
+            return $stmt->fetchColumn();
+
+        }
+
+        public function getNoteTotal($type, $idEval)
+        {
+            switch ($type) {
+                case "ANGLAIS":
+                    $tableCritere = "evalanglais";
+                    $id = "IdEvalAnglais";
+                    break;
+                case "PORTFOLIO":
+                    $tableCritere = "levalportfolio";
+                    $id = "IdEvalPortfolio";
+                    break;
+                case "RAPPORT":
+                    $tableCritere = "evalrapport";
+                    $id = "IdEvalRapport";
+                    break;
+                case "SOUTENANCE":
+                    $tableCritere = "evalsoutenance";
+                    $id = "IdEvalSoutenance";
+                    break;
+                case "STAGE":
+                    $tableCritere = "evalstage";
+                    $id = "IdEvalStage";
+                    break;
+                }
+
+            $stmt = $this->m_pdo->prepare("SELECT note FROM $tableCritere WHERE $id = ?");
+            $stmt->execute([$idEval]);
+
+            return $stmt->fetchColumn();
+
+        }
+
+        public function isSaved($idSoutenance, $type)
+        {
+            switch ($type) {
+                case "ANGLAIS":
+                    $tableCritere = "evalanglais";
+                    $id = "IdEvalAnglais";
+                    break;
+                case "PORTFOLIO":
+                    $tableCritere = "levalportfolio";
+                    $id = "IdEvalPortfolio";
+                    break;
+                case "RAPPORT":
+                    $tableCritere = "evalrapport";
+                    $id = "IdEvalRapport";
+                    break;
+                case "SOUTENANCE":
+                    $tableCritere = "evalsoutenance";
+                    $id = "IdEvalSoutenance";
+                    break;
+                case "STAGE":
+                    $tableCritere = "evalstage";
+                    $id = "IdEvalStage";
+                    break;
+                }
+
+            $stmt = $this->m_pdo->prepare("SELECT note FROM $tableCritere WHERE $id = ?");
+            $stmt->execute([$idSoutenance]);
+            $note = $stmt->fetchColumn();
+
+            if ($note === null)
+                return false;
+            return true;
+        }
+
+        public function saveGrille($notes, $idSoutenance, $idEtu, $type, $note, $commentaire)
+        {
+            switch ($type) {
+                case "ANGLAIS":
+                    $tableCritere = "lescriteresnotesanglais";
+                    $ideval = "IdEvalAnglais";
+                    $tableEval = "evalanglais";
+                    break;
+                case "PORTFOLIO":
+                    $tableCritere = "lescriteresnotesportfolio";
+                    $ideval = "IdEvalPortfolio";
+                    $tableEval = "evalportfolio";
+                    break;
+                case "RAPPORT":
+                    $tableCritere = "lescriteresnotesrapport";
+                    $ideval = "IdEvalRapport";
+                    $tableEval = "evalrapport";
+                    break;
+                case "SOUTENANCE":
+                    // $tableCritere = "lescriteresnotesstage";
+                    // $ideval = "IdEvalStage";
+                    // $tableEval = "evalstage";
+                    $tableCritere = "lescriteresnotessoutenance";
+                    $ideval = "IdEvalSoutenance";
+                    $tableEval = "evalsoutenance";
+                    break;
+                case "STAGE":
+                    $tableCritere = "lescriteresnotesstage";
+                    $ideval = "IdEvalStage";
+                    $tableEval = "evalstage";
+                    break;
+                }
+
+            if ($this->isSaved($idSoutenance, $type)==0)
+                {
+                    $stmt = $this->m_pdo->prepare("INSERT INTO $tableCritere (IdCritere, $ideval, noteCritere) VALUES (?,?,?)");
+                    foreach ($notes as $idCritere => $noteCritere) 
+                    {
+                        $stmt->execute([$idCritere, $idSoutenance, $noteCritere]);
+                    }
+
+                }
+            else
+                {
+                    $stmt = $this->m_pdo->prepare("UPDATE $tableCritere SET noteCritere = ? WHERE IdCritere = ?");
+                    foreach ($notes as $idCritere => $noteCritere) 
+                    {
+                        $stmt->execute([$noteCritere, $idCritere]);
+                    }
+                }
+
+            
+            $stmt = $this->m_pdo->prepare("UPDATE $tableEval SET note = ?, commentaireJury = ? WHERE $ideval = $idSoutenance");
+            $stmt->execute([$note, $commentaire]);
+
+
+            return;
+        }
         
 
     }

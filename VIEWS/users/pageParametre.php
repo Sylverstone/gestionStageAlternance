@@ -24,6 +24,7 @@
         switch($errorCode)
         {
             case errorCode::DifferrentMdp:
+
                 error("Le mot de passe de confirmation n'est pas le même que le nouveau!");
                 break;
 
@@ -34,6 +35,7 @@
             case errorCode::UnknowError:
                 error("Une erreur inconnu a eu lieu !");
                 break;
+
 
             case errorCode::sucess:
                 error("Le changement a eu lieu !", "sucess");
@@ -73,7 +75,7 @@
             <p class="title"><strong>Changer d'adresse Email</strong></p> 
             <form method="POST">
                 <input type="text" id="type2" name="type" value="2" hidden>
-                <input type="password" id="CMDP" name="MDP" autocomplete="email" placeholder="Mot de passe" required><br/>
+                <input type="email" id="CMDP" name="MDP" autocomplete="email" placeholder="Mot de passe" required><br/>
                 <input type="email" id="Nmail" name="Nmail" autocomplete="email" placeholder="Nouveau mail" required><br />
                 <input type="email" id="CNmail" name="CNmail" autocomplete="email" placeholder="Confirmer nouveau mail" required><br />
                 <input type="submit" value = "Confirmer">
