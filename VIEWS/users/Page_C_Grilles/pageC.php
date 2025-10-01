@@ -50,13 +50,34 @@
                         <br><br>
                 
                 <div class="section">
+                    <?php
+                        $commTemp = $this->m_gridModel->getCommentaire($type,$idEval);
+                    ?>
                     <div class="section-title-1">Commentaires</div>
-                    <textarea class="comment-textarea" placeholder="Ajoutez ici vos commentaires ou remarques sur le stage..." name="commentaire"></textarea>
+                    <?php
+                        if ($canModif)
+                            echo "<textarea class=\"comment-textarea\" placeholder=\"Ajoutez ici vos commentaires ou remarques sur le stage...\" name=\"commentaire\">".$commTemp."</textarea>";
+                        else
+                            echo "<textarea class=\"comment-textarea\" placeholder=\"Ajoutez ici vos commentaires ou remarques sur le stage...\" name=\"commentaire\" disabled>".$commTemp."</textarea>";
+                        
+                    ?>
                 </div>
 
                 <div class="button-row">
-                    <button type="submit" onclick="return confirm('Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.');" <?php if ($this->m_gridModel->isSaved($idEval, $type) == 0) echo 'disabled="disabled"'; ?> >Valider</button>
-                    <button type="submit" onclick="return confirm('Voulez-vous vraiment enregistrer les modifications ?\nVous pourrez les modifier plus tard.');">Enregistrer</button>
+                    <?php
+                        if ($canModif)
+                        {
+                            $disabled = ($this->m_gridModel->isSaved($idEval, $type) == 0) ? 'disabled="disabled"' : '';
+                            echo '<button type="submit" name="submitAction" value="valider" onclick="return confirm(\'Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.\');"' . $disabled . '>Valider</button>';
+                            echo '<button type="submit" name="submitAction" value="enregistrer" onclick="return confirm(\'Voulez-vous vraiment enregistrer les modifications ?\nVous pourrez les modifier plus tard.\');">Enregistrer</button>';
+                        }
+                        else
+                        {
+                            echo "<button type=\"submit\" name=\"submitAction\" value=\"valider\" onclick=\"return confirm('Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.\");\" disabled >Valider</button>";
+                            echo "<button type=\"submit\" name=\"submitAction\" value=\"enregistrer\" onclick=\"return confirm('Voulez-vous vraiment enregistrer les modifications ?\nVous pourrez les modifier plus tard.\");\" disabled>Enregistrer</button>";
+
+                        }
+                    ?>
                 </div>
     </form>
 

@@ -69,6 +69,37 @@
 
         }
 
+        public function getCommentaire($type, $idEval)
+        {
+            switch ($type) {
+                case "ANGLAIS":
+                    $tableCritere = "evalanglais";
+                    $id = "IdEvalAnglais";
+                    break;
+                case "PORTFOLIO":
+                    $tableCritere = "evalportfolio";
+                    $id = "IdEvalPortfolio";
+                    break;
+                case "RAPPORT":
+                    $tableCritere = "evalrapport";
+                    $id = "IdEvalRapport";
+                    break;
+                case "SOUTENANCE":
+                    $tableCritere = "evalsoutenance";
+                    $id = "IdEvalSoutenance";
+                    break;
+                case "STAGE":
+                    $tableCritere = "evalstage";
+                    $id = "IdEvalStage";
+                    break;
+                }
+
+            $stmt = $this->m_pdo->prepare("SELECT commentaireJury FROM $tableCritere WHERE $id = ?");
+            $stmt->execute([$idEval]);
+
+            return $stmt->fetchColumn();
+        }
+
         public function getNoteTotal($type, $idEval)
         {
             switch ($type) {
@@ -77,7 +108,7 @@
                     $id = "IdEvalAnglais";
                     break;
                 case "PORTFOLIO":
-                    $tableCritere = "levalportfolio";
+                    $tableCritere = "evalportfolio";
                     $id = "IdEvalPortfolio";
                     break;
                 case "RAPPORT":
@@ -109,7 +140,7 @@
                     $id = "IdEvalAnglais";
                     break;
                 case "PORTFOLIO":
-                    $tableCritere = "levalportfolio";
+                    $tableCritere = "evalportfolio";
                     $id = "IdEvalPortfolio";
                     break;
                 case "RAPPORT":
@@ -135,7 +166,41 @@
             return true;
         }
 
-        public function saveGrille($notes, $idSoutenance, $idEtu, $type, $note, $commentaire)
+        public function isValidee($idSoutenance, $type)
+        {
+            switch ($type) {
+                case "ANGLAIS":
+                    $tableCritere = "evalanglais";
+                    $id = "IdEvalAnglais";
+                    break;
+                case "PORTFOLIO":
+                    $tableCritere = "evalportfolio";
+                    $id = "IdEvalPortfolio";
+                    break;
+                case "RAPPORT":
+                    $tableCritere = "evalrapport";
+                    $id = "IdEvalRapport";
+                    break;
+                case "SOUTENANCE":
+                    $tableCritere = "evalsoutenance";
+                    $id = "IdEvalSoutenance";
+                    break;
+                case "STAGE":
+                    $tableCritere = "evalstage";
+                    $id = "IdEvalStage";
+                    break;
+                }
+
+            $stmt = $this->m_pdo->prepare("SELECT Statut FROM $tableCritere WHERE $id = ?");
+            $stmt->execute([$idSoutenance]);
+            $statut = $stmt->fetchColumn();
+
+            if ($statut === 'BLOQUEE' || $statut === 'VALIDEE')
+                return true;
+            return false;
+        }
+
+        public function saveGrille($notes, $idSoutenance, $idEtu, $type, $note, $commentaire, $isValide)
         {
             switch ($type) {
                 case "ANGLAIS":
@@ -154,9 +219,6 @@
                     $tableEval = "evalrapport";
                     break;
                 case "SOUTENANCE":
-                    // $tableCritere = "lescriteresnotesstage";
-                    // $ideval = "IdEvalStage";
-                    // $tableEval = "evalstage";
                     $tableCritere = "lescriteresnotessoutenance";
                     $ideval = "IdEvalSoutenance";
                     $tableEval = "evalsoutenance";
@@ -186,9 +248,16 @@
                     }
                 }
 
-            
-            $stmt = $this->m_pdo->prepare("UPDATE $tableEval SET note = ?, commentaireJury = ? WHERE $ideval = $idSoutenance");
-            $stmt->execute([$note, $commentaire]);
+            if ($isValide == 0)
+            {
+                $stmt = $this->m_pdo->prepare("UPDATE $tableEval SET note = ?, commentaireJury = ? WHERE $ideval = ?");
+                $stmt->execute([$note, $commentaire, $idSoutenance]);
+            }
+            elseif ($isValide == 1)
+            {
+                $stmt = $this->m_pdo->prepare("UPDATE $tableEval SET note = ?, commentaireJury = ?, Statut = 'VALIDEE' WHERE $ideval = ?");
+                $stmt->execute([$note, $commentaire, $idSoutenance]);
+            }
 
 
             return;

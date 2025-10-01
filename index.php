@@ -142,10 +142,6 @@
             $userController->soutenanceEleve();
             break;
 
-        case "grille":
-            $userController->grille();
-            break;
-
         case "fakepost":
             $userController->fakepost();
             break;
@@ -180,8 +176,9 @@
             else
                 $userController->param();
             break;
-        case "pageC":
-            $userController->afficherGrilles($_GET['id']);
+
+        case "grille":
+            $userController->afficherGrilles();
             break;
             
         case "Analyse":

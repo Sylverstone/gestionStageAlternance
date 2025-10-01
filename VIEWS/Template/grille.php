@@ -5,4 +5,4 @@
         </tr>
     </thead>
     <tbody>
-    <?php include __DIR__ . "/tr.php"; ?>
+    <?php include __DIR__ . "/tr2.php"; ?>

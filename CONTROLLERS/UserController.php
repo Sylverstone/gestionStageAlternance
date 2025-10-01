@@ -123,6 +123,8 @@
             $IdEvalPortfolio = $data["IdEvalPortfolio"];
             $IdEvalStage = $data["IdEvalStage"];
             $IdEvalAnglais = $data["IdEvalAnglais"];
+            $IdEvalSoutenance = $data["IdEvalSoutenance"];
+            $idEvalRapport = $data["IdEvalRapport"];
             $StudentName = $data['Nom Étudiant'];
             $CurrentDate = time();
 
@@ -356,39 +358,50 @@
             
         }
 
-        public function afficherGrilles($id)
+        public function afficherGrilles()
         {
-            $idEtu = 1;
-            $idEval = 1;
-            switch ($id)
+            if(!isset($_SESSION["type"]))
             {
-                case 6:
-                    $type = "STAGE";
+                header("Location:");
+                exit;
+            }
+
+            $eType = ETypePresentation::tryFrom($_SESSION["type"] ?? 0);
+            if(!$eType)
+            {
+                header("Location:");
+                exit;
+            }
+            $type = ETypePresentationToStr($eType);
+            $idEtu = $_SESSION["IdEtudiant"];
+            $idEval = $_SESSION["idType"];
+            $canModif = $_SESSION["modification"];
+            if ($this->m_gridModel->isValidee($idEval,$type))
+                $canModif = 0;
+            switch ($eType)
+            {
+                case ETypePresentation::EvaluationStage:
                     $Grille = $this->m_gridModel->getModelGrille($type);
                     include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
                     break;
                     
-                case 1:
-                    $type = "PORTFOLIO";
+                case ETypePresentation::Portfolio:
                     $Grille = $this->m_gridModel->getModelGrille($type);
                     include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
                     break;
 
-                case 5:
-                    $type = "RAPPORT";
+                case ETypePresentation::RapportInternship:
                     $Grille = $this->m_gridModel->getModelGrille($type);
                     include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
                     break;
 
-                case 4:
+                case ETypePresentation::DefenseInternship:
                     // $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
-                    $type = "SOUTENANCE";
                     $Grille = $this->m_gridModel->getModelGrille($type);
                     include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
                     break;
                 
-                case 2:
-                    $type = "ANGLAIS";
+                case ETypePresentation::English:
                     $Grille = $this->m_gridModel->getModelGrille($type);
                     include __DIR__ . "/../VIEWS/users/Page_C_Grilles/pageC.php";
                     break;
@@ -409,18 +422,18 @@
                 $idEval = $_GET["idEval"];
                 $type = $_GET["type"];
                 $note = $_POST["total"];
-                $this->m_gridModel->saveGrille($notes, $idEval, $idEtu, $type, $note, $commentaire);
                 
 
 
+                if ($_POST['submitAction'] === "valider") {
+                    $this->m_gridModel->saveGrille($notes, $idEval, $idEtu, $type, $note, $commentaire,1);
+                } elseif ($_POST['submitAction'] === "enregistrer") {
+                    $this->m_gridModel->saveGrille($notes, $idEval, $idEtu, $type, $note, $commentaire,0);
+                }
+
+
                 //a faire :
-                    // - le null ne marche pas
-                    // - vérifier si y'a pas encore de notes pour les critères
-                    // - check s'il peut modif ou pas la grille
-                    // - gérer la modif et la validation
-                    // - adapter avc ce qu'a fait Sylvio
-                    // - adapter avc les status de Sylvio (lui demander)
-                    // - remplir automatiquement avc les notes déjà remplis
+                    // - bouton remonter (evalStage et evalAnglais)
 
             }
             header("Location: /index.php?action=pageC&id=4");
