@@ -78,7 +78,7 @@
                     <!-- Heure -->
                     <div class="cell">
                      <select name="heure">
-                            <option value= 8 30>8h30</option>
+                            <option value= 08 00 30>8h30</option>
                             <option value= 9 30>9h30</option>
                             <option value= 10 30>10h30</option>
                             <option value= 11 30>11h30</option>

@@ -16,8 +16,20 @@
         public function schedulingDefense() {
             if(canAccessAdmin())
             {
-                $students = $this->m_model->GetStudentWithoutStage();
-                $english  = $this->m_model->GetStudentWithoutEnglish();
+                if(!empty($_GET["defenseType"]))
+                    $defenseType = htmlspecialchars($_GET["defenseType"]);
+                else 
+                    $defenseType = "Stage";
+                
+                if($defenseType == "Stage")
+                    $students = $this->m_model->GetStudentWithoutStage();
+                elseif ($defenseType=="Anglais") 
+                    $students = $this->m_model->GetStudentWithoutEnglish();
+                else
+                {
+                    $search = empty($_GET["search"]) ? "" : $_GET["search"];
+                    $students = $this->m_model->GetAllStudent($search);
+                }   
                 include __DIR__ . "/../VIEWS/admin/planificationSoutenances/planifierSoutenances.php";
             } 
             else

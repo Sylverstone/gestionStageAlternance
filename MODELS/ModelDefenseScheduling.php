@@ -61,7 +61,7 @@
                 $IdSecondEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomSecondEnseignant']),
                                                            htmlspecialchars($_POST['prenomSecondEnseignant']));
                 
-                $dateObj = DateTime::createFromFormat('Y-m-d H:i', $_POST["date"] . ' ' . $_POST["heure"]);
+                $dateObj = DateTime::createFromFormat('Y-m-d H:i', $_POST["date"] . ' ' . $_POST["heure"] . '00');
                 $date_h = $dateObj->format('Y-m-d H:i:s');
                 $anneeDebut = $dateObj->format('Y');
                 
@@ -278,5 +278,11 @@
 
     return ['soutenances' => $result, 'salles' => $salles];
 }
+
+    public function GetAllStudent($search)
+    {
+        $stmt = $this->m_pdo->query("SELECT * FROM etudiantsbut2ou3 WHERE nom LIKE '%$search%' ORDER BY nom ASC");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
 

@@ -15,25 +15,18 @@
     </header>
     <main>
         <section>
-            <!-- à refaire et séparer eval stage et anglais-->
-            <h1> Élève sans éval de stage </h1>
+            <a href="?action=PlanifierSoutenances&defenseType=Stage">Affichez les élèves sans Stage</a>
+            <a href="?action=PlanifierSoutenances&defenseType=Anglais">Affichez les élèves sans Anglais</a>
+            <a href="?action=PlanifierSoutenances&defenseType=All">Modifier ou supprimer</a>
+
+            <!-- Mettre le bon nom avec un tableau de clée-->
+            <h1> Élève sans éval d'anglais </h1>
             <div class="liste">
             <ul>
                 <?php foreach ($students as $student): ?>
                     <li>
                         <p class="etudiants"><?= strtoupper(htmlspecialchars($student['nom'])), " ", htmlspecialchars($student['prenom']) ?></p>
-                        <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&defenseType=stage&idEtu=<?= $student['IdEtudiant']?>">Ajouter une soutenance de stage</a>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
-            </div>
-            <h1> Élève sans éval d'anglais </h1>
-            <div class="liste">
-            <ul>
-                <?php foreach ($english as $student): ?>
-                    <li>
-                        <p class="etudiants"><?= strtoupper(htmlspecialchars($student['nom'])), " ", htmlspecialchars($student['prenom']) ?></p>
-                        <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&defenseType=anglais&idEtu=<?= $student['IdEtudiant']?>">Ajouter une soutenance d'anglais</a>
+                        <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&idEtu=<?= $student['IdEtudiant']?>">Ajouter une soutenance d'anglais</a>
                     </li>
                 <?php endforeach; ?>
             </ul>
