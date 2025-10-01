@@ -74,6 +74,11 @@
                 $alternance = isset($_POST['alternanceBUT3']);          $alternance = $_POST['alternanceBUT3'] === 'true' ? 1 : 0;
 
 
+                // Requête pour récupérer l'id du ModeleEval le plus récent
+                $stmt = $this->m_pdo->prepare("SELECT IdModeleEval FROM anneegrilleeval ORDER BY anneeDebut DESC LIMIT 1;");
+                $stmt->execute();
+                $IdModeleEval = $stmt->fetch(PDO::FETCH_ASSOC);
+                
                 $data = ["presenceMaitreStageApp" => $presenceMaitreStage , 
                         "confidentiel" => $confidentiel,
                         "date_h" => $date_h, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
@@ -81,11 +86,10 @@
                         "IdSecondEnseignant" => $IdSecondEnseignant, 
                         'IdEtudiant' => $IdEtudiant, 
                         'anneeDebut' => $anneeDebut,
-                        "IdModeleEval" => 1, "Statut" => "SAISIE"
+                        "IdModeleEval" => $IdModeleEval, "Statut" => "SAISIE"
                         ];
-           
-                //Requête pour ajouter une eval de stage 
-               
+
+                //Requête pour ajouter une eval de stage
                 $stmt = $this->m_pdo->prepare("INSERT INTO evalstage (presenceMaitreStageApp, confidentiel, date_h, IdSalle, IdEnseignantTuteur, IdSecondEnseignant, IdEtudiant, anneeDebut, Statut, IdModeleEval )
                                                 VALUES (:presenceMaitreStageApp, :confidentiel, :date_h, :IdSalle, :IdEnseignantTuteur, :IdSecondEnseignant, :IdEtudiant, :anneeDebut, :Statut , :IdModeleEval);"
                                             );
@@ -126,9 +130,15 @@
                 $dateS = $dateObj->format('Y-m-d H:i:s');
                 $anneeDebut = $dateObj->format('Y');
                 
+
+                // Requête pour récupérer l'id du ModeleEval le plus récent
+                $stmt = $this->m_pdo->prepare("SELECT IdModeleEval FROM anneegrilleeval ORDER BY anneeDebut DESC LIMIT 1;");
+                $stmt->execute();
+                $IdModeleEval = $stmt->fetch(PDO::FETCH_ASSOC);
+
                 $data = ["dateS"=>$dateS, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
                         'IdEnseignant'=>$IdEnseignant, 'IdEtudiant'=>$IdEtudiant, 'anneeDebut'=>$anneeDebut,
-                        "IdModeleEval" => 1, "Statut" => "SAISIE"];
+                        "IdModeleEval" => $IdModeleEval, "Statut" => "SAISIE"];
            
 
                 //préparation requête
