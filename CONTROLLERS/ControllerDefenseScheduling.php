@@ -25,11 +25,16 @@
                     $students = $this->m_model->GetStudentWithoutStage();
                 elseif ($defenseType=="Anglais") 
                     $students = $this->m_model->GetStudentWithoutEnglish();
+                elseif($defenseType == "AllStage")
+                {
+                    $search = empty($_GET["search"]) ? "" : $_GET["search"];
+                    $students = $this->m_model->GetAllStudentWithStage($search);
+                }
                 else
                 {
                     $search = empty($_GET["search"]) ? "" : $_GET["search"];
-                    $students = $this->m_model->GetAllStudent($search);
-                }   
+                    $students = $this->m_model->GetAllStudentWithEnglish($search);
+                }
                 include __DIR__ . "/../VIEWS/admin/planificationSoutenances/planifierSoutenances.php";
             } 
             else
@@ -47,7 +52,7 @@
             {
                 if (!empty($_POST["defenseType"])) {
                     $defenseType = htmlspecialchars($_POST["defenseType"]);
-                    if ($defenseType == "stage") 
+                    if ($defenseType == "Stage") 
                     {
                         $this->m_model->addStageDefense();
                     } else {
@@ -61,7 +66,7 @@
             }
             else
             {
-                if($_GET['defenseType'] == "stage")
+                if($_GET['defenseType'] == "Stage")
                 {
                      include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
                 }

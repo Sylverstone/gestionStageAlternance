@@ -289,9 +289,20 @@
     return ['soutenances' => $result, 'salles' => $salles];
 }
 
-    public function GetAllStudent($search)
+    public function GetAllStudentWithStage($search)
     {
-        $stmt = $this->m_pdo->query("SELECT * FROM etudiantsbut2ou3 WHERE nom LIKE '%$search%' ORDER BY nom ASC");
+        $stmt = $this->m_pdo->query("SELECT * FROM etudiantsbut2ou3
+                                     inner join evalstage on evalstage.IdEtudiant = etudiantsbut2ou3.IdEtudiant
+                                     Where nom LIKE '%$search%'
+                                     ORDER BY nom ASC");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+    public function GetAllStudentWithEnglish($search)
+    {
+        $stmt = $this->m_pdo->query("SELECT * FROM etudiantsbut2ou3
+                                     inner join evalanglais  on evalanglais.IdEtudiant = etudiantsbut2ou3.IdEtudiant 
+                                     Where nom LIKE '%$search%'
+                                     ORDER BY nom ASC");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
