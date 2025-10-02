@@ -42,7 +42,7 @@
             </table>
 
             <!--formulaire -->
-            <div id="title">Ajouter une soutenance de stage</div>
+            <div id="title">Modifier une soutenance de stage</div>
             <form method="POST" class="form-grid">
                 <div class="row">
                     <!-- Enseignant tuteur -->
@@ -50,7 +50,7 @@
                         <label> Enseignant Tuteur : 
                             <select name="EnseignantTuteur">
                                 <?php foreach($professeur as $p): ?>
-                                    <option value= <?=$p['Nom'] . $p['Prenom']?> > <?= $p['Nom'] .' '. $p['Prenom']?> </option>
+                                        <option value= "<?=$p['Nom'] . $p['Prenom']?>" <?= ($info["EnseignantTuteur"] == $p['ID']) ? 'selected' : '' ?>> <?= $p['Nom'] .' '. $p['Prenom']?> </option>
                                 <?php endforeach; ?>
                             </select> 
                         </label>   
@@ -60,7 +60,7 @@
                         <label> Second Enseignant :
                             <select name="SecondEnseignant">
                                 <?php foreach($professeur as $p): ?>
-                                    <option value= <?=$p['Nom'] . $p['Prenom']?>> <?= $p['Nom'] .' '. $p['Prenom']?> </option>
+                                        <option value= "<?=$p['Nom'] . $p['Prenom']?>" <?= ($info["EnseignantSecond"] == $p['ID']) ? 'selected' : '' ?>> <?= $p['Nom'] .' '. $p['Prenom']?> </option>
                                 <?php endforeach; ?>
                             </select>
                         </label>      
@@ -70,12 +70,12 @@
                 <div class="row">
                     <!-- Date -->
                     <div class="cell">
-                        <input type="date" name="date">
+                        <input type="date" name="date" value=<?= $info['date'] ?>>
                     </div>
                 
                     <!-- Heure -->
                     <div class="cell">
-                    <label> Heure de début <input type="time" placeholder="Heure de début" name="heure"></label>
+                    <label> Heure de début <input type="time" value=<?=$info["heure"] ?> name="heure"></label>
                     </div>
                 
                     <!-- Salle -->
@@ -83,7 +83,7 @@
                         <Label>Salle : 
                         <select name ="IdSalle">
                             <?php foreach($salle_p as $s): ?>
-                                <option value= <?=$s['id']?>> <?= $s['id']?> </option>
+                                <option value= <?=$s['id']?> <?= ($info["IdSalle"] == $s['id']) ? 'selected' : '' ?>> <?= $s['id']?> </option>
                             <?php endforeach; ?>
                         </select>
                         </label>
@@ -91,28 +91,28 @@
                 
                     <!-- Ligne 2 -->
                      <div class="cell">
-                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="confidentiel"> Confidentiel ?</label>
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="confidentiel" <?= ($info["Confidentiel"]) ? 'checked' : '' ?>> Confidentiel ?</label>
                     </div>
                     <div class="cell">
-                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="maitreStage"> Presence du maitre de stage ?</label>
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="maitreStage" <?= ($info["PresenceMaitre"]) ? 'checked' : '' ?>> Presence du maitre de stage ?</label>
                     </div>
                     <div class="cell">
-                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="alternanceBUT3"> Cocher si alternant</label>
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="alternanceBUT3" <?= ($info["Alternance"]) ? 'checked' : '' ?>> Cocher si alternant</label>
                     </div>
                 
                     <div class="cell">
-                        <input type="text" placeholder="Sujet" name="sujet">
+                        <input type="text" placeholder= <?=$info['Sujet']?> name="Sujet">
                     </div>
                 </div>
                 <div class="row">
                     <div class="cell">
-                        <input type="text" placeholder="Maître de stage" name="nomMaitreStageApp">
+                        <input type="text" placeholder= <?=$info['MaitreStage']?> name="nomMaitreStageApp">
                     </div>
                     <div class="cell">
-                        <input type="text" placeholder="Entreprise" name="nomEntreprise">
+                        <input type="text" placeholder= <?=$info['EntrepriseNom']?> name="nomEntreprise">
                     </div>
                     <div class="cell">
-                        <input type="text" placeholder="Ville" name="villeE">
+                        <input type="text" placeholder= <?=$info['EntrepriseVille']?> name="villeE">
                     </div>
                     <div class="cell">
                         <input type="number" placeholder="Code postal" name="codePostal">

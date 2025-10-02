@@ -262,6 +262,7 @@
         INNER JOIN enseignants enseignant_second ON enseignant_second.IdEnseignant = evalstage.IdSecondEnseignant
         INNER JOIN anneestage ON anneestage.IdEtudiant = etudiantsbut2ou3.IdEtudiant 
         INNER JOIN entreprises ON anneestage.IdEntreprise = entreprises.IdEntreprise
+        
     ");
     $stmt->execute();
 
@@ -310,7 +311,7 @@
 
     public function GetAllProfesseurs()
     {
-        $stmt = $this->m_pdo->query("SELECT enseignants.nom as Nom, enseignants.prenom as Prenom FROM enseignants");
+        $stmt = $this->m_pdo->query("SELECT enseignants.nom as Nom, enseignants.prenom as Prenom, enseignants.IdEnseignant as ID FROM enseignants");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
@@ -356,20 +357,26 @@
 
     function GetSoutenance($idEtu)
     {
-        $stmt = $this->m_pdo->prepare("SELECT evalstage.IdEvalStage,evalstage.date_h, evalstage.IdSalle,
-	                                          evalstage.presenceMaitreStageApp,evalstage.confidentiel, 
-                                              anneestage.alternanceBUT3 , anneestage.sujet,anneestage.nomMaitreStageApp, 
-                                              entreprises.nom,entreprises.villeE,entreprises.codePostal
+        
+        $stmt = $this->m_pdo->prepare("SELECT evalstage.IdEvalStage as IdStage,DATE(evalstage.date_h) as date,Time(evalstage.date_h) as heure, evalstage.IdSalle as IdSalle,
+	                                          evalstage.presenceMaitreStageApp as PresenceMaitre,evalstage.confidentiel as Confidentiel, 
+                                              anneestage.sujet as Sujet,anneestage.nomMaitreStageApp as MaitreStage, 
+                                              entreprises.nom as EntrepriseNom,entreprises.villeE as EntrepriseVille,entreprises.codePostal as EntrepriseCode,
+                                              second.IdEnseignant as EnseignantSecond,
+                                              tuteur.IdEnseignant as EnseignantTuteur,
+                                              anneestage.alternanceBUT3 as Alternance
                                      from evalstage
                                      inner join etudiantsbut2ou3 on etudiantsbut2ou3.IdEtudiant = evalstage.IdEtudiant
                                      inner join anneestage on anneestage.IdEtudiant = evalstage.IdEtudiant
                                      inner join entreprises on entreprises.IdEntreprise = anneestage.IdEntreprise
-                                     Where evalstage.IdEtudiant = (?)
+                                     inner join enseignants tuteur on tuteur.IdEnseignant = evalstage.IdEnseignantTuteur
+                                     inner join enseignants second on second.IdEnseignant = evalstage.IdSecondEnseignant
+                                     Where evalstage.IdEtudiant = ?
                                      order by evalstage.anneeDebut DESC
                                      limit 1;
                                     ");
         $stmt->execute([$idEtu]);
-        return $stmt->fecthAll(PDO::FETCH_ASSOC);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 }
 

@@ -124,28 +124,27 @@
                 header("Location:/");
                 exit;
             }
-
-            $salle_p = $this->m_model->GetAllSalles();
-            $professeur = $this->m_model->GetAllProfesseurs();
-
-            if($_GET["defenseType"]=="AllStage")
+            else
             {
-                $temp = $this->m_model-> GetAllSoutenanceStage(1);
-                $result = $temp['soutenances'];
-                $salleTest = $temp['salles'];
+                $salle_p = $this->m_model->GetAllSalles();
+                $professeur = $this->m_model->GetAllProfesseurs();
 
-                $info = GetSoutenance($_Get['idEtu']);
-                include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenance.php";
+                if($_GET["defenseType"]=="AllStage")
+                {
+                    $temp = $this->m_model-> GetAllSoutenanceStage(1);
+                    $result = $temp['soutenances'];
+                    $salleTest = $temp['salles'];
+                    $info = $this->m_model->GetSoutenance($_GET['idEtu']);
+                    include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenance.php";
+                }
+                elseif($_GET["defenseType"]=="AllAnglais")
+                {
+                    $temp = $this->m_model-> GetAllSoutenanceAnglais(1);
+                    $result = $temp['soutenances'];
+                    $salleTest = $temp['salles'];
+                    include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenanceAnglais.php";
+                }
             }
-            elseif($_GET["defenseType"]=="AllAnglais")
-            {
-                $temp = $this->m_model-> GetAllSoutenanceAnglais(1);
-                $result = $temp['soutenances'];
-                $salleTest = $temp['salles'];
-                include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenanceAnglais.php";
-            }
-            
-           
         }
     }
 ?>
