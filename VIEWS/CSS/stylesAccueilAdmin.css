@@ -106,6 +106,24 @@ main {
 
 }
 
+/*planification soutenances*/
+.etudiants {
+  margin-top: 10%;
+  margin-bottom: 10%;
+}
+
+.liste {
+  border: 1px solid #4be852;
+  padding-bottom: 5%;
+}
+
+.btnAjoutSoutenance {
+  margin: 5px;
+  padding: 5px;
+  font-size: clamp(1rem,2vw,1em);
+}
+/*************************/
+
 [class^="field"]
 {
   display: flex;
