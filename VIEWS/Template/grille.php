@@ -1,11 +1,8 @@
-<section>
-    <table>
-        <thead>
-            <tr>
-                <th>
-                    <input placeholder="Nom section" maxlength="40" name="SectionName<?=$iter?>" value="<?=$grille["titre"]?>">
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-        <?php include __DIR__ . "/tr.php"; ?>
+<table>
+    <thead>
+        <tr>
+            <th colspan="3" class="section-title"><?=$grille["titre"]?> (<?= $this->m_gridModel->getSectionNoteMax($Grille,$grille["IdSection"]) ?> pts)</th>
+        </tr>
+    </thead>
+    <tbody>
+    <?php include __DIR__ . "/tr2.php"; ?>

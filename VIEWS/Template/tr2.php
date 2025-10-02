@@ -1,0 +1,27 @@
+<tr>
+    <td>
+        <strong><?=$grille["descCourte"]?></strong>
+        
+    </td>
+    <td>
+        <p><?=$grille["descLongue"]?></p>
+    </td>
+    <td>
+        <?php 
+            $noteTemp = $this->m_gridModel->getNoteCritere($grille['IdCritere'],$type,$idEval);
+        
+            if ($canModif)
+                {
+                    if ($type == 'STAGE' && $grille["descCourte"] == "Evaluation du rapport de stage")
+                        echo "<input type=\"number\" name=\"notes[".$grille['IdCritere']."]\" value=\"".$noteRapp."\" min=\"0\" max=\"".$grille['noteMaxCritere']."\" step=\"0.25\" placeholder=\"note\" disabled> /".$grille['noteMaxCritere'];
+                    elseif ($type == 'STAGE' && $grille["descCourte"] == "Evaluation de la soutenance de stage")
+                        echo "<input type=\"number\" name=\"notes[".$grille['IdCritere']."]\" value=\"".$noteSout."\" min=\"0\" max=\"".$grille['noteMaxCritere']."\" step=\"0.25\" placeholder=\"note\" disabled> /".$grille['noteMaxCritere'];
+                    else
+                        echo "<input type=\"number\" name=\"notes[".$grille['IdCritere']."]\" value=\"".$noteTemp."\" min=\"0\" max=\"".$grille['noteMaxCritere']."\" step=\"0.25\" placeholder=\"note\" required> /".$grille['noteMaxCritere'];
+                    
+                }
+            else
+                echo "<input type=\"number\" name=\"notes[".$grille['IdCritere']."]\" value=\"".$noteTemp."\" min=\"0\" max=\"".$grille['noteMaxCritere']."\" step=\"0.25\" placeholder=\"note\" disabled> /".$grille['noteMaxCritere'];
+        ?>
+    </td>
+</tr>

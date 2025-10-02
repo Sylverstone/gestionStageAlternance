@@ -1,6 +1,7 @@
 <?php
 
     require_once "./MODELS/EnseignantModel.php";
+    require_once "./MODELS/GrilleModel.php";
     require_once __DIR__ . "/../SCRIPTS/PHP/start_session.php";
     require_once __DIR__ . "/../Utils/errorCode.php";
     require_once __DIR__ . "/../Utils/Status.php";
@@ -13,6 +14,7 @@
     {
 
         private CModelTeacher $m_model;
+        private CModelGrid $m_gridModel;
         private CModelStudent $m_studentModel;
 
         private string $ViewsPaths = __DIR__ . "/../VIEWS/";
@@ -20,6 +22,7 @@
         {
             $this->m_studentModel = new CModelStudent($pdo);
             $this->m_model = new CModelTeacher($pdo);
+            $this->m_gridModel = new CModelGrid($pdo);
         }
         public function index() 
         {
@@ -121,6 +124,8 @@
             $IdEvalPortfolio = $data["IdEvalPortfolio"];
             $IdEvalStage = $data["IdEvalStage"];
             $IdEvalAnglais = $data["IdEvalAnglais"];
+            $IdEvalSoutenance = $data["IdEvalSoutenance"];
+            $idEvalRapport = $data["IdEvalRapport"];
             $StudentName = $data['Nom Étudiant'];
             $CurrentDate = time();
 
@@ -353,6 +358,115 @@
 
             }
             
+        }
+
+        public function afficherGrilles()
+        {
+            if(!isset($_SESSION["type"]))
+            {
+                header("Location:");
+                exit;
+            }
+
+            $eType = ETypePresentation::tryFrom($_SESSION["type"] ?? 0);
+            if(!$eType)
+            {
+                header("Location:");
+                exit;
+            }
+            $type = ETypePresentationToStr($eType);
+            $idEtu = $_SESSION["IdEtudiant"];
+            $idEval = $_SESSION["idType"];
+            $canModif = $_SESSION["modification"];
+
+            $afficherRemonte = $this->m_gridModel->isRemonteeAuto();
+            if ($this->m_gridModel->isValidee($idEval,$type))
+                $canModif = 0;
+            switch ($eType)
+            {
+                case ETypePresentation::EvaluationStage:
+                    $afficherRemonte = $afficherRemonte && 1;
+                    $Grille = $this->m_gridModel->getModelGrille($type);
+
+                    $notesStage = $this->m_gridModel->getSoutenanceRapportNote($idEval);
+
+
+                    $noteRapp = $notesStage['noteRapport'];
+                    $noteSout = $notesStage['noteSoutenance'];
+                    include __DIR__ . "/../VIEWS/users/pageC.php";
+                    break;
+                    
+                case ETypePresentation::Portfolio:
+                    $afficherRemonte = $afficherRemonte && 0;
+                    $Grille = $this->m_gridModel->getModelGrille($type);
+                    include __DIR__ . "/../VIEWS/users/pageC.php";
+                    break;
+
+                case ETypePresentation::RapportInternship:
+                    $afficherRemonte = $afficherRemonte && 0;
+                    $Grille = $this->m_gridModel->getModelGrille($type);
+                    include __DIR__ . "/../VIEWS/users/pageC.php";
+                    break;
+
+                case ETypePresentation::DefenseInternship:
+                    $afficherRemonte = $afficherRemonte && 0;
+                    // $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
+                    $Grille = $this->m_gridModel->getModelGrille($type);
+                    include __DIR__ . "/../VIEWS/users/pageC.php";
+                    break;
+                
+                case ETypePresentation::English:
+                    $afficherRemonte = $afficherRemonte && 1;
+                    $Grille = $this->m_gridModel->getModelGrille($type);
+                    include __DIR__ . "/../VIEWS/users/pageC.php";
+                    break;
+
+                default:
+                    $this->index();
+            }
+            
+        }
+
+        public function saveGrille()
+        {
+            echo $_POST['submitAction'];
+            if (isset($_POST['notes'])) 
+            {
+                $notes = $_POST["notes"];
+                $commentaire = $_POST["commentaire"];
+                $idEtu = $_GET["idEtu"];
+                $idEval = $_GET["idEval"];
+                $type = $_GET["type"];
+                $note = $_POST["total"];
+
+                echo $_POST['submitAction'];
+                echo "test";
+                
+
+
+                if ($_POST['submitAction'] === "valider") 
+                {
+                    $this->m_gridModel->saveGrille($notes, $idEval, $idEtu, $type, $note, $commentaire,1);
+                } 
+                elseif ($_POST['submitAction'] === "enregistrer") 
+                {
+                    $this->m_gridModel->saveGrille($notes, $idEval, $idEtu, $type, $note, $commentaire,0);
+                }
+                elseif ($_POST['submitAction'] === "remonter")
+                {
+                    $this->m_gridModel->saveGrille($notes, $idEval, $idEtu, $type, $note, $commentaire,2);
+                }
+
+            }
+            elseif (isset($_POST['submitAction']))
+            {
+                $idEval = $_GET["idEval"];
+                $type = $_GET["type"];
+
+                if ($_POST['submitAction'] === "remonter")
+                $this->m_gridModel->RemonterNotes($idEval,$type);
+            }
+            header("Location: /index.php?action=pageC&id=4");
         }
     }
 ?>

@@ -149,10 +149,6 @@
             $userController->soutenanceEleve();
             break;
 
-        case "grille":
-            $userController->grille();
-            break;
-
         case "fakepost":
             $userController->fakepost();
             break;
@@ -187,9 +183,17 @@
             else
                 $userController->param();
             break;
+
+        case "grille":
+            $userController->afficherGrilles();
+            break;
             
         case "Analyse":
             $AnalyseController->index();
+            break;
+
+        case "EnregistrerGrille":
+            $userController->saveGrille();
             break;
             
         case "noConnection":
