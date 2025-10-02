@@ -55,13 +55,13 @@
                 <?php foreach ($etus as $etu): ?>
                     <li>
                         <p class="cliquable"onclick="window.location.href = 'mailto:someone@example.com'"><?= strtoupper(htmlspecialchars($etu['nom'])), " ", htmlspecialchars($etu['prenom']), " - ", htmlspecialchars($etu['mail']) ?></p>
-                        <a href="index.php?action=RetirerEtu&id=<?= $etu['IdEtudiant'] ?>"onclick="return confirm('Voulez-vous vraiment retirer cet étudiant ?');" style="color:red">Retirer</a>
+                        <a class="retirer" href="index.php?action=RetirerEtu&id=<?= $etu['IdEtudiant'] ?>"onclick="return confirm('Voulez-vous vraiment retirer cet étudiant ?');" style="">Retirer</a>
                     </li>
                 <?php endforeach; ?>
             </ul>
         </div>
 
-        <a href="index.php?action=AjouterEtu">Ajouter un étudiant</a>
+        <a class="ajouter" href="index.php?action=AjouterEtu">Ajouter un étudiant</a>
     </main>
 
 </body>

@@ -9,6 +9,7 @@ body {
     background-color: black;
     background-image: url("../Images/Fond.webp");
     background-repeat: no-repeat;
+    background-size: contain;
     color: #4be852;
 }
 
