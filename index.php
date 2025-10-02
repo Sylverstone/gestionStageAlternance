@@ -13,6 +13,12 @@
     require_once "./Utils/Status.php";
     require_once "./CONTROLLERS/ControllerDefenseScheduling.php";
     require_once "./CONTROLLERS/SalleController.php";
+    require_once "./CONTROLLERS/AnalyseController.php";
+    require_once "./CONTROLLERS/NoConnectionController.php";
+
+    $action = $_GET["action"] ?? $_POST["action"] ?? "";
+    if($action == "noConnection")
+        $action = "";
 
     try
     {
@@ -22,22 +28,23 @@
         error_log("havepdo");
         $time = (time() - $start);
         error_log("Get PDO in $time seconds");
+
+        $userController = new CUserController($pdo);
+        $adminController = new CAdminController($pdo);
+        $schedulingController = new CControllerDefense($pdo);
+        $SalleController = new CSalleController($pdo);
+        $AnalyseController = new CAnalyseController($pdo);
     }
     catch(Exception $e)
     {
-        error_log($e);
+
+        $action = "noConnection";
+        error_log("no connection");
+        echo $e;
         exit;
     }
 
-
-    $userController = new CUserController($pdo);
-    $adminController = new CAdminController($pdo);
-    $schedulingController = new CControllerDefense($pdo);
-    $SalleController = new CSalleController($pdo);
-
-    $action = $_GET["action"] ?? $_POST["action"] ?? "";
-
-    if(!session_is_valid() && $action != "login")
+    if(!session_is_valid() && $action != "login" && !($action == "noConnection"))
     {
         header("Location: ?action=login");
         exit;
@@ -171,7 +178,7 @@
             break;
             
         case "parametre":
-            if(canAccessAdmin())
+            if(canAccessAdmin() && !($_SERVER["REQUEST_METHOD"] === "POST") || (canAccessAdmin() && isset($_POST["remonte"])))
                 $adminController->param();
             else
                 $userController->param();
@@ -182,13 +189,17 @@
             break;
             
         case "Analyse":
-            include __DIR__ . "/VIEWS/admin/analyse.php";
+            $AnalyseController->index();
             break;
 
         case "EnregistrerGrille":
             $userController->saveGrille();
             break;
             
+        case "noConnection":
+            CNoConnectionController::noConnection();
+            break;
+
         default:
             
             if($_SESSION["mode"] == "Admin")

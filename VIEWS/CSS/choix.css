@@ -11,6 +11,7 @@ body{
 }
 
 .group {
+    font-size: 24px;
   margin-top: 2em;
   display: flex;
   flex-direction: column;

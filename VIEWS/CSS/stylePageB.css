@@ -53,6 +53,7 @@ body {
   justify-content: center;
   gap: 15px;
   margin: 30px auto;
+  width: 70vw;
 }
 
 .action-btn {
@@ -73,7 +74,7 @@ body {
   transform: scale(1.03);
   cursor: pointer;
 }
-
+#6c757d
 /* Lien détails */
 .details-link {
   text-align: right;

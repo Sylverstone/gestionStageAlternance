@@ -12,6 +12,7 @@ body{
 
 main
 {
+  font-size: 24px;
   text-align: center;
 }
 
@@ -43,6 +44,7 @@ textarea {
 
   color: #4be852;
   border-radius: 8px;
+  resize: none;
 }
 
 textarea:focus {
@@ -51,7 +53,7 @@ textarea:focus {
   border: 2px solid #ffffff;
 }
 
-button {
+button:not([disabled]) {
   background-color: black;
   color: #4be852;
   border: 2px solid #4be852;
@@ -63,8 +65,28 @@ button {
     margin: 10px;
 }
 
-button:hover {
+button:not([disabled]):hover {
   background-color: #4be852;
+  color: black;
+
+}
+
+button[disabled]
+{
+  cursor: not-allowed !important;
+  background-color: black;
+  color: #e8504b;
+  border: 2px solid #e8504b;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 5px #e8504b;
+  transition: 0.3s;
+  margin: 10px;
+}
+
+button[disabled]:hover {
+  background-color: #e8504b;
   color: black;
 
 }
@@ -98,6 +120,21 @@ form
 #button-field
 {
   margin-bottom: 2em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  & section 
+  {
+    flex-grow: 5;
+  }
+
+  & table 
+  {
+    margin: 0;
+    flex-grow: 5;
+  };
 }
 
 [id$="management"]
@@ -105,10 +142,16 @@ form
   
   display: flex;
   flex-direction: row;
-  justify-content: space-around;
+  justify-content: left;
 
   & button 
   {
     width: 10em;
+    margin-left: 0 !important;
   }
+}
+
+#save-management
+{
+  justify-content: left;
 }

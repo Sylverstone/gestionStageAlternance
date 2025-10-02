@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="VIEWS/CSS/stylesAccueilAdmin.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
-    <title>Document</title>
+    <title>Accueil - admin</title>
 </head>
 <body>
     

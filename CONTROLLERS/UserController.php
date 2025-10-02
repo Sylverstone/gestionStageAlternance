@@ -44,6 +44,11 @@
                 header("Location: /");
         }
 
+        public function noConnection()
+        {
+            include __DIR__ . "/../VIEWS/users/noConnection.php";
+        }
+
         private function makeSession(string $mail, string $mdp, bool $isEnseignant, Status $status)
         {
             start_session();
@@ -91,15 +96,12 @@
         
         public function soutenanceEleve()
         {
-            error_log("here");
-            error_log(print_r($_POST));
             if(!canAccessUser())
             {
                 error_log("Quit user");
                 header("Location:/");
                 exit;
-            }
-            
+            }            
             
             if(!isset($_POST["id"]))
             {
@@ -108,7 +110,6 @@
                 exit;
             }
 
-            
             $id = $_POST["id"];
             if(!$this->m_model->TeacherCanSeeDefenseOfStudent($id,$_SESSION["id"] ?? 10000000))
             {
@@ -131,7 +132,8 @@
             // Informations sur le stage
             $StageDate = $data['Date et Heure Soutenance Stage'];
             $StageRoom = $data['Salle Soutenance Stage'];
-            $StageStatus = $data['Statut Soutenance Stage'];
+            $StageStatus = $data['StatutStage'];
+            
             $EnseignantCible = $data['enseignantCible'];
             $statutEnseignantCible = $data["Statut"];
             $AutreEnseignant = $data['autre Enseignant'];

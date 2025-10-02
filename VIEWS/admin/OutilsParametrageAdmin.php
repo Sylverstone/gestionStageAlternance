@@ -1,5 +1,7 @@
 <?php
     require_once "./Utils/remonte.php";
+    require_once "./VIEWS/Template/error.php";
+    require_once "./Utils/errorCode.php";
 ?>
 
 <!DOCTYPE html>
@@ -10,13 +12,27 @@
     <link rel="stylesheet" href="VIEWS/CSS/stylesOutilsParametrageAdmin.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
+    <link rel="stylesheet" href="VIEWS/CSS/shared.css">
     <title>Mot de passe</title>
 </head>
 <body>
     
     
     <?php $nav = true; include __DIR__ . "/../Template/nav.php"; ?>
+
     <main>
+        <?php
+                switch($code)
+                {
+                    case errorCode::sucess:
+                        error("Le changement a été fait !","sucess");
+                        break;
+                    
+                    case errorCode::UnknowError:
+                        error("Une erreur inconnu a eu lieu !");
+                        break;
+                } 
+        ?>   
         <h1>Paramètres</h1>
 
         <form>
@@ -25,6 +41,7 @@
         </form>
 
         <form method="POST">
+
             <aside class="button-field">
                 <label>Remonté automatique</label>
                 <label class="switch">

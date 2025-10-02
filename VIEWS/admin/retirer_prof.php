@@ -52,13 +52,13 @@
                 <?php foreach ($profs as $prof): ?>
                     <li>
                         <p><?= strtoupper(htmlspecialchars($prof['nom'])), " ", htmlspecialchars($prof['prenom']), " - ", htmlspecialchars($prof['mail']) ?></p>
-                        <a href="index.php?action=RetirerProf&id=<?= $prof['IdEnseignant'] ?>"onclick="return confirm('Voulez-vous vraiment retirer cet enseignant ?');" style="color:red">Retirer</a>
+                        <a class="retirer" href="index.php?action=RetirerProf&id=<?= $prof['IdEnseignant'] ?>"onclick="return confirm('Voulez-vous vraiment retirer cet enseignant ?');">Retirer</a>
                     </li>
                 <?php endforeach; ?>
             </ul>
         </div>
 
-        <a href="index.php?action=AjouterProf">Ajouter un enseignant</a>
+        <a class="ajouter" href="index.php?action=AjouterProf">Ajouter un enseignant</a>
     </main>
 
 </body>
