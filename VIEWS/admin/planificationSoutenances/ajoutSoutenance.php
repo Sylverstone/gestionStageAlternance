@@ -46,29 +46,24 @@
             <form method="POST" class="form-grid">
                 <div class="row">
                     <!-- Enseignant tuteur -->
-                     <select>
-                        <?php foreach($salle_p as $s): ?>
-                            <option value= <?=$s['id']?>> <?= $s['id']?> </option>
-                        <?php endforeach; ?>
-                     </select>
-                     <select>
-                        <?php foreach($professeur as $p): ?>
-                            <option value= <?=$p['Nom'] . $p['Prenom']?>> <?= $p['Nom'] .' '. $p['Prenom']?> </option>
-                        <?php endforeach; ?>
-                     </select>
                     <div class="cell">
-                        <input type="text" placeholder="Nom Enseignant tuteur" name="nomEnseignantTuteur">
-                    </div>
-                    <div class="cell">
-                        <input type="text" placeholder="Prénom enseignant tuteur" name="prenomEnseignantTuteur">
-                    </div>
-                
+                        <label> Enseignant Tuteur : 
+                            <select name="EnseignantTuteur">
+                                <?php foreach($professeur as $p): ?>
+                                    <option value= <?=$p['Nom'] . $p['Prenom']?> > <?= $p['Nom'] .' '. $p['Prenom']?> </option>
+                                <?php endforeach; ?>
+                            </select> 
+                        </label>   
+                    </div>           
                     <!-- Second Enseignant -->
                     <div class="cell">
-                        <input type="text" placeholder="Nom second enseignant" name="nomSecondEnseignant">
-                    </div>
-                    <div class="cell">
-                        <input type="text" placeholder="Prénom second enseignant" name="prenomSecondEnseignant">
+                        <label> Second Enseignant :
+                            <select name="SecondEnseignant">
+                                <?php foreach($professeur as $p): ?>
+                                    <option value= <?=$p['Nom'] . $p['Prenom']?>> <?= $p['Nom'] .' '. $p['Prenom']?> </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </label>      
                     </div>
                 </div>
 
@@ -85,7 +80,13 @@
                 
                     <!-- Salle -->
                     <div class="cell">
-                        <input type="text" placeholder="Salle" name="IdSalle">
+                        <Label>Salle : 
+                        <select name ="IdSalle">
+                            <?php foreach($salle_p as $s): ?>
+                                <option value= <?=$s['id']?>> <?= $s['id']?> </option>
+                            <?php endforeach; ?>
+                        </select>
+                        </label>
                     </div>
                 
                     <!-- Ligne 2 -->

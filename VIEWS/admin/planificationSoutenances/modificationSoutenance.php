@@ -15,35 +15,117 @@
     </header>
     <main>
         <section>
+            <!--tableau -->
+            <table>
+            <tr>
+                <th>Heure</th>
+                <?php foreach($salleTest as $test): ?>
+                    <th><?=$test ?></th>
+                <?php endforeach?>
+            </tr>
+            <?php foreach ($result as $heure => $salles): ?>
+                <tr>
+                <td><?= htmlspecialchars($heure) ?></td>
+                <?php foreach ($salleTest as $salle): ?>
+                    <td>
+                    <?php if (isset($salles[$salle])): 
+                            $data = $salles[$salle]; ?>
+                            <b><?= htmlspecialchars($data['etudiant']) ?></b><br>
+                            <?= htmlspecialchars($data['enseignantTuteur']) ?><br>
+                            <?= htmlspecialchars($data['enseignantSecond']) ?><br>
+                            <i><?= htmlspecialchars($data['entreprise']) ?></i>
+                <?php endif; ?>
+                </td>
+                <?php endforeach; ?>
+            </tr>
+            <?php endforeach; ?>
+            </table>
+
+            <!--formulaire -->
             <div id="title">Ajouter une soutenance de stage</div>
-                <form action="AjouterSoutenance" method="post">
-                    <table>
-                        <tr>
-                        <!--Etudiant-->
-                        <td><input type="text" placeholder="Nom étudiant" name="nomEtudiant"></td>
-                        <td><input type="text" placeholder="Prénom étudiant" name="prenomEtudiant"></td>
-                        <!--Entreprise-->
-                        <td><input type="text" placeholder="Entreprise" name="nomEntreprise"></td>
-                        <!--Enseignant tuteur-->
-                        <td><input type="text" placeholder="Nom Enseignant tuteur" name="nomEnseignantTuteur"></td>
-                        <td><input type="text" placeholder="Prénom enseignant tuteur" name="prenomEnseignantTuteur"></td>
-                        <!--Second Enseignant-->
-                        <td><input type="text" placeholder="Prénom second enseignant" name="prenomSecondEnseignant"></td>
-                        <td><input type="text" placeholder="Nom second enseignant" name="nomSecondEnseignant"></td>
-                        <!--Maître de stage-->
-                        <td><input type="text" placeholder="Maître de stage" name="nomMaitreStageApp"></td>
-                        <!--Date-->
-                        <td><input type="date" name="date"></td>
-                        <!--Heure-->
-                        <td><input type="time" name="heure"></td>
-                        <!--Salle-->
-                        <td><input type="number" placeholder="Salle" name="IdSalle"></td>
-                        </tr>
-                        <!--Type de soutenance-->
-                        <input type="hidden" value="stage" name="defenseType">
-                    </table>
-                        <br><div id="button"><button type="submit" id="ajouter">Ajouter</button></div>
-                </form>
+            <form method="POST" class="form-grid">
+                <div class="row">
+                    <!-- Enseignant tuteur -->
+                    <div class="cell">
+                        <label> Enseignant Tuteur : 
+                            <select name="EnseignantTuteur">
+                                <?php foreach($professeur as $p): ?>
+                                    <option value= <?=$p['Nom'] . $p['Prenom']?> > <?= $p['Nom'] .' '. $p['Prenom']?> </option>
+                                <?php endforeach; ?>
+                            </select> 
+                        </label>   
+                    </div>           
+                    <!-- Second Enseignant -->
+                    <div class="cell">
+                        <label> Second Enseignant :
+                            <select name="SecondEnseignant">
+                                <?php foreach($professeur as $p): ?>
+                                    <option value= <?=$p['Nom'] . $p['Prenom']?>> <?= $p['Nom'] .' '. $p['Prenom']?> </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </label>      
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Date -->
+                    <div class="cell">
+                        <input type="date" name="date">
+                    </div>
+                
+                    <!-- Heure -->
+                    <div class="cell">
+                    <label> Heure de début <input type="time" placeholder="Heure de début" name="heure"></label>
+                    </div>
+                
+                    <!-- Salle -->
+                    <div class="cell">
+                        <Label>Salle : 
+                        <select name ="IdSalle">
+                            <?php foreach($salle_p as $s): ?>
+                                <option value= <?=$s['id']?>> <?= $s['id']?> </option>
+                            <?php endforeach; ?>
+                        </select>
+                        </label>
+                    </div>
+                
+                    <!-- Ligne 2 -->
+                     <div class="cell">
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="confidentiel"> Confidentiel ?</label>
+                    </div>
+                    <div class="cell">
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="maitreStage"> Presence du maitre de stage ?</label>
+                    </div>
+                    <div class="cell">
+                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="alternanceBUT3"> Cocher si alternant</label>
+                    </div>
+                
+                    <div class="cell">
+                        <input type="text" placeholder="Sujet" name="sujet">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="cell">
+                        <input type="text" placeholder="Maître de stage" name="nomMaitreStageApp">
+                    </div>
+                    <div class="cell">
+                        <input type="text" placeholder="Entreprise" name="nomEntreprise">
+                    </div>
+                    <div class="cell">
+                        <input type="text" placeholder="Ville" name="villeE">
+                    </div>
+                    <div class="cell">
+                        <input type="number" placeholder="Code postal" name="codePostal">
+                    </div>
+                </div>
+              
+                <input type="hidden" value="Stage" name="defenseType">
+                <input type="hidden" name="IdEtudiant" value="<?= htmlspecialchars($_GET['idEtu'] ?? '') ?>">
+                <div id="button">
+                  <button type="submit" id="ajouter">Ajouter</button>
+                </div>
+              </form>
+             
         </section>
     </main>
 </body>

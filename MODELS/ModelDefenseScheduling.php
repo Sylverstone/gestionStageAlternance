@@ -10,12 +10,11 @@
         }
 
 
-        public function getTeacherByName(string $nom, string $prenom) {
+        public function getTeacherByName(string $professeur) {
             //préparation requête
-            $stmt = $this->m_pdo->prepare("SELECT IdEnseignant FROM enseignants WHERE nom = (?) AND prenom =(?) LIMIT 1");
+            $stmt = $this->m_pdo->prepare("SELECT IdEnseignant FROM enseignants Where concat(enseignants.nom,enseignants.prenom)= (?) LIMIT 1");
             //binding des paramètres de la requête                        
-            $stmt->bindParam(1, $nom);
-            $stmt->bindParam(2, $prenom);
+            $stmt->bindParam(1, $professeur);
             //exécution
             $stmt->execute();
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -47,19 +46,16 @@
 
         //ajouter une soutenance STAGE/PORTFOLIO
         public function addStageDefense() {
-            if (!empty($_POST['date'])                          && !empty($_POST['heure'])
-                && !empty($_POST["IdSalle"])                    && !empty($_POST["nomEnseignantTuteur"])
-                && !empty($_POST["prenomEnseignantTuteur"])     && !empty($_POST["nomSecondEnseignant"])
-                && !empty($_POST["prenomSecondEnseignant"])     && !empty($_POST["nomMaitreStageApp"])
+            if (   !empty($_POST['date'])                       && !empty($_POST['heure'])
+                && !empty($_POST["IdSalle"])                    && !empty($_POST["EnseignantTuteur"])     
+                && !empty($_POST["SecondEnseignant"])           && !empty($_POST["nomMaitreStageApp"])
                 && !empty($_POST["nomEntreprise"])              && !empty($_POST["villeE"])
                 && !empty($_POST["codePostal"])                 && !empty($_POST["sujet"])
                 )
             {
-
                 $IdEtudiant = $_POST['IdEtudiant'];
-                $IdEnseignantTuteur = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignantTuteur']), htmlspecialchars($_POST['prenomEnseignantTuteur']));
-                $IdSecondEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomSecondEnseignant']),
-                                                              htmlspecialchars($_POST['prenomSecondEnseignant']));
+                $IdEnseignantTuteur = $this->getTeacherByName(htmlspecialchars($_POST['EnseignantTuteur']));
+                $IdSecondEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['SecondEnseignant']),);
                 
                 $dateObj = DateTime::createFromFormat('Y-m-d H:i', $_POST["date"] . ' ' . $_POST["heure"]); 
                 $date_h = $dateObj->format('Y-m-d H:i');
@@ -69,16 +65,19 @@
                 $nomMaitreStage = htmlspecialchars($_POST['nomMaitreStageApp']);
 
                 // on convertit le true ou false de la checkbox en 1 ou 0
-                $presenceMaitreStage = isset($_POST["maitreStage"]);    $presenceMaitreStage = $_POST['maitreStage'] === 'true' ? 1 : 0;
-                $confidentiel = isset($_POST["confidentiel"]);          $confidentiel = $_POST['confidentiel'] === 'true' ? 1 : 0;
-                $alternance = isset($_POST['alternanceBUT3']);          $alternance = $_POST['alternanceBUT3'] === 'true' ? 1 : 0;
+                $presenceMaitreStage = isset($_POST["maitreStage"]) ? 1 : 0;
+                $confidentiel        = isset($_POST["confidentiel"]) ? 1 : 0;
+                $alternance          = isset($_POST["alternanceBUT3"]) ? 1 : 0;     
 
 
                 // Requête pour récupérer l'id du ModeleEval le plus récent
-                $stmt = $this->m_pdo->prepare("SELECT IdModeleEval FROM anneegrilleeval ORDER BY anneeDebut DESC LIMIT 1;");
+                //attention stage à un espace
+                $stmt = $this->m_pdo->prepare("SELECT IdModeleEval FROM modelesgrilleeval where modelesgrilleeval.natureGrille='STAGE' ORDER BY anneeDebut DESC LIMIT 1;");
                 $stmt->execute();
-                $IdModeleEval = $stmt->fetch(PDO::FETCH_ASSOC);
-                
+                $IdModeleEval = $stmt->fetchColumn();
+                //envoyer une erreur si vide 
+
+
                 $data = ["presenceMaitreStageApp" => $presenceMaitreStage , 
                         "confidentiel" => $confidentiel,
                         "date_h" => $date_h, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
@@ -105,7 +104,7 @@
                 //liaison dans la table anneeStage
                 $stmt = $this->m_pdo->prepare("select IsBut3(?)"); 
                 $stmt->execute([$IdEtudiant]);           
-                $but3sinon2 = $stmt->fetch(PDO::FETCH_ASSOC);
+                $but3sinon2 = $stmt->fetchColumn();
 
                 $stmt = $this->m_pdo->prepare("INSERT INTO anneestage(anneeDebut,IdEtudiant,IdEntreprise,but3sinon2,alternanceBUT3,nomMaitreStageApp,sujet) 
                                                VALUES (?,?,?,?,?,?,?);"
@@ -246,7 +245,7 @@
                                                             FROM evalanglais 
                                                             WHERE evalanglais.IdEtudiant = etudiantsbut2ou3.IdEtudiant
                                                             AND evalanglais.anneeDebut = EXTRACT(YEAR FROM CURRENT_DATE)
-                                                         );"
+                                                         ) and IsBut3(IdEtudiant) = 1;"
                                       );
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
@@ -297,7 +296,7 @@
     {
         $stmt = $this->m_pdo->query("SELECT * FROM etudiantsbut2ou3
                                      inner join evalstage on evalstage.IdEtudiant = etudiantsbut2ou3.IdEtudiant
-                                     Where nom LIKE '%$search%'
+                                     Where nom LIKE '%$search%' and evalstage.anneeDebut = EXTRACT(YEAR FROM CURRENT_DATE)
                                      ORDER BY nom ASC");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -305,7 +304,7 @@
     {
         $stmt = $this->m_pdo->query("SELECT * FROM etudiantsbut2ou3
                                      inner join evalanglais  on evalanglais.IdEtudiant = etudiantsbut2ou3.IdEtudiant 
-                                     Where nom LIKE '%$search%'
+                                     Where nom LIKE '%$search%' and evalanglais.anneeDebut = EXTRACT(YEAR FROM CURRENT_DATE)
                                      ORDER BY nom ASC");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
