@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="/VIEWS/CSS/Page_C_Grilles/portfolio.css">
+    <link rel="stylesheet" href="/VIEWS/CSS/stylePageC.css">
     <link rel="stylesheet" href="/VIEWS/CSS/nav.css">
     <title>Présentation du portfolio</title>
 </head>
 <body>
     <header>
-        <?php include __DIR__ . "/../../Template/nav.php"; ?>
+        <?php include __DIR__ . "/../Template/nav.php"; ?>
     </header>
 
 <div class="table-container">
@@ -19,16 +19,16 @@
                 <?php $iter = 0 ?>
                 <?php foreach($Grille as $grille) : ?>
                     <?php if($lastSection == "") : ?>
-                        <?php include __DIR__ . "/../../Template/grille.php" ?>
+                        <?php include __DIR__ . "/../Template/grille.php" ?>
                         <?php $lastSection = $grille["titre"] ?>
                     <?php elseif($lastSection != $grille["titre"]) : ?>
                         </tbody>
                         </table>
                         </section><br><br>
-                        <?php include __DIR__ . "/../../Template/grille.php" ?>
+                        <?php include __DIR__ . "/../Template/grille.php" ?>
                         <?php $lastSection = $grille["titre"] ?>
                     <?php else: ?>
-                        <?php include __DIR__ . "/../../Template/tr2.php"?>
+                        <?php include __DIR__ . "/../Template/tr2.php"?>
                         <?php if($iter == count($Grille) - 1) :?>
                             
                         <?php endif ?>
@@ -67,12 +67,26 @@
                     <?php
                         if ($canModif)
                         {
-                            $disabled = ($this->m_gridModel->isSaved($idEval, $type) == 0) ? 'disabled="disabled"' : '';
-                            echo '<button type="submit" name="submitAction" value="valider" onclick="return confirm(\'Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.\');"' . $disabled . '>Valider</button>';
+                            if ($afficherRemonte ==1)
+                            {
+                                echo '<button type="submit" name="submitAction" value="remonter" onclick="return confirm(\'Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.\');" disabled >Remonter les notes</button>';
+                            }
+                            $disabledSaved = ($this->m_gridModel->isSaved($idEval, $type) == 0) ? 'disabled="disabled"' : '';
+                            if ($type == "STAGE")
+                                {
+                                    if ($noteSout === null || $noteSout === null)
+                                        $disabledSaved = 'disabled="disabled"';
+                                }
+                            echo '<button type="submit" name="submitAction" value="valider" onclick="return confirm(\'Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.\');"' . $disabledSaved . '>Valider</button>';
                             echo '<button type="submit" name="submitAction" value="enregistrer" onclick="return confirm(\'Voulez-vous vraiment enregistrer les modifications ?\nVous pourrez les modifier plus tard.\');">Enregistrer</button>';
                         }
                         else
                         {
+                            if ($afficherRemonte==1)
+                            {
+                                $disabledValidee = ($this->m_gridModel->isRemontee($idEval, $type) == 1) ? 'disabled="disabled"' : '';
+                                echo '<button type="submit" name="submitAction" value="remonter" onclick="return confirm(\'Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.\');"' . $disabledValidee . '>Remonter les notes</button>';
+                            }
                             echo "<button type=\"submit\" name=\"submitAction\" value=\"valider\" onclick=\"return confirm('Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.\");\" disabled >Valider</button>";
                             echo "<button type=\"submit\" name=\"submitAction\" value=\"enregistrer\" onclick=\"return confirm('Voulez-vous vraiment enregistrer les modifications ?\nVous pourrez les modifier plus tard.\");\" disabled>Enregistrer</button>";
 
