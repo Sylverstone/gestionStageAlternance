@@ -161,7 +161,7 @@
             $stmt->execute([$idSoutenance]);
             $note = $stmt->fetchColumn();
 
-            if ($note == null)
+            if ($note === null)
                 return false;
             return true;
         }
@@ -336,9 +336,9 @@
             $stmt->execute([$idSoutenance]);
         }
 
-        public function isRemonteeAuto()
+        public function isRemonteManuelle()
         {
-            $stmt = $this->m_pdo->query("SELECT remonteManuelle FROM parametrage");
+            $stmt = $this->m_pdo->query("SELECT remonteManuelle FROM Parametrage");
             $remontee = $stmt->fetchColumn();
 
             if ($remontee)

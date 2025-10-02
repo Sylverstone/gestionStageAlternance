@@ -187,6 +187,6 @@
         </form>
     </div>
 
-        <script src = "script/popupTableauAnalyse.js" defer></script>
+        <script src = "/SCRIPTS/JS/popupTableauAnalyse.js" defer></script>
 </body>
 </html>

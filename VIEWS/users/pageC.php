@@ -10,6 +10,7 @@
     <header>
         <?php include __DIR__ . "/../Template/nav.php"; ?>
     </header>
+    <h1><?= "Grile d'évaluation de " . strtolower($type) . " pour " . $candidat ?></h1>
 
 <div class="table-container">
     <form method="POST" action="?action=EnregistrerGrille&idEtu=<?= $idEtu ?>&idEval=<?= $idEval ?>&type=<?= $type ?>">
@@ -65,11 +66,12 @@
 
                 <div class="button-row">
                     <?php
+                        
                         if ($canModif)
                         {
                             if ($afficherRemonte ==1)
                             {
-                                echo '<button type="submit" name="submitAction" value="remonter" onclick="return confirm(\'Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.\');" disabled >Remonter les notes</button>';
+                                echo '<button type="submit" name="submitAction" value="remonter" onclick="return confirm(\'Voulez-vous vraiment remonter les notes ?\');" disabled >Remonter les notes</button>';
                             }
                             $disabledSaved = ($this->m_gridModel->isSaved($idEval, $type) == 0) ? 'disabled="disabled"' : '';
                             if ($type == "STAGE")

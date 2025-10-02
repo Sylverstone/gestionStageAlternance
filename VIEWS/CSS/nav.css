@@ -132,10 +132,14 @@ nav {
 
 .prof-name-field a {
   padding: .5em 1em;
-  border: 1px solid black;
   color: white;
   text-decoration: none;
   border-radius: 1em;
+}
+
+.logout-icone
+{
+  border: none !important;
 }
 
 

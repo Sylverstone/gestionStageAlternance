@@ -76,12 +76,7 @@
                                         $CellInternshipStatusClass = 'text-orange';
                                         $TextInternshipStatus = 'Note validée - À REMONTER';
                                         break;
-                                }
-
-                                    case ENoteStatus::Validee:
-                                        $CellInternshipStatusClass = 'text-green';
-                                        $TextInternshipStatus = "Note validée - A REMONTER";
-                                        break;
+                                
                                 }
 
                                 if($StudentDataEnglish != NULL)
@@ -155,7 +150,8 @@
                             <?php endif;?>
                         </tbody>
                     </table>
-                    <!--Gestion des liens apparants, en fonction du statut de l'enseignant-->
+
+                    <!--Gestion des liens apparants, en fonction du statut de l'enseignant
                     <section class="buttons-section">
                         <?php if($teacherInfo->getTeacherStatus() === ETeacherStatus::SecondEnseignant)
                         {
@@ -178,7 +174,7 @@
                             {
                                 echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalSoutenance&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille de soutenance de stage</a>";
 
-                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du rapport de stage</a>";
+                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$idEvalRapport&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du rapport de stage</a>";
                                 
                                 echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du stage</a>";
                             }
@@ -191,7 +187,7 @@
                                 echo "<a href=\"?action=fakepost&type=" . ETypePresentation::English->value . "&idType=$IdEvalAnglais&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille de soutenance de stage en anglais</a>";
                             }
                         }?>
-                    </section>
+                    </section>-->
                 <?php else:?>
                         <p class="no-presentation">Aucune soutenance à venir...</p>
                 <?php endif;?>
@@ -233,6 +229,12 @@
                     </tbody>
                 </table>
                 <!--Gestion des liens apparants, en fonction du statut des soutenances et de l'enseignant-->
+                                        <!--            $PortfolioStatus = $data['Statut Portfolio'];
+                                        $StageStatus = $data['StatutStage'];
+                                        // Informations sur le rapport de stage
+                                        $StatusRapport = $data['Statut Rapport de Stage'];
+                                        $StatusSoutenance = $data["Statut Soutenance Stage"];
+                                        $StatusAnglais = $data["Statut Soutenance Anglais"];-->
                 <section class="buttons-section">
                         <?php
                         if($teacherInfo->getTeacherStatus() === ETeacherStatus::SecondEnseignant)
@@ -247,6 +249,7 @@
                             }
                         }
             
+                        
                         if($teacherInfo->getTeacherStatus() === ETeacherStatus::Tuteur)
                         {
                             if($hasPastPortfolio)
@@ -263,23 +266,25 @@
                             }
                             if($hasPastInternship)
                             {
-                                if($StudentDataInternship->getNoteStatus() === ENoteStatus::Saisie)
-                                {
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du rapport de stage</a>";
-
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalSoutenance&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille de soutenance de stage</a>";
-
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du stage</a>";
-                                    
-                                }
+                                if($StatusRapport === ENoteStatus::Saisie)                                
+                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$idEvalRapport&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du rapport de stage</a>";
+                                elseif($StageStatus === ENoteStatus::Saisie)                               
+                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$idEvalRapport&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter ou modifier la grille d'évaluation du rapport de stage</a>";
                                 else
-                                {
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$IdEvalStage&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille d'évaluation du rapport de stage (Lecture seule)</a>";
+                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$idEvalRapport&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille d'évaluation du rapport de stage</a>";
 
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalSoutenance&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de soutenance de stage (Lecture seule)</a>";
+                                if($StatusSoutenance === ENoteStatus::Saisie)
+                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalSoutenance&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille de soutenance de stage</a>";
+                                elseif($StageStatus === ENoteStatus::Saisie)
+                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalSoutenance&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter ou modifier la grille de soutenance de stage</a>";
+                                else
+                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalSoutenance&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de soutenance de stage</a>";
 
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille d'évaluation du stage (Lecture seule)</a>";
-                                } 
+                                if($StageStatus === ENoteStatus::Saisie)
+                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du stage</a>";
+                                else
+                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille d'évaluation du stage</a>";
+
                             }
                         }?>
                         <?php if($EnglishExist)

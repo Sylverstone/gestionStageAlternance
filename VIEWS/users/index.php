@@ -167,11 +167,7 @@
                 <?php endforeach; ?>
                 </table>
             <?php endif ; ?>        
-        <a href="?action=pageC&id=6">note stage</a><br>
-        <a href="?action=pageC&id=1">portfolio</a><br>
-        <a href="?action=pageC&id=5">rapport stage</a><br>
-        <a href="?action=pageC&id=4">soutenance stage</a><br>
-        <a href="?action=pageC&id=2">anglais</a><br>
+
         <script src = "../../SCRIPTS/JS/popup.js" defer></script>
 </body>
 </html>

@@ -59,7 +59,7 @@
         }
     }
 
-    if($action != "grille")
+    if($action != "grille" && $action != "EnregistrerGrille")
     {
         unset(
             $_SESSION["action"],
@@ -76,6 +76,12 @@
         unset($_SESSION["typeGrille"]);
     }
         
+    /**
+    *             $idEtu = $_SESSION["IdEtudiant"];
+            $idEval = $_SESSION["idType"];
+            $canModif = $_SESSION["modification"];
+            $_SESSION["type"]
+     */
     switch($action)
     {
 
