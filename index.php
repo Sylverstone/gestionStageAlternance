@@ -40,8 +40,6 @@
 
         $action = "noConnection";
         error_log("no connection");
-        echo $e;
-        exit;
     }
 
     if(!session_is_valid() && $action != "login" && !($action == "noConnection"))
@@ -76,12 +74,7 @@
         unset($_SESSION["typeGrille"]);
     }
         
-    /**
-    *             $idEtu = $_SESSION["IdEtudiant"];
-            $idEval = $_SESSION["idType"];
-            $canModif = $_SESSION["modification"];
-            $_SESSION["type"]
-     */
+
     switch($action)
     {
 
@@ -205,6 +198,14 @@
         case "noConnection":
             CNoConnectionController::noConnection();
             break;
+
+
+        /*Diffusion*/
+    
+        case "Diffusion":
+            echo "yo"; 
+            break;
+        /***********/
 
         default:
             

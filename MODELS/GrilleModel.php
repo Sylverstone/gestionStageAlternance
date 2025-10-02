@@ -240,7 +240,7 @@
                 case "ANGLAIS":
                     $tableCritere = "lescriteresnotesanglais";
                     $ideval = "IdEvalAnglais";
-                    $tableEval = "evalanglais";
+                    $tableEval = "evalanglais"; 
                     break;
                 case "PORTFOLIO":
                     $tableCritere = "lescriteresnotesportfolio";
@@ -315,16 +315,19 @@
                     $ideval = "IdEvalPortfolio";
                     $tableEval = "evalportfolio";
                     break;
+
                 case "RAPPORT":
                     $tableCritere = "lescriteresnotesrapport";
                     $ideval = "IdEvalRapport";
                     $tableEval = "evalrapport";
                     break;
+
                 case "SOUTENANCE":
                     $tableCritere = "lescriteresnotessoutenance";
                     $ideval = "IdEvalSoutenance";
                     $tableEval = "evalsoutenance";
                     break;
+
                 case "STAGE":
                     $tableCritere = "lescriteresnotesstage";
                     $ideval = "IdEvalStage";
@@ -351,6 +354,13 @@
             $stmt = $this->m_pdo->prepare("CALL GetNoteStage(?)");
             $stmt->execute([$ideval]);
             return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
+        public function getNoteMaxModel(int $idModel)
+        {
+            $stmt = $this->m_pdo->prepare("CALL PROCEDURE_GetNoteMaxOfModele(?)");
+            $stmt->execute([$idModel]);
+            return $stmt->fetchColumn();
         }
     }
 ?>

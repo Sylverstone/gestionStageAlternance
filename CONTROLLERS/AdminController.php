@@ -36,11 +36,17 @@
                 header("Location: /");
         }
 
+        public function diffusion()
+        {
+            
+        }
+
         public function param()
         {
             if($_SERVER["REQUEST_METHOD"] === "POST")
             {
                 $ERemonteValue = ERemonte::tryFrom($_POST["remonte"] ?? "Remonte manuelle") ?? ERemonte::RemonteManuelle;
+           
                 $this->m_model->SetParametrage($ERemonteValue);
                 header("Location:?action=parametre&code=" . errorCode::sucess->value);
                 exit;                

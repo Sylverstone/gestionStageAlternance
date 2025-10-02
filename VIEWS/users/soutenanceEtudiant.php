@@ -150,44 +150,6 @@
                             <?php endif;?>
                         </tbody>
                     </table>
-
-                    <!--Gestion des liens apparants, en fonction du statut de l'enseignant
-                    <section class="buttons-section">
-                        <?php if($teacherInfo->getTeacherStatus() === ETeacherStatus::SecondEnseignant)
-                        {
-                            if($hasUpcomingPortfolio)
-                            {
-                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::Portfolio->value . "&idType=$IdEvalPortfolio&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de portfolio</a>";
-                            }
-                            if($hasUpcomingInternship)
-                            {
-                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalSoutenance&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de soutenance de stage</a>";
-                            }
-                        }?>
-                        <?php if($teacherInfo->getTeacherStatus() === ETeacherStatus::Tuteur)
-                        {
-                            if($hasUpcomingPortfolio)
-                            {
-                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::Portfolio->value . "&idType=$IdEvalPortfolio&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille de portfolio</a>";
-                            }
-                            if($hasUpcomingInternship)
-                            {
-                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalSoutenance&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille de soutenance de stage</a>";
-
-                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$idEvalRapport&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du rapport de stage</a>";
-                                
-                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du stage</a>";
-                            }
-
-                        }?>
-                        <?php if($EnglishExist)
-                        {
-                            if($hasUpcomingEnglish)
-                            {
-                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::English->value . "&idType=$IdEvalAnglais&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille de soutenance de stage en anglais</a>";
-                            }
-                        }?>
-                    </section>-->
                 <?php else:?>
                         <p class="no-presentation">Aucune soutenance à venir...</p>
                 <?php endif;?>
@@ -236,71 +198,100 @@
                                         $StatusSoutenance = $data["Statut Soutenance Stage"];
                                         $StatusAnglais = $data["Statut Soutenance Anglais"];-->
                 <section class="buttons-section">
-                        <?php
-                        if($teacherInfo->getTeacherStatus() === ETeacherStatus::SecondEnseignant)
-                        {
-                            if($hasPastPortfolio)
-                            {
-                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::Portfolio->value . "&idType=$IdEvalPortfolio&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de portfolio</a>";
-                            }
-                            if($hasPastInternship)
-                            {
-                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalSoutenance&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de soutenance de stage</a>";  
-                            }
-                        }
-            
-                        
-                        if($teacherInfo->getTeacherStatus() === ETeacherStatus::Tuteur)
-                        {
-                            if($hasPastPortfolio)
-                            {
-                                if($StudentDataPortfolio->getNoteStatus() === ENoteStatus::Saisie)
-                                {
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::Portfolio->value . "&idType=$IdEvalPortfolio&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille de portfolio</a>"; 
-                                }
-                                else
-                                {
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::Portfolio->value . "&idType=$IdEvalPortfolio&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de portfolio (Lecture seule)</a>";
-                                }
-                                
-                            }
-                            if($hasPastInternship)
-                            {
-                                if($StatusRapport === ENoteStatus::Saisie)                                
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$idEvalRapport&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du rapport de stage</a>";
-                                elseif($StageStatus === ENoteStatus::Saisie)                               
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$idEvalRapport&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter ou modifier la grille d'évaluation du rapport de stage</a>";
-                                else
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$idEvalRapport&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille d'évaluation du rapport de stage</a>";
+                        <?php if($teacherInfo->getTeacherStatus() === ETeacherStatus::SecondEnseignant) : ?>
+                            <?php if($hasPastPortfolio) : ?>
+                                <form method="POST" action="?action=grille">
+                                    <input type="hidden" name="type" value="<?=ETypePresentation::Portfolio->value?>" />
+                                    <input type="hidden" name="idType" value="<?=$IdEvalPortfolio?>" />
+                                    <input type="hidden" name="modification" value="0" />
+                                    <input type="hidden" name="IdEtudiant" value="<?=$IdStudent?>" />
+                                    <input class="action-btn" type="submit" value="Consulter la grille de portfolio" />
+                                </form>
+                                <!--<a href=\"?action=fakepost&type=" . ETypePresentation::Portfolio->value . "&idType=$IdEvalPortfolio&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de portfolio</a>-->
+                            <?php endif; ?>
+                            <?php if($hasPastInternship) : ?>
+                                <form method="POST" action="?action=grille">
+                                    <input type="hidden" name="type" value="<?=ETypePresentation::DefenseInternship->value?>" />
+                                    <input type="hidden" name="idType" value="<?=$IdEvalSoutenance?>" />
+                                    <input type="hidden" name="modification" value="0" />
+                                    <input type="hidden" name="IdEtudiant" value="<?=$IdStudent?>" />
+                                    <input class="action-btn" type="submit" value="Consulter la grille de soutenance de stage" />
+                                </form>                            
+                            <?php endif;?>
 
-                                if($StatusSoutenance === ENoteStatus::Saisie)
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalSoutenance&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille de soutenance de stage</a>";
-                                elseif($StageStatus === ENoteStatus::Saisie)
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalSoutenance&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter ou modifier la grille de soutenance de stage</a>";
-                                else
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalSoutenance&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de soutenance de stage</a>";
+                        <?php elseif($teacherInfo->getTeacherStatus() === ETeacherStatus::Tuteur) : ?>
+                            <?php if($hasPastPortfolio) : ?>
+                                <?php if($StudentDataPortfolio->getNoteStatus() === ENoteStatus::Saisie) : ?>
+                                    <form method="POST" action="?action=grille">
+                                        <input type="hidden" name="type" value="<?=ETypePresentation::Portfolio->value?>" />
+                                        <input type="hidden" name="idType" value="<?=$IdEvalPortfolio?>" />
+                                        <input type="hidden" name="modification" value="1" />
+                                        <input type="hidden" name="IdEtudiant" value="<?=$IdStudent?>" />
+                                        <input class="action-btn" type="submit" value="Saisir et valider la grille de portfolio" />
+                                    </form>                                   
+                                <?php else : ?>
+                                    <form method="POST" action="?action=grille">
+                                        <input type="hidden" name="type" value="<?=ETypePresentation::Portfolio->value?>" />
+                                        <input type="hidden" name="idType" value="<?=$IdEvalPortfolio?>" />
+                                        <input type="hidden" name="modification" value="0" />
+                                        <input type="hidden" name="IdEtudiant" value="<?=$IdStudent?>" />
+                                        <input class="action-btn" type="submit" value="Consulter la grille de portfolio (Lecture seule)" />
+                                    </form>  
+                                <?php endif; ?>
+                            <?php endif;?>
+                            <?php if($hasPastInternship) : ?>
+                                <form method="POST" action="?action=grille">
+                                    <input type="hidden" name="type" value="<?=ETypePresentation::RapportInternship->value?>" />
+                                    <input type="hidden" name="idType" value="<?=$idEvalRapport?>" />
+                                    <input type="hidden" name="modification" value="<?=$StatusRapport === ENoteStatus::Saisie || ($StatusRapport !== ENoteStatus::Saisie && $StageStatus === ENoteStatus::Saisie) ? "1" : "0"?>" />
+                                    <input type="hidden" name="IdEtudiant" value="<?=$IdStudent?>" />
+                                    <input class="action-btn" type="submit" value="<?php if($StatusRapport === ENoteStatus::Saisie)
+                                                                                            echo "Saisir et valider la grille d'évaluation du rapport de stage";
+                                                                                        elseif($StageStatus === ENoteStatus::Saisie)
+                                                                                            echo "Consulter ou modifier la grille d'évaluation du rapport de stage";
+                                                                                        else
+                                                                                            echo "Consulter la grille d'évaluation du rapport de stage"?>" />
+                                </form>
 
-                                if($StageStatus === ENoteStatus::Saisie)
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du stage</a>";
-                                else
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille d'évaluation du stage</a>";
+                                <form method="POST" action="?action=grille">
+                                    <input type="hidden" name="type" value="<?=ETypePresentation::DefenseInternship->value?>" />
+                                    <input type="hidden" name="idType" value="<?=$IdEvalSoutenance?>" />
+                                    <input type="hidden" name="modification" value="<?=$StatusSoutenance === ENoteStatus::Saisie || ($StatusSoutenance !== ENoteStatus::Saisie && $StageStatus === ENoteStatus::Saisie) ? "1" : "0"?>" />
+                                    <input type="hidden" name="IdEtudiant" value="<?=$IdStudent?>" />
+                                    <input class="action-btn" type="submit" value="<?php if($StatusSoutenance === ENoteStatus::Saisie)
+                                                                                            echo "Saisir et valider la grille de soutenance de stage";
+                                                                                        elseif($StageStatus === ENoteStatus::Saisie)
+                                                                                            echo "Consulter ou modifier la grille de soutenance de stage";
+                                                                                        else
+                                                                                            echo "Consulter la grille de soutenance de stage"?>" />
+                                </form>
 
-                            }
-                        }?>
-                        <?php if($EnglishExist)
-                        {
-                            if($hasPastEnglish && $EnglishExist)
-                            {
-                                if($StudentDataEnglish != NULL && $StudentDataEnglish->getNoteStatus() === ENoteStatus::Saisie)
-                                {
-                                    echo"<a href=\"?action=fakepost&type=" . ETypePresentation::English->value . "&idType=$IdEvalAnglais&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille de soutenance du stage en anglais</a>";
-                                }
-                                else
-                                {
-                                    echo"<a href=\"?action=fakepost&type=" . ETypePresentation::English->value . "&idType=$IdEvalAnglais&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de soutenance du stage en anglais (Lecture seule)</a>";
-                                }
-                            }
-                        }?>
+                                <form method="POST" action="?action=grille">
+                                    <input type="hidden" name="type" value="<?=ETypePresentation::EvaluationStage->value?>" />
+                                    <input type="hidden" name="idType" value="<?=$IdEvalStage?>" />
+                                    <input type="hidden" name="modification" value="<?=$StageStatus === ENoteStatus::Saisie && ($StatusRapport == ENoteStatus::Validee && $StatusSoutenance == ENoteStatus::Validee) ? "1" : "0"?>" />
+                                    <input type="hidden" name="IdEtudiant" value="<?=$IdStudent?>" />
+                                    <input class="action-btn" type="submit" value="<?php if($StageStatus === ENoteStatus::Saisie && ($StatusRapport == ENoteStatus::Validee && $StatusSoutenance == ENoteStatus::Validee))
+                                                                                            echo "Saisir et valider la grille d'évaluation du stage";
+                                                                                        else
+                                                                                            echo "Consulter la grille d'évaluation du stage"?>" />
+                                </form>
+                            <?php endif;?>
+                        <?php endif; ?>
+                        <?php if($EnglishExist) : ?>
+                            <?php if($hasPastEnglish) : ?>
+                                <form method="POST" action="?action=grille">
+                                    <input type="hidden" name="type" value="<?=ETypePresentation::English->value?>" />
+                                    <input type="hidden" name="idType" value="<?=$IdEvalAnglais?>" />
+                                    <input type="hidden" name="modification" value="<?=$StudentDataEnglish != NULL && $StudentDataEnglish->getNoteStatus() === ENoteStatus::Saisie ? "1" : "0"?>" />
+                                    <input type="hidden" name="IdEtudiant" value="<?=$IdStudent?>" />
+                                    <input class="action-btn" type="submit" value="<?php if($StudentDataEnglish != NULL && $StudentDataEnglish->getNoteStatus() === ENoteStatus::Saisie ? "1" : "0")
+                                                                                            echo "Saisir et valider la grille de soutenance du stage en anglais";
+                                                                                        else
+                                                                                            echo "Consulter la grille de soutenance du stage en anglais (Lecture seule)"?>" />
+                                </form>                                
+                            <?php endif; ?>
+                        <?php endif; ?>
                     </section>
                 <?php else:?>
                     <p class="no-presentation">Aucune soutenance passée...</p>

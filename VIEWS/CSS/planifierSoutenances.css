@@ -27,6 +27,18 @@ section {
     box-shadow: 1px 1px 50px 30px black;
 }
 
+[type="date"]::-webkit-calendar-picker-indicator
+{
+    cursor: pointer;
+    background: transparent url("../Images/schedule.png") center/100% no-repeat ;
+}
+
+
+
+table 
+{
+  color: white;
+}
 #title {
     color: #4be852;
     display: flex;

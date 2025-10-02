@@ -57,6 +57,7 @@ body {
 }
 
 .action-btn {
+  all: unset;
   background-color: #e9ecef;
   border: 2px solid #1e2a38;
   color: #1e2a38;

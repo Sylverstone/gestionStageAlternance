@@ -13,9 +13,9 @@
             if ($canModif)
                 {
                     if ($type == 'STAGE' && $grille["descCourte"] == "Evaluation du rapport de stage")
-                        echo "<input type=\"number\" name=\"notes[".$grille['IdCritere']."]\" value=\"".$noteRapp."\" min=\"0\" max=\"".$grille['noteMaxCritere']."\" step=\"0.25\" placeholder=\"note\" disabled> /".$grille['noteMaxCritere'];
+                        echo "<input type=\"number\" name=\"notes[".$grille['IdCritere']."]\" value=\"".($grille["noteMaxCritere"] * $noteRapp) / $noteMaxRapp."\" min=\"0\" max=\"".$grille['noteMaxCritere']."\" step=\"0.25\" placeholder=\"note\" disabled> /".$grille['noteMaxCritere'];
                     elseif ($type == 'STAGE' && $grille["descCourte"] == "Evaluation de la soutenance de stage")
-                        echo "<input type=\"number\" name=\"notes[".$grille['IdCritere']."]\" value=\"".$noteSout."\" min=\"0\" max=\"".$grille['noteMaxCritere']."\" step=\"0.25\" placeholder=\"note\" disabled> /".$grille['noteMaxCritere'];
+                        echo "<input type=\"number\" name=\"notes[".$grille['IdCritere']."]\" value=\"".($grille["noteMaxCritere"] * $noteSout) / $noteMaxSout."\" min=\"0\" max=\"".$grille['noteMaxCritere']."\" step=\"0.25\" placeholder=\"note\" disabled> /".$grille['noteMaxCritere'];
                     else
                         echo "<input type=\"number\" name=\"notes[".$grille['IdCritere']."]\" value=\"".$noteTemp."\" min=\"0\" max=\"".$grille['noteMaxCritere']."\" step=\"0.25\" placeholder=\"note\" required> /".$grille['noteMaxCritere'];
                     

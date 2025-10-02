@@ -11,11 +11,16 @@
         <?php include __DIR__ . "/../Template/nav.php"; ?>
     </header>
     <h1><?= "Grile d'évaluation de " . strtolower($type) . " pour " . $candidat ?></h1>
-
+    <div id="loading">
+        <img src="/VIEWS/Images/spinner.svg" alt="Chargement.." />
+    </div>
 <div class="table-container">
-    <form method="POST" action="?action=EnregistrerGrille&idEtu=<?= $idEtu ?>&idEval=<?= $idEval ?>&type=<?= $type ?>">
+    <form method="POST" action="?action=EnregistrerGrille">
         <table>
-            
+                
+                <input type="hidden" name="idEtu" value="<?=htmlspecialchars($idEtu)?>" />
+                <input type="hidden" name="idEval" value="<?=htmlspecialchars($idEval)?>" />
+                <input type="hidden" name="type" value="<?=htmlspecialchars($type)?>"
                 <?php $lastSection = ""; ?>
                 <?php $iter = 0 ?>
                 <?php foreach($Grille as $grille) : ?>
@@ -98,6 +103,29 @@
     </form>
 
 <script>
+    const form = document.querySelector("form");
+                        
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const button = e.submitter;
+        console.log(button);
+        const formData = new FormData(form);
+        formData.set(button.getAttribute("name"), button.getAttribute("value"));
+        const loading = document.querySelector("#loading");
+        if(!(loading instanceof HTMLElement))
+            return;
+
+        loading.style.display = "block";
+        await fetch(form.action, {
+            method : "POST",
+            body : formData
+        });
+
+        loading.style.display = "none";
+        window.location.href = "";
+    })
+
     const inputs = document.querySelectorAll("input[type=number]:not([name=total])");
     const totalField = document.querySelector("input[name=total]");
     function calculerTotal() 
@@ -112,13 +140,6 @@
     inputs.forEach(input => input.addEventListener("input", calculerTotal));
 
 
-    const leftBtn = document.getElementById("leftBtn");
-    const rightBtn = document.getElementById("rightBtn");
-
-    rightBtn.addEventListener("click", () => 
-    {
-        leftBtn.disabled = false;
-    });
 </script>
 
 

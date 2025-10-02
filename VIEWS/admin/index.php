@@ -24,8 +24,8 @@
             <div class="field-top">
 
                 <a href="?action=Grille">Modifier les grilles d'évaluation</a>
-                <a href="">Diffuser des notes</a>
-                <a href="?action=PlanifierSoutenances">planifier une soutenance</a>
+                <a href="?action=Diffusion">Diffuser des notes</a>
+                <a href="?action=PlanifierSoutenances">Planifier une soutenance</a>
 
             </div>
             <div class="field-middle">
@@ -41,7 +41,6 @@
 
             </div>
             <div class="field-bottom">
-
 
             <a href="?action=RetirerEtu">Ajouter/Retirer un étudiant</a>
             <a href="/index.php?action=RetirerProf">Ajouter/Retirer un enseignant</a>

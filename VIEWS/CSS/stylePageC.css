@@ -25,6 +25,13 @@ h1 {
   margin-bottom: 2em;
 }
 
+#loading
+{
+  display: none;
+  margin : auto;
+  text-align: center;
+}
+
 .home-icone {
   width: 45px;
   height: auto;

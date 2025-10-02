@@ -102,7 +102,7 @@
                 header("Location:/");
                 exit;
             }            
-            
+
             if(!isset($_POST["id"]))
             {
                 error_log("Quit id");
@@ -365,14 +365,27 @@
 
         public function afficherGrilles()
         {
+            
+            if($_SERVER["REQUEST_METHOD"] === 'POST')
+            {
+                foreach($_POST as $key => $val)
+                {
+                    $_SESSION[$key] = $val;
+                }
+                header("Location:?action=grille");
+                exit;
+            }
+
             if(!isset($_SESSION["type"]))
             {
+                error_log("exit 1");
                 header("Location:/");
                 exit;
             }
 
             if(!isset($_SESSION["IdEtudiant"]) || !isset($_SESSION["idType"]) || !isset($_SESSION["modification"]))
             {
+                error_log("exit 2");
                 header("Location:/");
                 exit;
             }
@@ -380,6 +393,7 @@
             $eType = ETypePresentation::tryFrom($_SESSION["type"] ?? 0);
             if(!$eType)
             {
+                error_log("exit 3");
                 header("Location:/");
                 exit;
             }
@@ -391,6 +405,7 @@
 
             if($canModif === 1 && !$this->m_teacherModel->TeacherCanModifyGrille($eType,$idEtu,$_SESSION["id"],$idEval))
             {
+                error_log("exit 4");
                 header("Location:/");
                 exit;
             }
@@ -406,6 +421,8 @@
 
                     $notesStage = $this->m_gridModel->getSoutenanceRapportNote($idEval);
                     
+                    $noteMaxRapp = $this->m_gridModel->getNoteMaxModel($notesStage["modelEvalRapport"]);
+                    $noteMaxSout = $this->m_gridModel->getNoteMaxModel($notesStage["modelEvalSoutenance"]);
                     $noteRapp = $notesStage['noteRapport'];
                     $noteSout = $notesStage['noteSoutenance'];
                     include __DIR__ . "/../VIEWS/users/pageC.php";
@@ -448,9 +465,9 @@
             {
                 $notes = $_POST["notes"];
                 $commentaire = $_POST["commentaire"];
-                $idEtu = $_GET["idEtu"];
-                $idEval = $_GET["idEval"];
-                $type = $_GET["type"];
+                $idEtu = $_POST["idEtu"];
+                $idEval = $_POST["idEval"];
+                $type = $_POST["type"];
                 $note = $_POST["total"];
             
                 if ($_POST['submitAction'] === "valider") 
@@ -469,15 +486,16 @@
             }
             elseif (isset($_POST['submitAction']))
             {
-                $idEval = $_GET["idEval"];
-                $type = $_GET["type"];
+                $idEval = $_POST["idEval"];
+                $type = $_POST["type"];
 
                 if ($_POST['submitAction'] === "remonter")
                 $this->m_gridModel->RemonterNotes($idEval,$type);
             }
             
             //header("Location: /index.php?action=pageC&id=4");
-            $this->afficherGrilles();
+            header("Location:?action=grille");
+            exit;
         }
     }
 ?>
