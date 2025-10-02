@@ -11,6 +11,20 @@ input:not([type=submit])
     all: unset;
 }
 
+h1 
+{
+    text-shadow: 0px 0px 5px #464646;
+}
+#grille
+{
+    display: flex;
+    flex-direction: column;
+}
+
+.button-section
+{
+    margin-right: 2em;
+}
 input[type=number]
 {
     width: 3em;
@@ -37,10 +51,8 @@ td
 {
     width: fit-content;
 }
-thead
+
+[disabled]
 {
-    & th 
-    {
-        
-    }
+    border-color: red;
 }

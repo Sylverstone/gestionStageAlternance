@@ -7,7 +7,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Soutenances - <?= $FullName ?></title>
+        <title>Soutenances - <?= $StudentName ?></title>
         <link rel="stylesheet" href="/VIEWS/CSS/stylePageB.css">
         <link rel="stylesheet" href="/VIEWS/CSS/nav.css">
         <link rel="stylesheet" href="/VIEWS/CSS/shared.css">
@@ -42,9 +42,7 @@
                     <!--Gestion de la couleur des cellules et du texte en fonction du type de soutenance-->
                     <?php
                         $CellInternshipClass = 'cell-lightblue';
-                        $TextInternshipType = 'Soutenance de stage';
-                        $CellPortfolioClass = 'cell-green';
-                        $TextPortfolioType = 'Soutenance du portfolio';
+                        $TextInternshipType = 'Stage';
                         $CellEnglishClass = 'cell-blue';
                         $TextEnglishType = 'Soutenance de stage en anglais';
                     ?>
@@ -52,8 +50,6 @@
                     <?php
                                 $CellInternshipStatusClass = '';
                                 $TextInternshipStatus = '';
-                                $CellPortfolioStatusClass = '';
-                                $TextPortfolioStatus = '';
                                 $CellEnglishStatusClass = '';
                                 $TextEnglishStatus = '';
 
@@ -75,25 +71,10 @@
                                         $CellInternshipStatusClass = 'text-red';
                                         $TextInternshipStatus = 'Saisie en cours - À VALIDER';
                                         break;
-                                }
 
-                                switch($StudentDataPortfolio->getNoteStatus())
-                                {
-                                    case ENoteStatus::Bloquee:
-                                        $CellPortfolioStatusClass = 'text-orange';
-                                        $TextPortfolioStatus = 'Note validée - À REMONTER';
-                                        break;
-                                    case ENoteStatus::Diffusee:
-                                        $CellPortfolioStatusClass = 'text-green';
-                                        $TextPortfolioStatus = 'Note diffusée à l\'étudiant·e';
-                                        break;
-                                    case ENoteStatus::Remontee:
-                                        $CellPortfolioStatusClass = 'text-blue';
-                                        $TextPortfolioStatus = 'Note remontée au secrétariat';
-                                        break;
-                                    case ENoteStatus::Saisie:
-                                        $CellPortfolioStatusClass = 'text-red';
-                                        $TextPortfolioStatus = 'Saisie en cours - À VALIDER';
+                                    case ENoteStatus::Validee:
+                                        $CellInternshipStatusClass = 'text-green';
+                                        $TextInternshipStatus = "Note validée - A REMONTER";
                                         break;
                                 }
 
@@ -104,17 +85,25 @@
                                             $CellEnglishStatusClass = 'text-orange';
                                             $TextEnglishStatus = 'Note validée - À REMONTER';
                                             break;
+
                                         case ENoteStatus::Diffusee:
                                             $CellEnglishStatusClass = 'text-green';
                                             $TextEnglishStatus = 'Note diffusée à l\'étudiant·e';
                                             break;
+
                                         case ENoteStatus::Remontee:
                                             $CellEnglishStatusClass = 'text-blue';
                                             $TextEnglishStatus = 'Note remontée au secrétariat';
                                             break;
+
                                         case ENoteStatus::Saisie:
                                             $CellEnglishStatusClass = 'text-red';
                                             $TextEnglishStatus = 'Saisie en cours - À VALIDER';
+                                            break;
+                                        
+                                        case ENoteStatus::Validee:
+                                            $CellEnglishStatusClass = "text-green";
+                                            $TextEnglishStatus = 'Note Validée - A REMONTER';
                                             break;
                                     }
                     ?>
@@ -127,7 +116,7 @@
                         <thead>
                             <tr>
                                 <th class="cell-lightgray">Etudiant·e</th>
-                                <th class="cell-lightgray">Type de soutenance</th>  
+                                <th class="cell-lightgray">Type</th>  
                                 <th class="cell-lightgray">Entreprise</th>
                                 <th class="cell-lightgray">Maître de stage : présence</th>
                                 <th class="cell-lightgray">Date</th>
@@ -146,18 +135,7 @@
                                     <td class="<?= $StudentDataInternship->getIsPresentationConfidential() ? "text-red" : "text-blue"?>"><?= $StudentDataInternship->getPresentationTime() ?></td>
                                     <td class="<?= $StudentDataInternship->getIsPresentationConfidential() ? "text-red" : "text-blue"?>"><?= $StudentDataInternship->getPresentationRoom() ?></td>
                                 </tr>
-                            <?php endif;?>
-                            <?php if(strtotime($StudentDataPortfolio->getPresentationDate()) > $CurrentDate):?>
-                                <tr>
-                                    <td class="<?= $CellTeacherClass?>"><?= htmlspecialchars($StudentDataPortfolio->getStudent()) ?></td>
-                                    <td class="<?= $CellPortfolioClass?>"><?= $TextPortfolioType?></td>
-                                    <td class ="cell-lightgray"><?= $StudentDataPortfolio->getCompanyName() ?></td>
-                                    <td class="cell-lightgray"><?= $StudentDataPortfolio->getInternshipSupervisor() . " : " . ($StudentDataPortfolio->getIsSupervisorPresent() ? "Présent" : "Absent") ?></td>
-                                    <td class="<?= $StudentDataPortfolio->getIsPresentationConfidential() ? "text-red" : "text-blue"?>"><?= $StudentDataPortfolio->getPresentationDate() ?></td>
-                                    <td class="<?= $StudentDataPortfolio->getIsPresentationConfidential() ? "text-red" : "text-blue"?>"><?= $StudentDataPortfolio->getPresentationTime() ?></td>
-                                    <td class="<?= $StudentDataPortfolio->getIsPresentationConfidential() ? "text-red" : "text-blue"?>"><?= $StudentDataPortfolio->getPresentationRoom() ?></td>
-                                </tr>
-                            <?php endif;?>
+                            <?php endif;?>                            
                             <?php if($StudentDataEnglish != NULL && strtotime($StudentDataEnglish->getPresentationDate()) > $CurrentDate):?>
                                 <tr>
                                     <td class="<?= $CellTeacherClass?>"><?= htmlspecialchars($StudentDataEnglish->getStudent()) ?></td>
@@ -221,7 +199,7 @@
                     <thead>
                         <tr>
                             <th class="cell-lightgray">Etudiant·e</th>
-                            <th class="cell-lightgray">Type de soutenance</th>
+                            <th class="cell-lightgray">Type</th>
                             <th class="cell-lightgray">Entreprise</th>
                             <th class="cell-lightgray">Statut</th>
                             <th class="cell-lightgray">Date</th>
@@ -237,15 +215,6 @@
                                 <td class="text-blue">Soutenance réalisée le <?= $StudentDataInternship->getPresentationDate()?> à <?= $StudentDataInternship->getPresentationTime()?></td>
                             </tr>
                         <?php endif;?>
-                        <?php if(strtotime($StudentDataPortfolio->getPresentationDate()) < $CurrentDate):?>
-                            <tr>
-                                <td class="<?= $CellTeacherClass?>"><?= htmlspecialchars($StudentDataPortfolio->getStudent()) ?></td>
-                                <td class="<?= $CellPortfolioClass?>"><?= $TextPortfolioType?></td>
-                                <td class ="cell-lightgray"><?= $StudentDataPortfolio->getCompanyName() ?></td>
-                                <td class="<?= $CellPortfolioStatusClass?>"><?= $TextPortfolioStatus?></td>
-                                <td class="text-blue">Soutenance réalisée le <?= $StudentDataPortfolio->getPresentationDate()?> à <?= $StudentDataPortfolio->getPresentationTime()?></td>
-                            </tr>
-                        <?php endif;?>
                         <?php if($StudentDataEnglish != NULL && strtotime($StudentDataEnglish->getPresentationDate()) < $CurrentDate):?>
                                 <tr>
                                 <td class="<?= $CellTeacherClass?>"><?= htmlspecialchars($StudentDataEnglish->getStudent()) ?></td>
@@ -254,7 +223,7 @@
                                 <td class="<?= $CellEnglishStatusClass?>"><?= $TextEnglishStatus?></td>
                                 <td class="text-blue">Soutenance réalisée le <?= $StudentDataEnglish->getPresentationDate()?> à <?= $StudentDataEnglish->getPresentationTime()?></td>
                                 </tr>
-                            <?php endif;?>
+                        <?php endif;?>
                     </tbody>
                 </table>
                 <!--Gestion des liens apparants, en fonction du statut des soutenances et de l'enseignant-->

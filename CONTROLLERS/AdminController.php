@@ -42,9 +42,10 @@
             {
                 $ERemonteValue = ERemonte::tryFrom($_POST["remonte"] ?? "Remonte manuelle") ?? ERemonte::RemonteManuelle;
                 $this->m_model->SetParametrage($ERemonteValue);
-                header("Location:?action=parametre&code=" . errorCode::sucess);
+                header("Location:?action=parametre&code=" . errorCode::sucess->value);
                 exit;                
             }
+            $code = errorCode::tryFrom($_GET["code"] ?? 0) ?? errorCode::NoError;
             $params = $this->m_model->GetParametrage();
             if(!is_array($params))
                 $params = ["remonteAuto" => 0, "remontePeriodique" => 0, "remonteManuelle" => 1];

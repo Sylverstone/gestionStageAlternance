@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="/VIEWS/CSS/ajout.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">    
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
-    <title>Gestion des modèles d'évaluation</title>
+    <title>Grille - $type</title>
 </head>
 <body>    
     <header>
@@ -42,29 +42,32 @@
                         <?php include __DIR__ . "/../../Template/tfoot.php" ?>
                     </table>
                     <?php $sectionId++; ?>
-                <?php endforeach; ?>
+                <?php endforeach; ?>              
                 <aside id="button-field">
-                    <div id="section-management">
-                        <button type="button" onclick="UpdateGrilleWithNewSection(event)" <?=count($GrilleData) >= 3 ? "disabled" : ""?>>Ajouter section</button>
-                        <button type="button" onclick="UpdateGrilleWithNewSection(event,false)" <?=count($GrilleData) <= 1 ? "disabled" : ""?>>Retirer section</button>
-                    </div>
-                    <div id="save-management">
-                        <button type="button" onclick="save()">Enregistrer</button>
-                        <button type="button" onclick="submitGrille()">Valider</button>
-                    </div>
+                    <section class="button-section">
+                        <div id="section-management">
+                            <button type="button" onclick="UpdateGrilleWithNewSection(event)" <?=count($GrilleData) >= 3 ? "disabled" : ""?>>Ajouter section</button>
+                            <button type="button" onclick="UpdateGrilleWithNewSection(event,false)" <?=count($GrilleData) <= 1 ? "disabled" : ""?>>Retirer section</button>
+                        </div>
+                        <div id="save-management">
+                            <button type="button" onclick="submitGrille()">Valider</button>
+                            <button type="button" onclick="resetGrille()">Reinitialiser</button>
+                        </div>
+                    </section>
+                    <table id="totalTable">
+                        <thead>
+                            <th>Note maximal</th>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th id="total">0</th>
+                            </tr>
+                        </tbody>
+                    </table>                
                 </aside>
             </section>
             <!--<button type="button" onclick="resetGrille()">reset</button>-->
-            <table id="totalTable">
-                <thead>
-                    <th>Total</th>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th id="total">0</th>
-                    </tr>
-                </tbody>
-            </table>
+
         </form>
     </main>
     
@@ -86,7 +89,7 @@
     function resetGrille()
     {
         console.log("fetch");
-        fetch("/VIEWS/admin/gestiongrille/Utils/reset.php").then(e => window.location.href="#");
+        fetch("/VIEWS/admin/gestiongrille/Utils/reset.php").then(e => window.location.href="");
     }
 
     function getBodyForm()
