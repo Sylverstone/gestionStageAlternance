@@ -172,9 +172,9 @@
                             {
                                 echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille de soutenance de stage</a>";
 
-                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d\'évaluation du rapport de stage</a>";
+                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du rapport de stage</a>";
                                 
-                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d\'évaluation du stage</a>";
+                                echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du stage</a>";
                             }
 
                         }?>
@@ -259,20 +259,20 @@
                             {
                                 if($StudentDataInternship->getNoteStatus() === ENoteStatus::Saisie)
                                 {
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d\'évaluation du rapport de stage</a>";
+                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du rapport de stage</a>";
 
                                     echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille de soutenance de stage</a>";
 
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d\'évaluation du stage</a>";
+                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=1&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Saisir et valider la grille d'évaluation du stage</a>";
                                     
                                 }
                                 else
                                 {
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$IdEvalStage&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille d\'évaluation du rapport de stage (Lecture seule)</a>";
+                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::RapportInternship->value . "&idType=$IdEvalStage&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille d'évaluation du rapport de stage (Lecture seule)</a>";
 
                                     echo "<a href=\"?action=fakepost&type=" . ETypePresentation::DefenseInternship->value . "&idType=$IdEvalStage&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille de soutenance de stage (Lecture seule)</a>";
 
-                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille d\'évaluation du stage (Lecture seule)</a>";
+                                    echo "<a href=\"?action=fakepost&type=" . ETypePresentation::EvaluationStage->value . "&idType=$IdEvalStage&modification=0&nextAction=grille&IdEtudiant=$IdStudent\" class=\"action-btn\">Consulter la grille d'évaluation du stage (Lecture seule)</a>";
                                 } 
                             }
                         }?>

@@ -53,6 +53,7 @@ body {
   justify-content: center;
   gap: 15px;
   margin: 30px auto;
+  width: 70vw;
 }
 
 .action-btn {

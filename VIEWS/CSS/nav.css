@@ -101,6 +101,11 @@ nav {
   margin-right: 1em;
 }
 
+.logout-icone
+{
+  margin-right: 0 !important;
+}
+
 [class$="-icone"]:hover {
   transform: scale(1.09);
 }

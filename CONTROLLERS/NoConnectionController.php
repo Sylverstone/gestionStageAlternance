@@ -1,7 +1,7 @@
 <?php
 class CNoConnectionController 
 {
-    public function noConnection()
+    public  static function noConnection()
     {
         include __DIR__ . "/../VIEWS/users/noConnection.php";
     }

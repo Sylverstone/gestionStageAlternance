@@ -38,12 +38,13 @@
     catch(Exception $e)
     {
 
-        $noConnectionController = new CNoConnectionController();
         $action = "noConnection";
         error_log("no connection");
+        echo $e;
+        exit;
     }
 
-    if(!session_is_valid() && $action != "login" && !($action = "noConnection"))
+    if(!session_is_valid() && $action != "login" && !($action == "noConnection"))
     {
         header("Location: ?action=login");
         exit;
@@ -192,7 +193,7 @@
             break;
             
         case "noConnection":
-            $noConnectionController->noConnection();
+            CNoConnectionController::noConnection();
             break;
 
         default:
