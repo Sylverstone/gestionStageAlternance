@@ -118,11 +118,10 @@
         public function addEnglishDefense() {
             //récupération infos soutenance
             if (!empty($_POST['date'])                  && !empty($_POST['heure'])
-                && !empty($_POST["IdSalle"])            && !empty($_POST["nomEnseignant"])
-                && !empty($_POST["prenomEnseignant"])
+                && !empty($_POST["IdSalle"])            && !empty($_POST["Enseignant"])
                 )
             {
-                $IdEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignant']), htmlspecialchars($_POST['prenomEnseignant']));
+                $IdEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['Enseignant']));
                 $IdEtudiant = $_POST['IdEtudiant'];
 
                 $dateObj = DateTime::createFromFormat('Y-m-d H:i', $_POST["date"] . ' ' . $_POST["heure"]);
@@ -131,9 +130,9 @@
                 
 
                 // Requête pour récupérer l'id du ModeleEval le plus récent
-                $stmt = $this->m_pdo->prepare("SELECT IdModeleEval FROM anneegrilleeval ORDER BY anneeDebut DESC LIMIT 1;");
+                $stmt = $this->m_pdo->prepare("SELECT IdModeleEval FROM modelesgrilleeval where modelesgrilleeval.natureGrille='ANGLAIS' ORDER BY anneeDebut DESC LIMIT 1;");
                 $stmt->execute();
-                $IdModeleEval = $stmt->fetch(PDO::FETCH_ASSOC);
+                $IdModeleEval = $stmt->fetch(PDO::FETCH_ASSOC); // si null erreur
 
                 $data = ["dateS"=>$dateS, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
                         'IdEnseignant'=>$IdEnseignant, 'IdEtudiant'=>$IdEtudiant, 'anneeDebut'=>$anneeDebut,
@@ -250,7 +249,7 @@
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
-        public function GetSoutenance($date)
+        public function GetAllSoutenanceStage($date)
 {
     $stmt = $this->m_pdo->query("SELECT  evalstage.IdSalle as NomSalle,
                                 concat(etudiantsbut2ou3.nom,' ',etudiantsbut2ou3.prenom) as Etudiant,
@@ -319,6 +318,58 @@
     {
         $stmt = $this->m_pdo->query("SELECT salles.IdSalle  as id FROM salles");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+    public function GetAllSoutenanceAnglais($date)
+{
+    $stmt = $this->m_pdo->query("SELECT  Time(evalanglais.dateS) as HeureDebut,concat(etudiantsbut2ou3.nom,' ',etudiantsbut2ou3.prenom) as Etudiant,concat(enseignants.nom,' ',enseignants.prenom) as Enseignant, evalanglais.IdSalle as NomSalle
+                                from evalanglais
+                                inner join enseignants on enseignants.IdEnseignant = evalanglais.IdEnseignant
+                                inner JOIN etudiantsbut2ou3 on etudiantsbut2ou3.IdEtudiant = evalanglais.IdEtudiant
+    ");
+    $stmt->execute();
+
+    $result = [];  // tableau final
+    $salles = []; // tableau des salles
+
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) 
+        {
+        $heure = $row['HeureDebut'];
+        $salle = $row['NomSalle'];
+        if(!in_array($salle,$salles))
+        {
+            $salles[]=$salle;
+        }
+        if (!isset($result[$heure])) 
+        {
+            $result[$heure] = [];
+        }
+
+        $result[$heure][$salle] = [
+            'etudiant'        => $row['Etudiant'],
+            'enseignantTuteur'=> $row['Enseignant']
+        ];
+        }
+        return ['soutenances' => $result, 'salles' => $salles];
+    }
+
+    function GetSoutenance($idEtu)
+    {
+        $stmt = $this->m_pdo->prepare("SELECT evalstage.IdEvalStage,evalstage.date_h, evalstage.IdSalle,
+	                                          evalstage.presenceMaitreStageApp,evalstage.confidentiel, 
+                                              anneestage.alternanceBUT3 , anneestage.sujet,anneestage.nomMaitreStageApp, 
+                                              entreprises.nom,entreprises.villeE,entreprises.codePostal
+                                     from evalstage
+                                     inner join etudiantsbut2ou3 on etudiantsbut2ou3.IdEtudiant = evalstage.IdEtudiant
+                                     inner join anneestage on anneestage.IdEtudiant = evalstage.IdEtudiant
+                                     inner join entreprises on entreprises.IdEntreprise = anneestage.IdEntreprise
+                                     Where evalstage.IdEtudiant = (?)
+                                     order by evalstage.anneeDebut DESC
+                                     limit 1;
+                                    ");
+        $stmt->execute([$idEtu]);
+        return $stmt->fecthAll(PDO::FETCH_ASSOC);
     }
 }
 
