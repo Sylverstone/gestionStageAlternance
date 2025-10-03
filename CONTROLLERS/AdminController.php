@@ -13,6 +13,7 @@
         private CModelTeacher $m_model;
         private CModelStudent $m_etuModel;
         private CModelDefenseScheduling $m_defenseModel;
+        private CModelGrid $m_modelGrille;
 
         private array $m_templateNewCritere = ["titre" => "Titre de section", "description" => "Une description",
         "descCourte" => "Critère de section", "descLongue" => "Description du critère de section","noteMaxCritere" => 1,"IdCritere" => -1];
@@ -25,6 +26,7 @@
             $this->m_etuModel = new CModelStudent($pdo);
             $this->m_defenseModel = new CModelDefenseScheduling($pdo);
             $this->m_templateNewSection = ["Nouvelle section" => []];
+            $this->m_modelGrille = new CModelGrid($pdo);
             array_push($this->m_templateNewSection["Nouvelle section"], $this->m_templateNewCritere);
         }
 
@@ -38,7 +40,75 @@
 
         public function diffusion()
         {
+            $PastSoutenanceSaisie = $this->m_modelGrille->GetPastSoutanceSaisie();
+            $PastSoutenanceRemontee = $this->m_modelGrille->GetPastSoutanceeRmontee();
+            $EvalWhoCanBeDiffuse = $this->m_modelGrille->GetEvalsWhoCanBeDiffuse();
+
+            include __DIR__ . "/../VIEWS/admin/diffuse.php";
+
+        }
+
+        public function debloqueGrille()
+        {
+            $id = $_GET["IdEtudiant"];
+            $this->m_modelGrille->debloquerEvalWithId($id);
+
+            header("Location:/");
+            exit;
+        }
+
+        public function exporterGrille()
+        {
+            //recup l'id de l'etudiant
+            $idEtu = $_GET["IdEtudiant"];
+
+            $nomPrenom = $this->m_modelGrille->getNom($idEtu);
+
+            $nom = "grilles_notes_".$idEtu."_".$nomPrenom['nom']."_".$nomPrenom['prenom'].".csv";
+
+            ob_clean();
+            ob_start();
+
+            header('Content-Type: text/csv; charset=utf-8');
+            header("Content-Disposition: attachment; filename=$nom");
+
+            $output = fopen('php://output', 'w');
+
+            fwrite($output, "\xEF\xBB\xBF");
+
             
+            fputcsv($output, ["Notes de ".$nomPrenom['prenom']." ".$nomPrenom['nom']]);
+            fputcsv($output, [""]);
+
+            $typeGrille = ["STAGE","PORTFOLIO","ANGLAIS"];
+            foreach ($typeGrille as $pType)
+            {
+                $grille = $this->m_modelGrille->getGrille($idEtu, $pType);
+                $noteTotalMax = 0;
+                if ($grille)
+                {
+                    fputcsv($output, [$pType]);
+                    fputcsv($output, ['Nom du critère', 'Description', 'Note'], ';'); 
+                    
+
+                    foreach ($grille as $ligne) 
+                    {
+                        $nomCritere = $ligne['nomCritere'] ?? '';
+                        $descCritere = preg_replace("/\s+/", " ", $ligne['descriptionCritere'] ?? '');
+                        $noteTotalMax+= $ligne['noteMax'];
+                        $note = $ligne['noteCritere']."/".$ligne['noteMax'] ?? 0;
+
+                        fputcsv($output, [$nomCritere, $descCritere, $note], ';');
+                    }
+                    fputcsv($output, ["Total :", $ligne['note']."/".$noteTotalMax],';');
+                    fputcsv($output, [""]);
+                }
+            }
+
+            fclose($output);
+
+            ob_end_flush();
+            exit;
         }
 
         public function param()

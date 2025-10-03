@@ -203,10 +203,17 @@
         /*Diffusion*/
     
         case "Diffusion":
-            echo "yo"; 
+            $adminController->diffusion();
             break;
         /***********/
 
+        case "getCSV":
+            $adminController->exporterGrille();
+            break;
+
+        case "DebloqueGrille":
+            $adminController->debloqueGrille();
+            break;
         default:
             
             if($_SESSION["mode"] == "Admin")

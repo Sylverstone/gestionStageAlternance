@@ -72,23 +72,25 @@
                 <div class="button-row">
                     <?php
                         
+
+
                         if ($canModif)
                         {
-                            if ($afficherRemonte ==1)
-                            {
-                                echo '<button type="submit" name="submitAction" value="remonter" onclick="return confirm(\'Voulez-vous vraiment remonter les notes ?\');" disabled >Remonter les notes</button>';
-                            }
                             $disabledSaved = ($this->m_gridModel->isSaved($idEval, $type) == 0) ? 'disabled="disabled"' : '';
                             if ($type == "STAGE")
-                                {
-                                    if ($noteSout === null || $noteSout === null)
-                                        $disabledSaved = 'disabled="disabled"';
-                                }
+                            {
+                                if ($noteSout === null || $noteSout === null)
+                                    $disabledSaved = 'disabled="disabled"';
+                            }
                             echo '<button type="submit" name="submitAction" value="valider" onclick="return confirm(\'Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.\');"' . $disabledSaved . '>Valider</button>';
                             echo '<button type="submit" name="submitAction" value="enregistrer" onclick="return confirm(\'Voulez-vous vraiment enregistrer les modifications ?\nVous pourrez les modifier plus tard.\');">Enregistrer</button>';
                         }
                         else
                         {
+                            if (($type == "STAGE" || $type == "PORTFOLIO" || $type == "ANGLAIS") && $this->m_gridModel->isBloque($idEval, $type)== 1 )
+                            {
+                                echo '<button type="submit" name="submitAction" value="debloquer" onclick="return confirm(\'Voulez-vous vraiment debloquer cette évaluation ?\');">Débloquer l\'évaluation</button>';
+                            }
                             if ($afficherRemonte==1)
                             {
                                 $disabledValidee = ($this->m_gridModel->isRemontee($idEval, $type) == 1) ? 'disabled="disabled"' : '';
@@ -123,7 +125,7 @@
         });
 
         loading.style.display = "none";
-        window.location.href = "";
+        window.location.href = "?action=SoutenanceEtudiant";
     })
 
     const inputs = document.querySelectorAll("input[type=number]:not([name=total])");

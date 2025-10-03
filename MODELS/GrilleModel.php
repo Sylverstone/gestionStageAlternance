@@ -234,6 +234,121 @@
             return false;
         }
 
+        public function isBloque($idSoutenance, $type)
+        {
+            switch ($type) {
+                case "ANGLAIS":
+                    $tableCritere = "evalanglais";
+                    $id = "IdEvalAnglais";
+                    break;
+                case "PORTFOLIO":
+                    $tableCritere = "evalportfolio";
+                    $id = "IdEvalPortfolio";
+                    break;
+                case "STAGE":
+                    $tableCritere = "evalstage";
+                    $id = "IdEvalStage";
+                    break;
+                }
+
+            $stmt = $this->m_pdo->prepare("SELECT Statut FROM $tableCritere WHERE $id = ?");
+            $stmt->execute([$idSoutenance]);
+            $statut = $stmt->fetchColumn();
+
+            if ($statut == 'BLOQUEE')
+                return true;
+            return false;
+        }
+
+        public function debloquerEvalWithId(int $idEtudiant)
+        {
+            $stmt = $this->m_pdo->prepare("CALL UnblockEvalOfStudent(?)");
+            $stmt->execute([$idEtudiant]);            
+        }
+
+        public function debloquerEval($idSoutenance,$type)
+        {
+            switch ($type) {
+                case "ANGLAIS":
+                    $tableCritere = "lescriteresnotesanglais";
+                    $ideval = "IdEvalAnglais";
+                    $tableEval = "evalanglais";
+                    break;
+                case "PORTFOLIO":
+                    $tableCritere = "lescriteresnotesportfolio";
+                    $ideval = "IdEvalPortfolio";
+                    $tableEval = "evalportfolio";
+                    break;
+                case "STAGE":
+                    $tableCritere = "lescriteresnotesstage";
+                    $ideval = "IdEvalStage";
+                    $tableEval = "evalstage";
+                    break;
+                }
+
+            $stmt = $this->m_pdo->prepare("UPDATE $tableEval SET Statut = 'SAISIE' WHERE $ideval = ?");
+            $stmt->execute([$idSoutenance]);
+        }
+
+        public function getGrille($idEtu, $type)
+        {
+            switch ($type) {
+                case "ANGLAIS":
+                    $stmt = $this->m_pdo->prepare("CALL GetGrilleAnglais(?)");
+                    break;
+                case "PORTFOLIO":
+                    $stmt = $this->m_pdo->prepare("CALL GetGrillePortfolio(?)");
+                    break;
+                case "STAGE":
+                    $stmt = $this->m_pdo->prepare("CALL GetGrilleStage(?)");
+                    break;
+            }
+
+            $stmt->execute([$idEtu]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC); // <- fetchAll ici !
+        }
+
+        public function getNom ($idEtu)
+        {
+            $stmt = $this->m_pdo->prepare("SELECT etudiantsbut2ou3.nom,etudiantsbut2ou3.prenom FROM evalstage JOIN etudiantsbut2ou3 USING (IdEtudiant) WHERE evalstage.IdEtudiant = ?");
+            $stmt->execute([$idEtu]);
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
+        public function GetPastSoutanceSaisie()
+        {
+            $stmt = $this->m_pdo->query("CALL GetPastSoutenanceSaisie()");
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        public function GetPastSoutanceeRmontee()
+        {
+            $stmt = $this->m_pdo->query("CALL GetPastSoutenanceRemontee()");
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        public function GetEvalsWhoCanBeDiffuse()
+        {
+            $stmt = $this->m_pdo->query("CALL GetEvalsWhoCanBeDiffuse()");
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);            
+        }
+        
+
+        public function remonteGrille(int $IdEvalStage, int $IdEvalPortfolio, int $IdEvalAnglais)
+        {
+            $stmt = $this->m_pdo->prepare("UPDATE evalstage SET Statut = 'REMONTEE' WHERE IdEvalStage = ?");
+            $stmt->execute([$IdEvalStage]);
+
+            $stmt = $this->m_pdo->prepare("UPDATE evalportfolio SET Statut = 'REMONTEE' WHERE IdEvalPortfolio = ?");
+            $stmt->execute([$IdEvalPortfolio]);
+
+            if($IdEvalAnglais != -1)
+            {
+                $stmt = $this->m_pdo->prepare("UPDATE evalanglais SET Statut = 'REMONTEE' WHERE IdEvalAnglais = ?");
+                $stmt->execute([$IdEvalAnglais]);                
+            }
+        }
+
         public function saveGrille($notes, $idSoutenance, $idEtu, $type, $note, $commentaire, $isValide)
         {
             switch ($type) {
@@ -265,22 +380,22 @@
                 }
 
             if ($this->isSaved($idSoutenance, $type)==0)
+            {
+                $stmt = $this->m_pdo->prepare("INSERT INTO $tableCritere (IdCritere, $ideval, noteCritere) VALUES (?,?,?)");
+                foreach ($notes as $idCritere => $noteCritere) 
                 {
-                    $stmt = $this->m_pdo->prepare("INSERT INTO $tableCritere (IdCritere, $ideval, noteCritere) VALUES (?,?,?)");
-                    foreach ($notes as $idCritere => $noteCritere) 
-                    {
-                        $stmt->execute([$idCritere, $idSoutenance, $noteCritere]);
-                    }
+                    $stmt->execute([$idCritere, $idSoutenance, $noteCritere]);
+                }
 
-                }
+            }
             else
+            {
+                $stmt = $this->m_pdo->prepare("UPDATE $tableCritere SET noteCritere = ? WHERE IdCritere = ?");
+                foreach ($notes as $idCritere => $noteCritere) 
                 {
-                    $stmt = $this->m_pdo->prepare("UPDATE $tableCritere SET noteCritere = ? WHERE IdCritere = ?");
-                    foreach ($notes as $idCritere => $noteCritere) 
-                    {
-                        $stmt->execute([$noteCritere, $idCritere]);
-                    }
+                    $stmt->execute([$noteCritere, $idCritere]);
                 }
+            }
 
             if ($isValide == 0)
             {

@@ -293,6 +293,16 @@
                             <?php endif; ?>
                         <?php endif; ?>
                     </section>
+                    <?php if($canRemonteNote) : ?>
+                        <form method="POST" id="remonte-form">
+                            <input type="hidden" name="remonte" value=""/>
+                            <input type="hidden" name="IdEtudiant" value="<?=htmlspecialchars($IdStudent)?>" />
+                            <input type="hidden" name="IdEvalPortfolio" value="<?=htmlspecialchars($IdEvalPortfolio)?>" />
+                            <input type="hidden" name="IdEvalAnglais" value="<?= $EnglishExist ? htmlspecialchars($IdEvalAnglais) : "-1" ?>" />
+                            <input type="hidden" name="IdEvalStage" value="<?=htmlspecialchars($IdEvalStage)?>"  />
+                            <input type="submit" onclick="return confirm('Vous voulez-vraiment remonter les notes ?')" value="Remonter les notes" class="action-btn" /> 
+                        </form>
+                    <?php endif; ?>
                 <?php else:?>
                     <p class="no-presentation">Aucune soutenance passée...</p>
                 <?php endif;?>
@@ -303,8 +313,6 @@
         <div id="popup" class="popup">
             <div class="popup-content wide">
                 <span class="close-btn">&times;</span>
-
-            
                 <h3>Les prochaines soutenances</h3>
                 <table class="popup-table">
                     <tbody>
