@@ -21,10 +21,13 @@
                 
                     <!-- Enseignant tuteur -->
                     <div class="cell">
-                        <input type="text" placeholder="Nom Enseignant" name="nomEnseignant">
-                    </div>
-                    <div class="cell">
-                        <input type="text" placeholder="Prénom enseignant" name="prenomEnseignant">
+                       <label> Enseignant :
+                            <select name="Enseignant">
+                                <?php foreach($professeur as $p): ?>
+                                    <option value= <?=$p['Nom'] . $p['Prenom']?>> <?= $p['Nom'] .' '. $p['Prenom']?> </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </label>      
                     </div>
                 </div>
 
@@ -41,7 +44,13 @@
                 
                     <!-- Salle -->
                     <div class="cell">
-                        <input type="number" placeholder="Salle" name="IdSalle">
+                       <Label>Salle : 
+                        <select name ="IdSalle">
+                            <?php foreach($salle_p as $s): ?>
+                                <option value= <?=$s['id']?>> <?= $s['id']?> </option>
+                            <?php endforeach; ?>
+                        </select>
+                        </label>
                     </div>
                 </div>
               

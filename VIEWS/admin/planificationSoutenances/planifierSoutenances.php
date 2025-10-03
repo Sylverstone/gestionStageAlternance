@@ -29,7 +29,7 @@
                    else 
                         echo "<h1>Tous les élèves</h1>";
                    ?>
-           
+        
             <div class="part">
                 <div class="liste">
                 <ul>
@@ -59,6 +59,7 @@
                     <a href="?action=PlanifierSoutenances&defenseType=AllStage">Modifier ou supprimer un stage</a>
                     <a href="?action=PlanifierSoutenances&defenseType=AllAnglais">Modifier ou supprimer une soutenance d'anglais</a>
                 </div>
+
             </div>
         </section>
         
