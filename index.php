@@ -13,6 +13,12 @@
     require_once "./Utils/Status.php";
     require_once "./CONTROLLERS/ControllerDefenseScheduling.php";
     require_once "./CONTROLLERS/SalleController.php";
+    require_once "./CONTROLLERS/AnalyseController.php";
+    require_once "./CONTROLLERS/NoConnectionController.php";
+
+    $action = $_GET["action"] ?? $_POST["action"] ?? "";
+    if($action == "noConnection")
+        $action = "";
 
     try
     {
@@ -22,22 +28,26 @@
         error_log("havepdo");
         $time = (time() - $start);
         error_log("Get PDO in $time seconds");
+
+        $userController = new CUserController($pdo);
+        $adminController = new CAdminController($pdo);
+        $schedulingController = new CControllerDefense($pdo);
+        $SalleController = new CSalleController($pdo);
+        $AnalyseController = new CAnalyseController($pdo);
     }
     catch(Exception $e)
     {
-        error_log($e);
-        exit;
+
+        $action = "noConnection";
+        error_log("no connection");
     }
 
 
-    $userController = new CUserController($pdo);
-    $adminController = new CAdminController($pdo);
-    $schedulingController = new CControllerDefense($pdo);
-    $SalleController = new CSalleController($pdo);
-
-    $action = $_GET["action"] ?? $_POST["action"] ?? "";
-
-    if(!session_is_valid() && $action != "login")
+    /*
+    $crypt = password_hash("sylvio8.pm@gmail.com51PELAGE MAXIME", PASSWORD_DEFAULT);
+    echo $crypt;
+    exit;*/
+    if(!session_is_valid() && $action != "login" && !($action == "noConnection"))
     {
         header("Location: ?action=login");
         exit;
@@ -52,7 +62,7 @@
         }
     }
 
-    if($action != "grille")
+    if($action != "grille" && $action != "EnregistrerGrille")
     {
         unset(
             $_SESSION["action"],
@@ -69,6 +79,7 @@
         unset($_SESSION["typeGrille"]);
     }
         
+
     switch($action)
     {
 
@@ -142,10 +153,6 @@
             $userController->soutenanceEleve();
             break;
 
-        case "grille":
-            $userController->grille();
-            break;
-
         case "fakepost":
             $userController->fakepost();
             break;
@@ -175,14 +182,52 @@
             break;
             
         case "parametre":
-            $userController->param();
+            if(canAccessAdmin() && !($_SERVER["REQUEST_METHOD"] === "POST") || (canAccessAdmin() && isset($_POST["remonte"])))
+                $adminController->param();
+            else
+                $userController->param();
+            break;
+
+        case "grille":
+            $userController->afficherGrilles();
             break;
             
         case "Analyse":
-            include __DIR__ . "/VIEWS/admin/analyse.php";
+            $AnalyseController->index();
+            break;
+
+        case "EnregistrerGrille":
+            $userController->saveGrille();
             break;
             
+        case "noConnection":
+            CNoConnectionController::noConnection();
+            break;
+
+        case "lien":
+            $userController->grilleElevePublic();
+            break;
+
+
+        /*Diffusion*/
+    
+        case "Diffusion":
+            $adminController->diffusion();
+            break;
+        /***********/
+
+        case "sendmail":
+            $adminController->sendmail();
+            break;
+        case "getCSV":
+            $adminController->exporterGrille();
+            break;
+
+        case "DebloqueGrille":
+            $adminController->debloqueGrille();
+            break;
         default:
+            
             if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();
             else

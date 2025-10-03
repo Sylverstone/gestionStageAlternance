@@ -15,15 +15,14 @@
     </header>
     <main>
         <section>
+            <!--tableau -->
             <table>
             <tr>
                 <th>Heure</th>
-                <!--faire un foreach-->
                 <?php foreach($salleTest as $test): ?>
                     <th><?=$test ?></th>
                 <?php endforeach?>
             </tr>
-
             <?php foreach ($result as $heure => $salles): ?>
                 <tr>
                 <td><?= htmlspecialchars($heure) ?></td>
@@ -41,31 +40,30 @@
             </tr>
             <?php endforeach; ?>
             </table>
+
+            <!--formulaire -->
             <div id="title">Ajouter une soutenance de stage</div>
             <form method="POST" class="form-grid">
                 <div class="row">
-                    <!-- Étudiant -->
-                    <!--<div class="cell">
-                        <input type="text" placeholder="Nom étudiant" name="nomEtudiant" value = >
-                    </div>
-                    <div class="cell">
-                        <input type="text" placeholder="Prénom étudiant" name="prenomEtudiant">
-                    </div>-->
-                
                     <!-- Enseignant tuteur -->
                     <div class="cell">
-                        <input type="text" placeholder="Nom Enseignant tuteur" name="nomEnseignantTuteur">
-                    </div>
-                    <div class="cell">
-                        <input type="text" placeholder="Prénom enseignant tuteur" name="prenomEnseignantTuteur">
-                    </div>
-                
+                        <label> Enseignant Tuteur : 
+                            <select name="EnseignantTuteur">
+                                <?php foreach($professeur as $p): ?>
+                                    <option value= <?=$p['Nom'] . $p['Prenom']?> > <?= $p['Nom'] .' '. $p['Prenom']?> </option>
+                                <?php endforeach; ?>
+                            </select> 
+                        </label>   
+                    </div>           
                     <!-- Second Enseignant -->
                     <div class="cell">
-                        <input type="text" placeholder="Nom second enseignant" name="nomSecondEnseignant">
-                    </div>
-                    <div class="cell">
-                        <input type="text" placeholder="Prénom second enseignant" name="prenomSecondEnseignant">
+                        <label> Second Enseignant :
+                            <select name="SecondEnseignant">
+                                <?php foreach($professeur as $p): ?>
+                                    <option value= <?=$p['Nom'] . $p['Prenom']?>> <?= $p['Nom'] .' '. $p['Prenom']?> </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </label>      
                     </div>
                 </div>
 
@@ -77,22 +75,18 @@
                 
                     <!-- Heure -->
                     <div class="cell">
-                     <select name="heure">
-                            <option value= 08 30>8h30</option>
-                            <option value= 9 30>9h30</option>
-                            <option value= 10 30>10h30</option>
-                            <option value= 11 30>11h30</option>
-                            <option value= 14>14h</option>
-                            <option value= 15>15h</option>
-                            <option value= 16>16h</option>
-                            <option value= 17>17h</option>
-                    </select>
-                        <!--test-->
+                    <label> Heure de début <input type="time" placeholder="Heure de début" name="heure"></label>
                     </div>
                 
                     <!-- Salle -->
                     <div class="cell">
-                        <input type="number" placeholder="Salle" name="IdSalle">
+                        <Label>Salle : 
+                        <select name ="IdSalle">
+                            <?php foreach($salle_p as $s): ?>
+                                <option value= <?=$s['id']?>> <?= $s['id']?> </option>
+                            <?php endforeach; ?>
+                        </select>
+                        </label>
                     </div>
                 
                     <!-- Ligne 2 -->
@@ -102,9 +96,6 @@
                     </div>
                     <div class="cell">
                         <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="maitreStage"> Presence du maitre de stage ?</label>
-                    </div>
-                    <div class="cell">
-                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="but3sinon2"> Cocher si BUT3, sinon BUT2</label>
                     </div>
                     <div class="cell">
                         <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="alternanceBUT3"> Cocher si alternant</label>
@@ -130,7 +121,7 @@
                     </div>
                 </div>
               
-                <input type="hidden" value="stage" name="defenseType">
+                <input type="hidden" value="Stage" name="defenseType">
                 <input type="hidden" name="IdEtudiant" value="<?= htmlspecialchars($_GET['idEtu'] ?? '') ?>">
                 <div id="button">
                   <button type="submit" id="ajouter">Ajouter</button>

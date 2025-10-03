@@ -1,0 +1,210 @@
+/* Bouton Parametre */
+.button{
+  background-color: rgb(0, 0, 0);
+  width: 90%;
+  height: 90%;
+  padding: 25px;
+  border: none;
+  border-radius: 12px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 5%;
+  text-align: center;
+  color: #4be852;
+}
+
+button{
+    background-color: #000000;
+    width: 250px;
+    height: 40px;
+    margin:10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 2px solid #4be852;
+    color: #4be852;
+}
+
+button:hover{
+  transform: scale(1.02);
+  background-color: #031604;
+}
+
+button:active{
+  background-color: #4be852;
+  color:black;
+}
+
+button:focus{
+  background-color: #4be852;
+  color:black;
+}
+
+.top button{
+  width: 48%;
+}
+
+.content button{
+  width: 31%;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+
+
+
+/* popup */
+
+.top{
+  border :2px solid #4be852;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+
+/* BUT2 */
+.BUT2 {
+  display: none; 
+  width: 100%;
+  height: 10%;
+  background: rgba(0, 0, 0, 0.5);
+  border :2px solid #4be852;
+  border-radius: 10px;
+}
+
+.ProfBUT2 {
+  display: none; 
+  width: 100%;
+  height: 20%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.PromoBUT2 {
+  display: none; 
+  width: 100%;
+  height: 20%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.StageBUT2 {
+  display: none; 
+  width: 100%;
+  height: 20%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+
+
+/* BUT3 */
+.BUT3 {
+  border :2px solid #4be852;
+  border-radius: 10px;
+  display: none; 
+  width: 100%;
+  height: 10%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.ProfBUT3 {
+  display: none; 
+  width: 100%;
+  height: 20%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.PromoBUT3 {
+  display: none; 
+  width: 100%;
+  height: 20%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.StageBUT3 {
+  display: none; 
+  width: 100%;
+  height: 20%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+
+
+
+
+.content {
+  background: rgb(0, 0, 0);
+  height: 50%;
+  width: 100%;
+  display: inline-block;
+  border-radius: 35px;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+
+/* Tableau */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 10px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+table td {
+  border: 2px solid #4be852;
+  padding: 6px 5px;
+  text-align: center;
+}
+
+tr:hover {
+  background-color: #092b0c;
+}
+
+
+
+
+
+/* header */
+header {
+  justify-content: space-between;
+  background: #000000;
+  padding: 20px 20px;
+  color: #4be852;
+  position: sticky;
+  top : 0;
+}
+
+.home-icone {
+  width: 45px;
+  height: auto;
+  align-items: left;
+  margin-left: 10px;
+}
+
+.home-icone:hover {
+  transform: scale(1.5);
+}
+
+.prof-name {
+  float:right;
+  font-weight: bold;
+  font-size: xx-large;
+}
+
+
+
+body{
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: url("../Images/Fond.webp");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: black;
+}

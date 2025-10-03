@@ -31,6 +31,7 @@
         case Bloquee = 'BLOQUEE';
         case Remontee = 'REMONTEE';
         case Diffusee = 'DIFFUSEE';
+        case Validee = 'VALIDEE';
     }
 
     enum EPresentationFormStatus : int

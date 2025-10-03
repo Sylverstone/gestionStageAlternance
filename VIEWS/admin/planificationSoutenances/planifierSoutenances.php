@@ -16,12 +16,17 @@
     </header>
     <main>
         <section>
+            <a href="?action=PlanifierSoutenances&defenseType=Stage">Afficher les élèves sans soutenance de stage</a>
+            <a href="?action=PlanifierSoutenances&defenseType=Anglais">Afficher les élèves sans soutenance d'anglais</a>
+            <a href="?action=PlanifierSoutenances&defenseType=AllStage">Modifier ou supprimer une soutenance de stage</a>
+            <a href="?action=PlanifierSoutenances&defenseType=AllAnglais">Modifier ou supprimer une soutenance d'anglais</a>
+
              <?php if($defenseType == "Stage")
-                        echo "<h1>Soutenance de Stage</h1>";
+                        echo "<h1>Sans soutenance de stage</h1>";
                    elseif ($defenseType=="Anglais") 
-                        echo "<h1>Soutenance d'Anglais</h1>";
+                        echo "<h1>Sans soutenance d'anglais</h1>";
                    else 
-                        echo "<h1>Tout les élèves</h1>";
+                        echo "<h1>Tous les élèves</h1>";
                    ?>
            
             <div class="part">

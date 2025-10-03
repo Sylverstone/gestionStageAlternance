@@ -44,9 +44,13 @@
         //traitement des données
         public function planNewDefense() 
         {
+            //pour le tableau à améliorer 
             $temp = $this->m_model-> GetSoutenance(1);
             $result = $temp['soutenances'];
             $salleTest = $temp['salles'];
+
+            $salle_p = $this->m_model->GetAllSalles();
+            $professeur = $this->m_model->GetAllProfesseurs();
             
             if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
@@ -70,7 +74,7 @@
                 {
                      include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenance.php";
                 }
-                else
+                elseif($_GET['defenseType'] == "Anglais")
                 {
                     include __DIR__ . "/../VIEWS/admin/planificationSoutenances/ajoutSoutenanceAnglais.php";
                 }

@@ -19,6 +19,7 @@ form
 {
     display: flex;
     flex-direction: column;
+
 }
 
 #titre-form
@@ -33,6 +34,7 @@ main{
     padding: 10px;
     border: 2px solid #0c1014;
     border-radius : 20px;
+    box-shadow: black 0px 0px 10px;
 }
 
 #password-field, #mail-field
@@ -127,6 +129,10 @@ input[type=submit]{
     padding: 14px 25px;
     margin: 4px 2px;
     cursor: pointer;
+    transition: .3s;
+  }
+  input[type=submit]:hover {
+    background-color: #196430;
   }
 
 

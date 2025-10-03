@@ -22,6 +22,12 @@
     text-shadow: 1px 1px 8px black;
 }
 
+#sucess
+{
+    text-align: center;
+    font-size: clamp(2em,2vw,3em);
+}
+
 .fond-orange
 {
   background-color: orange;

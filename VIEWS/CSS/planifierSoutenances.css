@@ -27,13 +27,25 @@ section {
     box-shadow: 1px 1px 50px 30px black;
 }
 
+[type="date"]::-webkit-calendar-picker-indicator
+{
+    cursor: pointer;
+    background: transparent url("../Images/schedule.png") center/100% no-repeat ;
+}
+
+
+
+table 
+{
+  color: white;
+}
 #title {
     color: #4be852;
     display: flex;
     align-items: center;
     justify-content: center;
     height: 200px;
-    text-decoration: underline;
+
     font-size: 35px;
 }
 
@@ -102,8 +114,14 @@ section {
     color: #4be852;
     background-color: #040d04;
     border: 2px solid #4be852;
-    border-radius: 25px;
-    box-shadow: 0 0 10px #2d8c32;
+    border-radius: 20px;
+    box-shadow: 0 0 10px #4be852;
     height: 5vh;
     width: 8vw;
+    transition: .3s;
+  }
+  #ajouter:hover {
+    background-color: #4be852;
+    color: black;
+    box-shadow: 0 0 20px #4be852;
   }

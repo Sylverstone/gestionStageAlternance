@@ -11,7 +11,6 @@
   z-index: 1000;
 }
 
-
 .tempo{
     display : flex ;
 }
@@ -39,6 +38,31 @@
 }
 
 
+/* Tableaux */
+table {
+  width: 95%;
+  margin: 30px auto;
+  border-collapse: collapse;
+  overflow-x: auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+  background-color: #f0f0f0;
+}
+
+
+td {
+
+  border: 1px solid #dee2e6;
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+
+}
 .cell-green {
   background-color: #c9f9c9;
   font-size: xx-large;
@@ -95,9 +119,6 @@ h3 {
   font-size: xx-large;
 }
 
-
-
-
 /* Filtre */
 .filtre-button:hover {
   transform: scale(1.2);
@@ -142,8 +163,6 @@ td
   {
     all : unset;
     position: relative;
-
-
   }
 }
 
@@ -159,6 +178,7 @@ td
     position: relative;
     background-color: transparent !important;
     text-decoration: underline;
+    color:black;
   }
 }
 
@@ -173,14 +193,6 @@ input[type=checkbox]{
 
 .filtre-bottom{
   text-align: center;
-}
-
-#help 
-{
-  & td 
-  {
-    border: none;
-  }
 }
 
 
@@ -212,23 +224,23 @@ input[type=text]{
 
 input[type=submit]{
   background-color: black;
-  color:white;
+  color:rgb(255, 255, 255);
   font-size: 20px;
   cursor: pointer;
   padding: 10px 40px;
   border: none;
   border-radius: 10px;
+  transition: .3s;
+}
+input[type=submit]:hover{
+  background-color: #196430;
+  color:rgb(255, 255, 255);
 }
 
 .filtre-title{
   text-align: center;
   font-size: 25px;
 }
-
-
-
-
-
 
 .noSoutenance
 {
@@ -268,26 +280,6 @@ input[type=submit]{
   color:#3f789b;
   transform : scale(1.5);
 }
-
-
-
-
-/* Tableaux */
-table {
-  border-collapse: collapse;
-  width: 90%;
-  margin-bottom: 20px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-table td {
-  border: 1px solid black;
-  padding: 6px 5px;
-  text-align: center;
-}
-
-
 
 body{
     margin: 0;

@@ -7,11 +7,24 @@ table, td,th
 
 input:not([type=submit])
 {
-    max-width: 70% !important;
-    padding: 0 1em !important;
+    max-width: 90% !important;
     all: unset;
 }
 
+h1 
+{
+    text-shadow: 0px 0px 5px #464646;
+}
+#grille
+{
+    display: flex;
+    flex-direction: column;
+}
+
+.button-section
+{
+    margin-right: 2em;
+}
 input[type=number]
 {
     width: 3em;
@@ -38,10 +51,8 @@ td
 {
     width: fit-content;
 }
-thead
+
+[disabled]
 {
-    & th 
-    {
-        
-    }
+    border-color: red;
 }

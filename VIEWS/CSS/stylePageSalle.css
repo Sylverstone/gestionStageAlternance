@@ -108,28 +108,35 @@ main
 
 
 #Delete {
-  color: red;
-  border: 2px solid red;
-  box-shadow: 0 0 10px red;
+  color: var(--color-active);
+  border: 2px solid var(--color-active);
+  box-shadow: 0 0 10px var(--color-active);
 }
 
-@property --color
+@property --color-disabled
 {
   syntax: "<color>";
   inherits: false;
-  initial-value: rgb(255, 255, 255);
+  initial-value: rgb(255, 0, 0);
+}
+
+@property --color-active
+{
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgb(14, 173, 54);
 }
 
 #Delete[disabled]
 {
   cursor: not-allowed;
-  color: var(--color);
-  border-color: var(--color);
-  box-shadow: 0 0 10px var(--color);
+  color: var(--color-disabled);
+  border-color: var(--color-disabled);
+  box-shadow: 0 0 10px var(--color-disabled);
 }
 
 #Delete:not([disabled]):hover {
-  background: red;
+  background: var(--color-active);
   color: black;
   transform: scale(1.02);
 }
