@@ -14,9 +14,15 @@ body{
     background-image: url("../Images/Fond.webp");
     background-repeat: no-repeat;
     background-size: contain;
+    font-family: "arial";
 }
 
-
+h1
+{
+    text-align: center;
+    margin-bottom: 2em;
+    text-shadow: 0px 0px 5px black;
+}
 main{
     place-items: center;
     height: 100%;
