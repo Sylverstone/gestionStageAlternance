@@ -96,11 +96,11 @@
                         $nomCritere = $ligne['nomCritere'] ?? '';
                         $descCritere = preg_replace("/\s+/", " ", $ligne['descriptionCritere'] ?? '');
                         $noteTotalMax+= $ligne['noteMax'];
-                        $note = $ligne['noteCritere']."/".$ligne['noteMax'] ?? 0;
+                        $note = $ligne['noteCritere'] ?? 0;
 
-                        fputcsv($output, [$nomCritere, $descCritere, $note], ';');
+                        fputcsv($output, [$nomCritere, $descCritere, $note,"/".$ligne['noteMax']], ';');
                     }
-                    fputcsv($output, ["Total :", $ligne['note']."/".$noteTotalMax],';');
+                    fputcsv($output, ["Total :", $ligne['note'],"/".$noteTotalMax],';');
                     fputcsv($output, [""]);
                 }
             }

@@ -392,6 +392,33 @@
             
         }
 
+        public function grilleElevePublic()
+        {
+            if(!(isset($_GET["q"]) && isset($_GET["l"])))
+            {
+                header("Location:/");
+                exit;
+            }
+
+            $hash = $_GET["q"];
+            $mail = $_GET["l"];
+
+            $nomInBD = $this->m_studentModel->GetNameByMail($mail);
+            $idInBD = $this->m_studentModel->GetIDByMail($mail);
+
+            if(!(password_verify($mail . $idInBD . $nomInBD, $hash)))
+            {
+                header("Location:/");
+                exit;
+            }
+
+            $id = $this->m_studentModel->GetIDByMail($mail);
+
+            header("Location:?action=getCSV&IdEtudiant=$id");
+            exit;
+        }
+
+
         public function afficherGrilles()
         {
             

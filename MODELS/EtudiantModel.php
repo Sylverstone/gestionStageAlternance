@@ -21,6 +21,20 @@
             return $stmt->fetchColumn();
         }
 
+        public function GetNameByMail(string $mail)
+        {
+            $stmt = $this->m_pdo->prepare("SELECT e.nom FROM etudiantsbut2ou3 e WHERE e.mail = ?");
+            $stmt->execute([$mail]);
+            return $stmt->fetchColumn();           
+        }
+
+        public function GetIDByMail(string $mail)
+        {
+            $stmt = $this->m_pdo->prepare("SELECT e.IdEtudiant FROM etudiantsbut2ou3 e WHERE e.mail = ?");
+            $stmt->execute([$mail]);
+            return $stmt->fetchColumn();               
+        }
+
         public function DeleteEtudiant($id)
         {
             $stmt = $this->m_pdo->prepare("DELETE FROM etudiantsbut2ou3 WHERE IdEtudiant = ?");

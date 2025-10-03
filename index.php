@@ -42,6 +42,11 @@
         error_log("no connection");
     }
 
+
+    /*
+    $crypt = password_hash("sylvio8.pm@gmail.com51PELAGE MAXIME", PASSWORD_DEFAULT);
+    echo $crypt;
+    exit;*/
     if(!session_is_valid() && $action != "login" && !($action == "noConnection"))
     {
         header("Location: ?action=login");
@@ -197,6 +202,10 @@
             
         case "noConnection":
             CNoConnectionController::noConnection();
+            break;
+
+        case "lien":
+            $userController->grilleElevePublic();
             break;
 
 

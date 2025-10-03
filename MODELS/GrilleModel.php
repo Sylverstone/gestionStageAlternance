@@ -381,6 +381,7 @@
 
             if ($this->isSaved($idSoutenance, $type)==0)
             {
+                error_log("Is saved");
                 $stmt = $this->m_pdo->prepare("INSERT INTO $tableCritere (IdCritere, $ideval, noteCritere) VALUES (?,?,?)");
                 foreach ($notes as $idCritere => $noteCritere) 
                 {
@@ -390,6 +391,7 @@
             }
             else
             {
+                error_log("not saved");
                 $stmt = $this->m_pdo->prepare("UPDATE $tableCritere SET noteCritere = ? WHERE IdCritere = ?");
                 foreach ($notes as $idCritere => $noteCritere) 
                 {

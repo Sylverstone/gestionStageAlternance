@@ -91,11 +91,6 @@
                             {
                                 echo '<button type="submit" name="submitAction" value="debloquer" onclick="return confirm(\'Voulez-vous vraiment debloquer cette évaluation ?\');">Débloquer l\'évaluation</button>';
                             }
-                            if ($afficherRemonte==1)
-                            {
-                                $disabledValidee = ($this->m_gridModel->isRemontee($idEval, $type) == 1) ? 'disabled="disabled"' : '';
-                                echo '<button type="submit" name="submitAction" value="remonter" onclick="return confirm(\'Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.\');"' . $disabledValidee . '>Remonter les notes</button>';
-                            }
                             echo "<button type=\"submit\" name=\"submitAction\" value=\"valider\" onclick=\"return confirm('Voulez-vous vraiment valider les modifications ?\nVous ne pourrez pas les modifier plus tard.\");\" disabled >Valider</button>";
                             echo "<button type=\"submit\" name=\"submitAction\" value=\"enregistrer\" onclick=\"return confirm('Voulez-vous vraiment enregistrer les modifications ?\nVous pourrez les modifier plus tard.\");\" disabled>Enregistrer</button>";
 
