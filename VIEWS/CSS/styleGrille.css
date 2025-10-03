@@ -1,0 +1,58 @@
+table, td,th
+{
+    border-collapse: collapse !important;
+    border: 1px solid black;
+
+}
+
+input:not([type=submit])
+{
+    max-width: 90% !important;
+    all: unset;
+}
+
+h1 
+{
+    text-shadow: 0px 0px 5px #464646;
+}
+#grille
+{
+    display: flex;
+    flex-direction: column;
+}
+
+.button-section
+{
+    margin-right: 2em;
+}
+input[type=number]
+{
+    width: 3em;
+    text-align: center;
+}
+
+textarea
+{
+    text-align: center;
+    border: none;
+}
+
+textarea:active
+{
+    border: none;
+}
+
+textarea:focus
+{
+    border: none;
+}
+
+td 
+{
+    width: fit-content;
+}
+
+[disabled]
+{
+    border-color: red;
+}

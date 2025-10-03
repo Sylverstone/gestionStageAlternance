@@ -75,11 +75,7 @@
             <p class="title"><strong>Changer d'adresse Email</strong></p> 
             <form method="POST">
                 <input type="text" id="type2" name="type" value="2" hidden>
-<<<<<<< HEAD
                 <input type="email" id="CMDP" name="MDP" autocomplete="email" placeholder="Mot de passe" required><br/>
-=======
-                <input type="password" id="CMDP" name="MDP" autocomplete="email" placeholder="Mot de passe" required><br/>
->>>>>>> 7bb02d35d44cbee2a9e65b0330df55e6e1cba68e
                 <input type="email" id="Nmail" name="Nmail" autocomplete="email" placeholder="Nouveau mail" required><br />
                 <input type="email" id="CNmail" name="CNmail" autocomplete="email" placeholder="Confirmer nouveau mail" required><br />
                 <input type="submit" value = "Confirmer">

@@ -18,8 +18,7 @@
     </header>
 
     <div class="tempo">
-        <h2 id = "pS">Les prochaines soutenances</h2>
-
+        <h2 id = "pS">Les prochaines soutenances</h2> 
 
     <!-- Bouton popup légende -->
         <div class="link">
@@ -83,7 +82,6 @@
     </div>
 
     <table>
-
             <tr id="help" class="<?= count($soutenances) == 0 ? "border-bottom" : ""?>">
                 <td>Nom étudiant</td>
                 <td>Votre role</td>
@@ -158,7 +156,7 @@
                 <td>Date</td>
                 <td>Heure</td>                    
             </tr>
-
+            
             <?php if(count($ExpiredSoutenances) === 0) : ?>
                 </table>
                 <p class="noSoutenance">Vous n'avez aucune soutenance passées</p>
@@ -169,6 +167,7 @@
                 <?php endforeach; ?>
                 </table>
             <?php endif ; ?>        
+
         <script src = "../../SCRIPTS/JS/popup.js" defer></script>
 </body>
 </html>

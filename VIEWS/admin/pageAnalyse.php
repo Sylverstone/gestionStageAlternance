@@ -3,18 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../CSS/stylePageAnalyse.css">
+    <link rel="stylesheet" href="VIEWS/CSS/styleAnalyse.css">
+    <link rel="stylesheet" href="VIEWS/CSS/nav.css">
+    <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
     <title>Page Paramètre</title>
 </head>
-<body>
-    <header>
-        <a href="#"><img src="../Images/maison-verte.webp" alt="logo de maison" class="home-icone"></a>
-        <a href="#"><img src="../Images/tiensmaxenceliconquetuvoulaisenvert.png" alt="logo de maison" class="home-icone"></a>
-        <span class="prof-name">Nom du prof</span>
-    </header>
+<body >
 
-    
-
+    <?php $nav  = true; include __DIR__ . "/../Template/nav.php"; ?>
     <div class="button">
         <form>
             <h2>Analyse des données</h2>
@@ -28,7 +24,7 @@
 
 
             <!-- colorer les deux boutons en meme temps -->
-            <!-- arrondir lees coins du tableau -->
+            <!-- arrondir les coins du tableau -->
 
 
 
@@ -64,24 +60,14 @@
                             <td>Moyenne Stage</td>
                             <td>Moyenne Rapport</td>
                         </tr>
+                    <?php foreach ($profBUT2 as $prof): ?>
                         <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
+                            <td><?= htmlspecialchars($prof['Professeur']) ?></td>
+                            <td><?= number_format($prof['MoyennePortfolio'], 2) ?></td>
+                            <td><?= number_format($prof['MoyenneStage'], 2) ?></td>
+                            <td><?= number_format($prof['MoyenneRapport'], 2) ?></td>
                         </tr>
-                         <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                         <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
+                    <?php endforeach; ?>
                     </table>
                 </div>
             </div>
@@ -96,27 +82,15 @@
                             <td>Moyenne Rapport</td>
                             <td>Moyenne Général</td>
                         </tr>
+                    <?php foreach ($promBUT2 as $prom): ?>
                         <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
+                            <td><?= htmlspecialchars($prom['Annee']) ?></td>
+                            <td><?= number_format($prom['MoyennePortfolio'], 2) ?></td>
+                            <td><?= number_format($prom['MoyenneStage'], 2) ?></td>
+                            <td><?= number_format($prom['MoyenneRapport'], 2) ?></td>
+                            <td><?= number_format($prom['MoyenneGenerale'], 2) ?></td>
                         </tr>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
+                    <?php endforeach; ?>
                     </table>
                 </div>
             </div>
@@ -128,18 +102,12 @@
                             <td>Département</td>
                             <td>Nombre de stage</td>
                         </tr>
+                    <?php foreach ($depBUT2 as $dep): ?>
                         <tr>
-                            <td></td>
-                            <td></td>
+                            <td><?= htmlspecialchars($dep['Departement']) ?></td>
+                            <td><?= $dep['NombreStages'] ?></td>
                         </tr>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                        </tr>
+                    <?php endforeach; ?>
                     </table>
                 </div>
             </div>
@@ -159,27 +127,15 @@
                             <td>Moyenne Rapport</td>
                             <td>Moyenne Anglais</td>
                         </tr>
+                    <?php foreach ($profBUT3 as $prof): ?>
                         <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
+                            <td><?= htmlspecialchars($prof['Professeur']) ?></td>
+                            <td><?= number_format($prof['MoyennePortfolio'], 2) ?></td>
+                            <td><?= number_format($prof['MoyenneStage'], 2) ?></td>
+                            <td><?= number_format($prof['MoyenneRapport'], 2) ?></td>
+                            <td><?= number_format($prof['MoyenneAnglais'], 2) ?></td>
                         </tr>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
+                    <?php endforeach; ?>
                     </table>
                 </div>
             </div>
@@ -195,30 +151,16 @@
                             <td>Moyenne Anglais</td>
                             <td>Moyenne Général</td>
                         </tr>
+                    <?php foreach ($promBUT3 as $prom): ?>
                         <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
+                            <td><?= htmlspecialchars($prom['Annee']) ?></td>
+                            <td><?= number_format($prom['MoyennePortfolio'], 2) ?></td>
+                            <td><?= number_format($prom['MoyenneStage'], 2) ?></td>
+                            <td><?= number_format($prom['MoyenneRapport'], 2) ?></td>
+                            <td><?= number_format($prom['MoyenneAnglais'], 2) ?></td>
+                            <td><?= number_format($prom['MoyenneGenerale'], 2) ?></td>
                         </tr>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
+                    <?php endforeach; ?>
                     </table>
                 </div>
             </div>
@@ -230,18 +172,12 @@
                             <td>Département</td>
                             <td>Nombre de stage</td>
                         </tr>
+                    <?php foreach ($depBUT3 as $dep): ?>
                         <tr>
-                            <td></td>
-                            <td></td>
+                            <td><?= htmlspecialchars($dep['Departement']) ?></td>
+                            <td><?= $dep['NombreStages'] ?></td>
                         </tr>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                        </tr>
+                    <?php endforeach; ?>
                     </table>
                 </div>
             </div>
@@ -251,6 +187,6 @@
         </form>
     </div>
 
-        <script src = "../../SCRIPTS/JS/popupTableauAnalyse.js" defer></script>
+        <script src = "/SCRIPTS/JS/popupTableauAnalyse.js" defer></script>
 </body>
 </html>

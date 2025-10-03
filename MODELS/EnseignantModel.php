@@ -1,6 +1,7 @@
 <?php
 
     require_once __DIR__ . "/../Utils/Status.php";
+    require_once "./Utils/remonte.php";
     class CModelTeacher
     {
         private PDO $m_pdo;
@@ -23,6 +24,8 @@
             $anneGroup = "";
             $pcvGroup = "";
             $datetimeGroup = "";
+
+            $search = $post["search"] ?? " ";
             foreach($post as $key => $value)
             {
                 
@@ -119,11 +122,162 @@
             $typeGroup = $this->convert($typeGroup);
             $anneGroup = $this->convert($anneGroup);
 
-            $whereClause .= " {$pcvGroup} AND ($datetimeGroup) AND ($typeGroup) AND ($anneGroup)";
+            $whereClause .= " {$pcvGroup} AND ($datetimeGroup) AND ($typeGroup) AND ($anneGroup) AND (enseignant LIKE '%" . htmlspecialchars($search) . "%' OR candidat LIKE '%" . htmlspecialchars($search) . "%')";
 
             error_log($whereClause);
             $stmt = $this->m_pdo->query("SELECT * FROM tmpGrille $whereClause;");
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        public function GetParametrage()
+        {
+            $stmt = $this->m_pdo->query("CALL GetParametrage()");
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
+        public function SetParametrage(ERemonte &$value)
+        {
+            switch($value)
+            {
+                case ERemonte::RemonteAuto:
+                    $this->m_pdo->query("UPDATE Parametrage SET remonteAuto = 1 WHERE id = 0");
+                    $sql = <<< SQL
+
+                        DROP EVENT IF EXISTS evt_stage_remontee_periodique;
+                        DROP TRIGGER IF EXISTS trg_stage_auto_remontee; 
+                        
+                        DELIMITER $$  
+
+                        CREATE TRIGGER trg_stage_auto_remontee BEFORE UPDATE ON evalstage FOR EACH ROW BEGIN DECLARE nb_total INT DEFAULT 0; DECLARE nb_bloquees INT DEFAULT 0; DECLARE but3 BOOLEAN;  
+
+                        SELECT but3sinon2 INTO but3 FROM AnneeStage WHERE IdEtudiant = NEW.IdEtudiant AND anneeDebut = NEW.anneeDebut LIMIT 1;  
+
+                        IF but3 = 1 THEN SELECT 
+
+                        (SELECT COUNT(*) FROM evalstage WHERE IdEtudiant=NEW.IdEtudiant AND anneeDebut=NEW.anneeDebut) + (SELECT COUNT(*) FROM evalportfolio WHERE IdEtudiant=NEW.IdEtudiant AND anneeDebut=NEW.anneeDebut) + (SELECT COUNT(*) FROM evalanglais WHERE IdEtudiant=NEW.IdEtudiant AND anneeDebut=NEW.anneeDebut) INTO nb_total;  
+
+                        SELECT   
+                            (SELECT COUNT(*) FROM evalstage WHERE IdEtudiant=NEW.IdEtudiant AND anneeDebut=NEW.anneeDebut AND Statut='BLOQUEE') +  
+                            (SELECT COUNT(*) FROM evalportfolio WHERE IdEtudiant=NEW.IdEtudiant AND anneeDebut=NEW.anneeDebut AND Statut='BLOQUEE') +  
+                            (SELECT COUNT(*) FROM evalanglais WHERE IdEtudiant=NEW.IdEtudiant AND anneeDebut=NEW.anneeDebut AND Statut='BLOQUEE')  
+                        INTO nb_bloquees;  
+                        
+
+                        ELSE  
+
+                        SELECT   
+                            (SELECT COUNT(*) FROM evalstage WHERE IdEtudiant=NEW.IdEtudiant AND anneeDebut=NEW.anneeDebut) +  
+                            (SELECT COUNT(*) FROM evalportfolio WHERE IdEtudiant=NEW.IdEtudiant AND anneeDebut=NEW.anneeDebut)  
+                        INTO nb_total;  
+                        
+                        SELECT   
+                            (SELECT COUNT(*) FROM evalstage WHERE IdEtudiant=NEW.IdEtudiant AND anneeDebut=NEW.anneeDebut AND Statut='BLOQUEE') +  
+                            (SELECT COUNT(*) FROM evalportfolio WHERE IdEtudiant=NEW.IdEtudiant AND anneeDebut=NEW.anneeDebut AND Statut='BLOQUEE')  
+                        INTO nb_bloquees;  
+                        
+
+                        END IF;  
+
+                        IF nb_total > 0 AND nb_total = nb_bloquees THEN SET NEW.Statut = 'REMONTEE'; END IF;  
+
+                        END$$  
+
+                        DELIMITER ; 
+                    SQL;
+                    $this->m_pdo->query($sql);
+                    break;
+
+                case ERemonte::RemonteManuelle:
+                    $this->m_pdo->query("UPDATE Parametrage SET remonteManuelle = 1 WHERE id = 0");
+                    $sql = <<< SQL
+                        DROP EVENT IF EXISTS evt_stage_remontee_periodique;
+                        DROP TRIGGER IF EXISTS trg_stage_auto_remontee; 
+                    SQL;
+
+                    $this->m_pdo->query($sql);
+                    break;
+
+                case ERemonte::RemontePeriodique:
+                    $this->m_pdo->query("UPDATE Parametrage SET remontePeriodique = 1 WHERE id = 0");
+                    $sql = <<< SQL
+                            DROP TRIGGER IF EXISTS trg_stage_auto_remontee; 
+                            DROP EVENT IF EXISTS evt_stage_remontee_periodique; 
+
+                            DELIMITER $$ 
+
+                            CREATE EVENT evt_stage_remontee_periodique ON SCHEDULE EVERY 1 DAY STARTS TIMESTAMP(CURRENT_DATE) + INTERVAL 1 DAY + INTERVAL 1 HOUR DO BEGIN 
+
+                            UPDATE EvalStage es 
+                            JOIN AnneeStage a ON es.IdEtudiant = a.IdEtudiant AND es.anneeDebut = a.anneeDebut 
+                            SET es.Statut = 'REMONTEE' 
+                            WHERE es.Statut = 'BLOQUEE' 
+                            AND ( 
+                            
+                                (a.but3sinon2 = 1 AND 
+                                    (SELECT COUNT(*) FROM EvalStage WHERE IdEtudiant=es.IdEtudiant AND anneeDebut=es.anneeDebut AND Statut='BLOQUEE') + 
+                                    (SELECT COUNT(*) FROM EvalPortFolio WHERE IdEtudiant=es.IdEtudiant AND anneeDebut=es.anneeDebut AND Statut='BLOQUEE') + 
+                                    (SELECT COUNT(*) FROM EvalAnglais WHERE IdEtudiant=es.IdEtudiant AND anneeDebut=es.anneeDebut AND Statut='BLOQUEE') 
+                                    = 
+                                    (SELECT COUNT(*) FROM EvalStage WHERE IdEtudiant=es.IdEtudiant AND anneeDebut=es.anneeDebut) + 
+                                    (SELECT COUNT(*) FROM EvalPortFolio WHERE IdEtudiant=es.IdEtudiant AND anneeDebut=es.anneeDebut) + 
+                                    (SELECT COUNT(*) FROM EvalAnglais WHERE IdEtudiant=es.IdEtudiant AND anneeDebut=es.anneeDebut) 
+                                ) 
+                                OR 
+                                (a.but3sinon2 = 0 AND 
+                                    (SELECT COUNT(*) FROM EvalStage WHERE IdEtudiant=es.IdEtudiant AND anneeDebut=es.anneeDebut AND Statut='BLOQUEE') + 
+                                    (SELECT COUNT(*) FROM EvalPortFolio WHERE IdEtudiant=es.IdEtudiant AND anneeDebut=es.anneeDebut AND Statut='BLOQUEE') 
+                                    = 
+                                    (SELECT COUNT(*) FROM EvalStage WHERE IdEtudiant=es.IdEtudiant AND anneeDebut=es.anneeDebut) + 
+                                    (SELECT COUNT(*) FROM EvalPortFolio WHERE IdEtudiant=es.IdEtudiant AND anneeDebut=es.anneeDebut) 
+                                ) 
+                            ); 
+                            
+                            UPDATE EvalPortFolio ep 
+                            JOIN AnneeStage a ON ep.IdEtudiant = a.IdEtudiant AND ep.anneeDebut = a.anneeDebut 
+                            SET ep.Statut = 'REMONTEE' 
+                            WHERE ep.Statut = 'BLOQUEE' 
+                            AND ( 
+                                (a.but3sinon2 = 1 AND 
+                                    (SELECT COUNT(*) FROM EvalStage WHERE IdEtudiant=ep.IdEtudiant AND anneeDebut=ep.anneeDebut AND Statut='BLOQUEE') + 
+                                    (SELECT COUNT(*) FROM EvalPortFolio WHERE IdEtudiant=ep.IdEtudiant AND anneeDebut=ep.anneeDebut AND Statut='BLOQUEE') + 
+                                    (SELECT COUNT(*) FROM EvalAnglais WHERE IdEtudiant=ep.IdEtudiant AND anneeDebut=ep.anneeDebut AND Statut='BLOQUEE') 
+                                    = 
+                                    (SELECT COUNT(*) FROM EvalStage WHERE IdEtudiant=ep.IdEtudiant AND anneeDebut=ep.anneeDebut) + 
+                                    (SELECT COUNT(*) FROM EvalPortFolio WHERE IdEtudiant=ep.IdEtudiant AND anneeDebut=ep.anneeDebut) + 
+                                    (SELECT COUNT(*) FROM EvalAnglais WHERE IdEtudiant=ep.IdEtudiant AND anneeDebut=ep.anneeDebut) 
+                                ) 
+                                OR 
+                                (a.but3sinon2 = 0 AND 
+                                    (SELECT COUNT(*) FROM EvalStage WHERE IdEtudiant=ep.IdEtudiant AND anneeDebut=ep.anneeDebut AND Statut='BLOQUEE') + 
+                                    (SELECT COUNT(*) FROM EvalPortFolio WHERE IdEtudiant=ep.IdEtudiant AND anneeDebut=ep.anneeDebut AND Statut='BLOQUEE') 
+                                    = 
+                                    (SELECT COUNT(*) FROM EvalStage WHERE IdEtudiant=ep.IdEtudiant AND anneeDebut=ep.anneeDebut) + 
+                                    (SELECT COUNT(*) FROM EvalPortFolio WHERE IdEtudiant=ep.IdEtudiant AND anneeDebut=ep.anneeDebut) 
+                                ) 
+                            ); 
+                            
+                            UPDATE EvalAnglais ea 
+                            JOIN AnneeStage a ON ea.IdEtudiant = a.IdEtudiant AND ea.anneeDebut = a.anneeDebut 
+                            SET ea.Statut = 'REMONTEE' 
+                            WHERE ea.Statut = 'BLOQUEE' AND a.but3sinon2 = 1 
+                            AND 
+                                (SELECT COUNT(*) FROM EvalStage WHERE IdEtudiant=ea.IdEtudiant AND anneeDebut=ea.anneeDebut AND Statut='BLOQUEE') + 
+                                (SELECT COUNT(*) FROM EvalPortFolio WHERE IdEtudiant=ea.IdEtudiant AND anneeDebut=ea.anneeDebut AND Statut='BLOQUEE') + 
+                                (SELECT COUNT(*) FROM EvalAnglais WHERE IdEtudiant=ea.IdEtudiant AND anneeDebut=ea.anneeDebut AND Statut='BLOQUEE') 
+                                = 
+                                (SELECT COUNT(*) FROM EvalStage WHERE IdEtudiant=ea.IdEtudiant AND anneeDebut=ea.anneeDebut) + 
+                                (SELECT COUNT(*) FROM EvalPortFolio WHERE IdEtudiant=ea.IdEtudiant AND anneeDebut=ea.anneeDebut) + 
+                                (SELECT COUNT(*) FROM EvalAnglais WHERE IdEtudiant=ea.IdEtudiant AND anneeDebut=ea.anneeDebut); 
+                            
+
+                            END$$ 
+
+                            DELIMITER ; 
+
+                    SQL;
+                    $this->m_pdo->query($sql);
+                    break;
+            }
         }
 
         public function GetID(string $mail)
@@ -156,7 +310,6 @@
 
                     if(!is_array($rows))
                         return false;
-
                     return true;
                 
                 case ETypePresentation::English:
@@ -299,6 +452,5 @@
             }
 
         }
-
     }
 ?>

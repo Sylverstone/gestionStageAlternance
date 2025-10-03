@@ -26,7 +26,13 @@
 
 
 <tr>
-    <td class="cliquable <?=$classRole?> hover-text-white" onclick="window.location.href='?action=SoutenanceEtudiant'"><a href="?action=SoutenanceEtudiant&id=<?=$IdEtudiant?>"><?=$soutenance["candidat"]?></a></td>
+    <!--<td class="cliquable <?=$classRole?> hover-text-white" onclick="window.location.href='?action=SoutenanceEtudiant'"><a href="?action=SoutenanceEtudiant&id=<?=$IdEtudiant?>"><?=$soutenance["candidat"]?></a></td>-->
+    <td class="cliquable <?=$classRole?> hover-text-white">
+        <form action="?action=SoutenanceEtudiant" method="POST">
+            <input hidden name="idEtudiant" value="<?=$IdEtudiant?>"/>
+            <input type="submit" class="nomEleve" value="<?=$soutenance["candidat"]?>"/>
+        </form>
+    </td>
     <td class="<?=$classRole?>"><?=$soutenance["role"]?></td>
     <td class="<?=$bgEntreprise?>"><?=$soutenance["Entreprise"]?></td>
     <td class="<?=$bgEntreprise?>"><?=$typeStr?></td>

@@ -9,11 +9,11 @@
         <a href="?action=parametre">
             <img src="VIEWS/Images/<?=$nav ?? false ? "param_vert.png" : "param.png"?>" alt="logo param" class="param-icone" />
         </a>
+    </aside>
+    <aside class="prof-name-field">
         <a href="?action=logout">
             <img src="VIEWS/Images/<?=$nav ?? false ? "logout_vert.png" : "logout.png"?>" alt="logo - logout" class="logout-icone"/>
         </a>
-    </aside>
-    <aside class="prof-name-field">
         <span><?=$_SESSION["nom"]?></span>
         <?php
             if(isInternshipMaster())

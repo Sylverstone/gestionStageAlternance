@@ -101,6 +101,11 @@ nav {
   margin-right: 1em;
 }
 
+.logout-icone
+{
+  margin-right: 0 !important;
+}
+
 [class$="-icone"]:hover {
   transform: scale(1.09);
 }
@@ -127,10 +132,14 @@ nav {
 
 .prof-name-field a {
   padding: .5em 1em;
-  border: 1px solid black;
   color: white;
   text-decoration: none;
   border-radius: 1em;
+}
+
+.logout-icone
+{
+  border: none !important;
 }
 
 

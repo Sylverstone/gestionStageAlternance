@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="VIEWS/CSS/stylesAccueilAdmin.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
-    <title>Document</title>
+    <title>Accueil - admin</title>
 </head>
 <body>
     
@@ -23,29 +23,28 @@
         <section>
             <div class="field-top">
 
-                <a href="">Modifier des grilles d'évaluation</a>
-                <a href="">Diffuser des notes</a>
-                <a href="?action=PlanifierSoutenances">Modifier une soutenance</a>
+                <a href="?action=Grille">Modifier les grilles d'évaluation</a>
+                <a href="?action=Diffusion">Diffuser des notes</a>
+                <a href="?action=PlanifierSoutenances">Planifier une soutenance</a>
 
             </div>
             <div class="field-middle">
 
                 <aside>
                     <img src="VIEWS/Images/graphique.webp"> 
-                    <a href="">Analyser les résultats</a>
+                    <a href="?action=Analyse">Analyser les résultats</a>
                 </aside>
                 <aside>
                     <img src="VIEWS/Images/tableau.webp">
-                    <a href="?action=Soutenances">Voir toutes les soutenances</a>
+                    <a href="?action=Soutenances">Voir toutes les tâches</a>
                 </aside>
 
             </div>
             <div class="field-bottom">
 
-
             <a href="?action=RetirerEtu">Ajouter/Retirer un étudiant</a>
             <a href="/index.php?action=RetirerProf">Ajouter/Retirer un enseignant</a>
-            <a href="">Ajouter/Retirer une salle</a>
+            <a href="?action=Salles">Ajouter/Retirer une salle</a>
 
 
             </div>

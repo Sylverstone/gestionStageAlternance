@@ -1,5 +1,5 @@
 <?php
-
+    use PHPMailer\PHPMailer\PHPMailer;
     require_once "./MODELS/EnseignantModel.php";
     require_once "./MODELS/EtudiantModel.php";
     require_once __DIR__ . "/../SCRIPTS/PHP/start_session.php";
@@ -7,18 +7,29 @@
     require_once __DIR__ . "/../Utils/Status.php";
     require_once "./Utils/admin.php";
     require_once __DIR__ . "/ControllerDefenseScheduling.php";
-
+    require_once "./Utils/remonte.php";
     class CAdminController
     {
         private CModelTeacher $m_model;
         private CModelStudent $m_etuModel;
+        private CModelDefenseScheduling $m_defenseModel;
+        private CModelGrid $m_modelGrille;
 
+        private array $m_templateNewCritere = ["titre" => "Titre de section", "description" => "Une description",
+        "descCourte" => "Critère de section", "descLongue" => "Description du critère de section","noteMaxCritere" => 1,"IdCritere" => -1];
 
+       private array $m_templateNewSection;
+       
         public function __construct(PDO $pdo)
         {
             $this->m_model = new CModelTeacher($pdo);
             $this->m_etuModel = new CModelStudent($pdo);
+            $this->m_defenseModel = new CModelDefenseScheduling($pdo);
+            $this->m_templateNewSection = ["Nouvelle section" => []];
+            $this->m_modelGrille = new CModelGrid($pdo);
+            array_push($this->m_templateNewSection["Nouvelle section"], $this->m_templateNewCritere);
         }
+
 
         public function AdminIndex()
         {
@@ -28,6 +39,314 @@
                 header("Location: /");
         }
 
+        public function diffusion()
+        {
+            $PastSoutenanceSaisie = $this->m_modelGrille->GetPastSoutanceSaisie();
+            $PastSoutenanceRemontee = $this->m_modelGrille->GetPastSoutanceeRmontee();
+            $EvalWhoCanBeDiffuse = $this->m_modelGrille->GetEvalsWhoCanBeDiffuse();
+
+            include __DIR__ . "/../VIEWS/admin/diffuse.php";
+
+        }
+
+        public function sendmail()
+        {
+            if(!isset($_GET["IdEtudiant"]))
+            {
+                header("Location:/");
+                exit;
+            }
+            $Id = $_GET["IdEtudiant"];
+            $this->m_modelGrille->diffuseNote($Id);
+            $nom = $this->m_etuModel->GetNameByID($Id);
+            $mailEtu = $this->m_etuModel->GetMailByID($Id);
+            $etudiant = $this->m_etuModel->GetEtudiantByID($Id);
+            $hash = password_hash($mailEtu . $Id . $nom, PASSWORD_DEFAULT);
+            $json = file_get_contents(__DIR__ . "/../config.json");
+
+            require __DIR__ . "/../vendor/autoload.php";
+            $jsonData = json_decode($json,true);
+            
+            try
+            {
+                $Email = $mailEtu;
+                $Objet = "Relevé de notes - $nom";
+                $Message = "Bonjour $etudiant,\nVeuillez *trouver ci-dessous votre relevé de notes* :\nhttp://localhost:8080/?action=lien&q=$hash&l=$mailEtu\nCe document récapitule vos résultats. Vous pourrez le consulter et le conserver pour vos dossiers personnels.\n\nCordialement,\nL’équipe pédagogique :)";
+
+                $mail = new PHPMailer(true);
+
+                $mail->isSMTP();
+                $mail->SMTPAuth = true;
+
+                $mail->Host = "smtp.gmail.com";
+                $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+                $mail->Port = 587; 
+
+
+                $mail->Username = $jsonData["USER"];
+                $mail->Password = $jsonData["MDP"];
+
+                $mail->setFrom($jsonData["USER"], "B2 bizz");
+                $mail->addAddress("$mailEtu","$etudiant");
+
+                $mail->Subject = $Objet;
+                $mail->Body = $Message;
+
+                $mail->CharSet="UTF-8";
+                $mail->Encoding="base64";
+                $mail->send();
+
+
+                header("Location: /");
+            }
+            catch(Exception $e)
+            {
+                echo $e;
+                echo "Une erreur à eu lieu";
+            }
+
+        }
+
+        public function debloqueGrille()
+        {
+            $id = $_GET["IdEtudiant"];
+            $this->m_modelGrille->debloquerEvalWithId($id);
+
+            header("Location:/");
+            exit;
+        }
+
+        public function exporterGrille()
+        {
+            //recup l'id de l'etudiant
+            $idEtu = $_GET["IdEtudiant"];
+
+            $nomPrenom = $this->m_modelGrille->getNom($idEtu);
+
+            $nom = "grilles_notes_".$idEtu."_".$nomPrenom['nom']."_".$nomPrenom['prenom'].".csv";
+
+            ob_clean();
+            ob_start();
+
+            header('Content-Type: text/csv; charset=utf-8');
+            header("Content-Disposition: attachment; filename=$nom");
+
+            $output = fopen('php://output', 'w');
+
+            fwrite($output, "\xEF\xBB\xBF");
+
+            
+            fputcsv($output, ["Notes de ".$nomPrenom['prenom']." ".$nomPrenom['nom']]);
+            fputcsv($output, [""]);
+
+            $typeGrille = ["STAGE","PORTFOLIO","ANGLAIS"];
+            foreach ($typeGrille as $pType)
+            {
+                $grille = $this->m_modelGrille->getGrille($idEtu, $pType);
+                $noteTotalMax = 0;
+                if ($grille)
+                {
+                    fputcsv($output, [$pType]);
+                    fputcsv($output, ['Nom du critère', 'Description', 'Note'], ';'); 
+                    
+
+                    foreach ($grille as $ligne) 
+                    {
+                        $nomCritere = $ligne['nomCritere'] ?? '';
+                        $descCritere = preg_replace("/\s+/", " ", $ligne['descriptionCritere'] ?? '');
+                        $noteTotalMax+= $ligne['noteMax'];
+                        $note = $ligne['noteCritere'] ?? 0;
+
+                        fputcsv($output, [$nomCritere, $descCritere, $note,"/".$ligne['noteMax']], ';');
+                    }
+                    fputcsv($output, ["Total :", $ligne['note'],"/".$noteTotalMax],';');
+                    fputcsv($output, [""]);
+                }
+            }
+
+            fclose($output);
+
+            ob_end_flush();
+            exit;
+        }
+
+        public function param()
+        {
+            if($_SERVER["REQUEST_METHOD"] === "POST")
+            {
+                $ERemonteValue = ERemonte::tryFrom($_POST["remonte"] ?? "Remonte manuelle") ?? ERemonte::RemonteManuelle;
+           
+                $this->m_model->SetParametrage($ERemonteValue);
+                header("Location:?action=parametre&code=" . errorCode::sucess->value);
+                exit;                
+            }
+            $code = errorCode::tryFrom($_GET["code"] ?? 0) ?? errorCode::NoError;
+            $params = $this->m_model->GetParametrage();
+            if(!is_array($params))
+                $params = ["remonteAuto" => 0, "remontePeriodique" => 0, "remonteManuelle" => 1];
+            include __DIR__ . "/../VIEWS/admin/OutilsParametrageAdmin.php";
+        }
+
+        public function Grille()
+        {
+            if(canAccessAdmin())
+            {
+
+                $ModelStatus = $this->m_defenseModel->GetModelesStatus();
+                $ModelExist = $this->m_defenseModel->GetModelesExistence();
+
+                $soutenanceStageAlreadyInUse = $ModelStatus["soutenanceInUse"];
+                $soutenancePortfolioInUse = $ModelStatus["portfolioInUse"];
+                $rapportInUse = $ModelStatus["rapportInUse"];
+                $anglaisInUse = $ModelStatus["anglaisInUse"];
+                $stageInUse = $ModelStatus["stageInUse"];
+
+                $soutenanceExist = $ModelExist["SOUTENANCEEXIST"];
+                $anglaisExist = $ModelExist["ANGLAISEXIST"];
+                $portfolioExist = $ModelExist["PORTFOLIOEXIST"];
+                $stageExist = $ModelExist["STAGEEXIST"];
+                $rapportExist = $ModelExist["RAPPORTEXIST"];
+
+                $code = errorCode::tryFrom($_GET["code"] ?? 0) ?? errorCode::NoError;
+
+                include __DIR__ . "/../VIEWS/admin/gestiongrille/choix.php";
+            }
+            else
+                header("Location:/");
+        }
+
+        private function ParseGrille(array $Grille)
+        {
+            $Sections = [];
+
+            foreach($Grille as $data)
+            {
+                if(in_array($data["titre"], $Sections))
+                    continue;
+                array_push($Sections,$data["titre"]);
+            }
+
+            $GrilleData = [];
+            foreach($Sections as $section)
+            {
+                $GrilleData[$section] = [];
+            }
+
+            foreach($GrilleData as $key => $value)
+            {
+                foreach($Grille as $grille)
+                {
+                    if($grille["titre"] != $key)
+                        continue;
+
+                    array_push($GrilleData[$key], $grille);
+                }
+            }
+
+            return $GrilleData;
+        }
+
+        public function ChangeGrille()
+        {
+            if(canAccessAdmin())
+            {
+                if($_SERVER["REQUEST_METHOD"] == "POST")
+                {
+                    $modification = $_POST["modification"] == "1" ? true : false;
+                    $IdModeleEval = $_POST["IdModeleEval"];
+        
+                    $lastYearOfGrille = $this->m_defenseModel->GetLastYearGrille($_POST["type"]);
+                    $anneeDebut = $lastYearOfGrille["anneeDebut"] == date("Y") ? (int)date("Y") + 1 : (int)date("Y");
+
+                    if($_SESSION["GrilleData"] === $_SESSION["AncienGrilleData"])
+                    {
+                        header("Location:?action=Grille");
+                        exit;
+                    }
+
+                    $GrilleData = [];
+                    $i = 1;
+                    while(isset($_POST["SectionName$i"]))
+                    {
+                        $GrilleData[$_POST["SectionName$i"]] = [];
+                        $i++;
+                    }
+
+                    $id = 1;
+                    foreach($GrilleData as $key => &$value)
+                    {
+                        $i = 1;
+                        while(isset($_POST["{$id}CritereEval$i"]))
+                        {
+                            $nomCritere = $_POST["{$id}CritereEval$i"];
+                            $desc = $_POST["{$id}DescriptionCritereEval$i"];
+                            $noteMax = (int)$_POST["{$id}NoteCritereEval$i"];
+                            $idCritere = $_POST["{$id}IdCritere$i"];
+
+                            array_push($value, ["descCourte" => $nomCritere, "descLongue" => $desc, "noteMax" => $noteMax, "IdCritere" => $idCritere]);
+                            $i++;
+                        }
+                        $id++;
+                    }
+
+                    $this->m_defenseModel->SaveNewModele($GrilleData, match($_SESSION["typeGrille"]){
+                        "SOUTENANCE" => ETypePresentation::DefenseInternship,
+                        "PORTFOLIO" => ETypePresentation::Portfolio,
+                        "STAGE" => ETypePresentation::EvaluationStage,
+                        "ANGLAIS" => ETypePresentation::English,
+                        "RAPPORT" => ETypePresentation::RapportInternship
+                    }, $anneeDebut, (int)$IdModeleEval, $modification);
+
+                    header("Location:?action=Grille&code=" . errorCode::sucess->value);
+                    exit;
+                }
+
+                $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
+
+                $r = $this->m_defenseModel->GetModelInUse($type);
+                $modification = $r["ModelInUse"] <= 0 ? 1 : 0;
+                if($modification == 1)
+                {
+                    $existence  = $this->m_defenseModel->GetOneModelExist($type);
+                    //Si la modification est activé, alors que le model n'existe pas encore, on met la modif a 0 car on doit l'ajouter.
+                    //La modification est mise a vrai quand model n'est pas en utilisation, mais quand il n'existe pas il n'est pas en utilisation aussi !
+                    $modification = $existence["existence"] <= 0 ? 0 : 1;
+                }
+                if(!$type)
+                {
+                    echo "";
+                    exit;
+                }
+                
+                if(!isset($_SESSION["GrilleData"]) || (isset($_SESSION["GrilleData"]) && $_SESSION["typeGrille"] != $type))
+                {
+                    error_log("fetch from db");
+                    $Grille = $this->m_defenseModel->GetLastModele($type);
+                    $IdModele = count($Grille) == 0 ? -1 : $Grille[0]["IdModeleEval"];
+                    $_SESSION["IdModele"] = $IdModele;
+                    $GrilleData = $this->ParseGrille($Grille);
+                    $_SESSION["AncienGrilleData"] = $GrilleData;
+                }
+                else
+                {
+                    error_log("caching");
+                    $GrilleData = $_SESSION["GrilleData"];
+                }
+
+                if(!isset($_SESSION["AncienGrilleData"]))
+                {
+                    $_SESSION["AncienGrilleData"] = $GrilleData;
+                }
+
+                $_SESSION["GrilleData"] = $GrilleData;
+                $_SESSION["typeGrille"] = $type;
+
+                $errorCode = errorCode::from($_GET["errorCode"] ?? 0) ?? errorCode::NoError;
+                include __DIR__ . "/../VIEWS/admin/gestiongrille/ajout.php" ;
+            }
+            else
+                echo "";
+        }
 
 
         public function filter()

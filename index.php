@@ -12,6 +12,13 @@
     require_once "./Utils/admin.php";
     require_once "./Utils/Status.php";
     require_once "./CONTROLLERS/ControllerDefenseScheduling.php";
+    require_once "./CONTROLLERS/SalleController.php";
+    require_once "./CONTROLLERS/AnalyseController.php";
+    require_once "./CONTROLLERS/NoConnectionController.php";
+
+    $action = $_GET["action"] ?? $_POST["action"] ?? "";
+    if($action == "noConnection")
+        $action = "";
 
     try
     {
@@ -21,22 +28,26 @@
         error_log("havepdo");
         $time = (time() - $start);
         error_log("Get PDO in $time seconds");
+
+        $userController = new CUserController($pdo);
+        $adminController = new CAdminController($pdo);
+        $schedulingController = new CControllerDefense($pdo);
+        $SalleController = new CSalleController($pdo);
+        $AnalyseController = new CAnalyseController($pdo);
     }
     catch(Exception $e)
     {
 
-        error_log($e);
-        exit;
+        $action = "noConnection";
+        error_log("no connection");
     }
 
-    $userController = new CUserController($pdo);
-    $adminController = new CAdminController($pdo);
-    $schedulingController = new CControllerDefense($pdo);
-    
-    $action = $_GET["action"] ?? "";
 
-
-    if(!session_is_valid() && $action != "login")
+    /*
+    $crypt = password_hash("sylvio8.pm@gmail.com51PELAGE MAXIME", PASSWORD_DEFAULT);
+    echo $crypt;
+    exit;*/
+    if(!session_is_valid() && $action != "login" && !($action == "noConnection"))
     {
         header("Location: ?action=login");
         exit;
@@ -51,7 +62,7 @@
         }
     }
 
-    if($action != "grille")
+    if($action != "grille" && $action != "EnregistrerGrille")
     {
         unset(
             $_SESSION["action"],
@@ -60,12 +71,47 @@
             $_SESSION["IdEtudiant"]
         );
     }
+
+    if(!($action == "Grille" || $action == "ChangeGrille"))
+    {
+        unset($_SESSION["GrilleData"]);
+        unset($_SESSION["AncienGrilleData"]);
+        unset($_SESSION["typeGrille"]);
+    }
         
+
     switch($action)
     {
+
+        /**GESTION GRILLE */
+        case "Grille":
+            $adminController->Grille();
+            break;
+
+        case "ChangeGrille":
+            $adminController->ChangeGrille();
+            break; 
+
+        /**************** */
+        
+        /**SALLE*/
+
+        case 'Salles':
+            $SalleController->list();
+            break;
+        case 'AjouterSalle':
+            $SalleController->add();
+            break;
+        case 'SupprimerSalle':
+            $SalleController->delete($_GET['id']);
+
+        /*********/
+
         case "Soutenances":
             $adminController->Soutenances();
             break;
+
+        /**Login/Logout */
 
         case "login":
             $userController->login();
@@ -76,31 +122,21 @@
             session_destroy();
             header("Location: ?action=login");
             break;
+
+        /*************** */
             
         case "Switch":
             $adminController->Switch();
             break;
 
+        /*Gestion étudiant/professeur*/
 
-        /*Ajout/Supression prof; Ajout/Supression Etudiant*/
         case "RetirerProf":
             $adminController->RetirerProf();
             break;
 
         case "AjouterProf":
             $adminController->AjouterProf();
-            break;
-
-        case "SoutenanceEtudiant":
-            $userController->soutenanceEleve();
-            break;
-
-        case "grille":
-            $userController->grille();
-            break;
-
-        case "fakepost":
-            $userController->fakepost();
             break;
 
         case "RetirerEtu":
@@ -111,7 +147,18 @@
             $adminController->AjouterEtu();
             break;
 
-    // Panification soutenances
+        /******************************/
+
+        case "SoutenanceEtudiant":
+            $userController->soutenanceEleve();
+            break;
+
+        case "fakepost":
+            $userController->fakepost();
+            break;
+
+        /**Panification soutenances*/ 
+
         case "PlanifierSoutenances":
             $schedulingController->schedulingDefense();
             break;
@@ -127,18 +174,60 @@
         case "SupprimerSoutenance":
             $schedulingController->deletePlannedDefense();
             break;
-//////////////////////////////////
+
+        /************************* */
 
         case "filterGrille":
             $adminController->filter();
             break;
             
         case "parametre":
-            $userController->param();
+            if(canAccessAdmin() && !($_SERVER["REQUEST_METHOD"] === "POST") || (canAccessAdmin() && isset($_POST["remonte"])))
+                $adminController->param();
+            else
+                $userController->param();
+            break;
+
+        case "grille":
+            $userController->afficherGrilles();
             break;
             
+        case "Analyse":
+            $AnalyseController->index();
+            break;
 
-        default :
+        case "EnregistrerGrille":
+            $userController->saveGrille();
+            break;
+            
+        case "noConnection":
+            CNoConnectionController::noConnection();
+            break;
+
+        case "lien":
+            $userController->grilleElevePublic();
+            break;
+
+
+        /*Diffusion*/
+    
+        case "Diffusion":
+            $adminController->diffusion();
+            break;
+        /***********/
+
+        case "sendmail":
+            $adminController->sendmail();
+            break;
+        case "getCSV":
+            $adminController->exporterGrille();
+            break;
+
+        case "DebloqueGrille":
+            $adminController->debloqueGrille();
+            break;
+        default:
+            
             if($_SESSION["mode"] == "Admin")
                 $adminController->AdminIndex();
             else

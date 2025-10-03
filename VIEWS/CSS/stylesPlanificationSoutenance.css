@@ -1,0 +1,107 @@
+
+body,html
+{
+  min-height: 100vh;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    color:#4be852;
+
+    background-color: black;
+    background-image: url("../Images/Fond.webp");
+    background-repeat: no-repeat;
+    background-size: contain;
+    font-family: "arial";
+}
+
+h1
+{
+    text-align: center;
+    margin-bottom: 2em;
+    text-shadow: 0px 0px 5px black;
+}
+main{
+    place-items: center;
+    height: 100%;
+    width: 100%;
+
+    .part{
+        display: flex;
+        width: 95em;
+    }
+    .boutons{
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+
+        a{
+            color: #4be852;
+            padding: 15px;
+            font-size: clamp(1rem,2vw,1.5em) ;
+            border-radius: 20px;
+            border: 2px solid #4be852;
+            background-color: #040d04;
+            margin-bottom: 2em;
+        }
+        a:hover{
+            background-color: #162218;
+            transform: scale(1.05);
+        }
+    }
+    .liste {
+        color: white;
+        background-color: black;
+        height: 24em;
+        width: 30em;
+        margin-left: 14em;
+        margin-right: 6em;
+        border : 1px solid #4be852;
+        overflow-y: scroll;
+
+        & ul{
+            list-style: none;
+
+            & li{
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                color:#4be852;
+                & a{
+                    flex-grow: 2;
+                    text-align: right;
+                    margin-right: 1em;
+                    color:#4be852;
+                    text-decoration: underline;
+                }
+                & a:hover{
+                    color:#3a7a3e;
+                }
+                & p{
+                    flex-grow: 5;
+                }
+            }
+        }
+    }
+}
+ 
+
+
+[class^="field"]
+{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+
+.field-middle {
+    display: grid;
+    grid-template-columns: auto auto;
+    place-items: center;
+    margin-top: 3.5em;
+    margin-bottom: 3.5em;
+  }

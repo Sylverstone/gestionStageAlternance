@@ -22,11 +22,12 @@ button{
     border-radius: 8px;
     border: 2px solid #4be852;
     color: #4be852;
+    transition: .3s;
 }
 
 button:hover{
-  transform: scale(1.02);
-  background-color: #031604;
+  background-color: #4be852;
+  color: black;
 }
 
 button:active{
@@ -167,36 +168,6 @@ tr:hover {
   background-color: #092b0c;
 }
 
-
-
-
-
-/* header */
-header {
-  justify-content: space-between;
-  background: #000000;
-  padding: 20px 20px;
-  color: #4be852;
-  position: sticky;
-  top : 0;
-}
-
-.home-icone {
-  width: 45px;
-  height: auto;
-  align-items: left;
-  margin-left: 10px;
-}
-
-.home-icone:hover {
-  transform: scale(1.5);
-}
-
-.prof-name {
-  float:right;
-  font-weight: bold;
-  font-size: xx-large;
-}
 
 
 

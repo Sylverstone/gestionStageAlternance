@@ -53,9 +53,11 @@ body {
   justify-content: center;
   gap: 15px;
   margin: 30px auto;
+  width: 70vw;
 }
 
 .action-btn {
+  all: unset;
   background-color: #e9ecef;
   border: 2px solid #1e2a38;
   color: #1e2a38;
@@ -73,6 +75,24 @@ body {
   transform: scale(1.03);
   cursor: pointer;
 }
+
+#remonte-form
+{
+  text-align: center;
+  margin-bottom: 3em;
+
+  .action-btn 
+  {
+    background-color: rgb(43, 52, 126) ;
+    color: white;
+  }
+
+  .action-btn:hover
+  {
+    background-color: #196430 ;
+  }
+}
+
 
 /* Lien détails */
 .details-link {
