@@ -84,13 +84,13 @@ table
     background-color: transparent;
     border: none;
     color: #4be852;
-    font-size: large;
+    font-size: 16px;
     outline: none;
   }
   
   input::placeholder {
     color: #2d8c32;
- 
+    text-decoration: none;
   }
   
   /* Bouton centré */
@@ -103,14 +103,14 @@ table
   .form-grid label {
     color: #2d8c32;
     display: flex;
-
+    text-decoration: none;
     align-items: center;
     gap: 0.5rem;
   }
   
   #ajouter {
-
-    font-size: 30px;
+    text-decoration: none;
+    font-size: 26px;
     color: #4be852;
     background-color: #040d04;
     border: 2px solid #4be852;

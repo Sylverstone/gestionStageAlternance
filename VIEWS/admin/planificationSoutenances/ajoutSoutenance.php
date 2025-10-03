@@ -90,6 +90,7 @@
                     </div>
                 
                     <!-- Ligne 2 -->
+
                      <div class="cell">
                         <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="confidentiel"> Confidentiel ?</label>
                     </div>
@@ -98,6 +99,7 @@
                     </div>
                     <div class="cell">
                         <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="alternanceBUT3"> Cocher si alternant</label>
+
                     </div>
                 
                     <div class="cell">

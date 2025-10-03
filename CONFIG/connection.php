@@ -36,5 +36,5 @@ function getPDO() {
 
         return $pdo;
 
-}
 
+}
