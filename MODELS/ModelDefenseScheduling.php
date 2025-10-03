@@ -72,7 +72,7 @@
 
                 // Requête pour récupérer l'id du ModeleEval le plus récent
                 //attention stage à un espace
-                $stmt = $this->m_pdo->prepare("SELECT IdModeleEval FROM modelesgrilleeval where modelesgrilleeval.natureGrille='STAGE' ORDER BY anneeDebut DESC LIMIT 1;");
+                $stmt = $this->m_pdo->prepare("SELECT IdModeleEval FROM modelesgrilleeval where modelesgrilleeval.natureGrille=' STAGE' ORDER BY anneeDebut DESC LIMIT 1;");
                 $stmt->execute();
                 $IdModeleEval = $stmt->fetchColumn();
                 //envoyer une erreur si vide 
@@ -126,7 +126,7 @@
 
                 $dateObj = DateTime::createFromFormat('Y-m-d H:i', $_POST["date"] . ' ' . $_POST["heure"]);
                 $dateS = $dateObj->format('Y-m-d H:i:s');
-                $anneeDebut = $dateObj->format('Y');
+                $anneeDebut = date("Y");
                 
 
                 // Requête pour récupérer l'id du ModeleEval le plus récent
@@ -150,16 +150,22 @@
         }
 
 //suppression d'une soutenance de stage
-        public function removeStageDefense() {
-            //récupération infos soutenance
-            if (!empty($_POST['IdEvalStage']))
-            {
-                $data = htmlspecialchars($_POST["IdEvalStage"]);
-                //préparation requête
-                $stmt = $this->m_pdo->prepare("DELETE FROM evalstage WHERE 'evalstage'.'IdEvalStage' = ?");
-                //exécution de la requête
-                $stmt->execute([$data]);
-            }
+        public function removeStageDefense($idEtu) 
+        {
+            //il  faut que je supprime l'entreprise, supprimer l'annee stage et ensuite suprimer evalstage
+            $stmt = $this->m_pdo->prepare("SELECT anneestage.IdEntreprise as IdEntreprise FROM anneestage where anneestage.anneeDebut = ? AND IdEtudiant = ?");
+            $stmt->execute([date("Y"),$idEtu]);
+
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            $stmt =$this->m_pdo->prepare("DELETE FROM anneestage WHERE anneestage.anneeDebut = ? AND anneestage.IdEtudiant = ?");
+            $stmt->execute([date("Y"),$idEtu]);
+
+            $stmt=$this->m_pdo->prepare("DELETE FROM entreprises WHERE entreprises.IdEntreprise = ?");
+            $stmt->execute([$row['IdEntreprise']]);
+
+            $stmt =$this->m_pdo->prepare("DELETE FROM evalstage WHERE evalstage.IdEtudiant = ? and evalstage.anneeDebut = ?");
+            $stmt->execute([$idEtu,date("Y")]);
 
         }
 
@@ -179,28 +185,103 @@
 
         //modifier des soutenances de stage
         public function modifyStageDefense() {
-            //récupération infos soutenance
-            if (!empty($_POST['IdEvalStage']) && !empty($_POST['presenceMaitreStageApp']) && !empty($_POST['confidentiel']) && !empty($_POST['date_h']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignantTuteur"]) && !empty($_POST["prenomEnseignantTuteur"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
-            {
-                if (htmlspecialchars($_POST['nomSecondEnseignant'])!=NULL && htmlspecialchars($_POST['prenomSecondEnseignant'])!=NULL)
-                    $IdSecondEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomSecondEnseignant']), htmlspecialchars($_POST['prenomSecondEnseignant']));
-                else
-                    $IdSecondEnseignant = NULL;
-                $IdEtudiant = $this->getStudentByName(htmlspecialchars($_POST['nomEtudiant']), htmlspecialchars($_POST['prenomEtudiant']));
-                $IdEnseignantTuteur = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignantTuteur']), htmlspecialchars($_POST['prenomEnseignantTuteur']));
-
-                $data = ["presenceMaitreStageApp" => htmlspecialchars($_POST["presenceMaitreStageApp"]), "confidentiel" => htmlspecialchars($_POST["confidentiel"]),
-                        "date_h" => htmlspecialchars($_POST["date_h"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
-                        "IdEnseignantTuteur" => $IdEnseignantTuteur, "IdSecondEnseignant" => $IdSecondEnseignant, 'IdEtudiant' => $IdEtudiant, 'IdEvalStage'=>htmlspecialchars($_POST["IdEvalStage"])];
-           
-                //préparation requête
-                $stmt = $this->m_pdo->prepare("UPDATE evalstage SET 'presenceMaitreStageApp'=:presenceMaitreStageApp, 'confidentiel'=:confidentiel, 'date_h'=:date_h, 'IdSalle'=:IdSalle, 'IdEnseignantTuteur'=:IdEnseignantTuteur, 'IdSecondEnseignant'= :IdSecondEnseignant, 'IdEtudiant'= :IdEtudiant WHERE 'IdEvalStage' = :IdEvalStage");
-                //exécution de la requête
-                $stmt->execute($data);
-
-            }
+    if (!empty($_POST['date']) && !empty($_POST['heure'])
+        && !empty($_POST["IdSalle"]) && !empty($_POST["EnseignantTuteur"])     
+        && !empty($_POST["SecondEnseignant"]) && !empty($_POST["nomMaitreStageApp"])
+        && !empty($_POST["nomEntreprise"]) && !empty($_POST["villeE"])
+        && !empty($_POST["codePostal"]) && !empty($_POST["Sujet"])) 
+    {
+        $IdEtudiant = $_POST['IdEtudiant'];
+        $IdEnseignantTuteur = $this->getTeacherByName(htmlspecialchars($_POST['EnseignantTuteur']));
+        $IdSecondEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['SecondEnseignant']));
         
+        // format date + heure
+        $dateObj = DateTime::createFromFormat('Y-m-d H:i:s', $_POST["date"] . ' ' . $_POST["heure"]); 
+        if (!$dateObj) {
+            throw new Exception("Erreur de format de date/heure");
         }
+        $date_h = $dateObj->format('Y-m-d H:i');
+        $anneeDebut = date("Y");
+
+        // nettoyage variables
+        $sujet = htmlspecialchars($_POST['Sujet']);
+        $nomMaitreStage = htmlspecialchars($_POST['nomMaitreStageApp']);
+        $nomEntreprise = htmlspecialchars($_POST['nomEntreprise']);
+        $villeE = htmlspecialchars($_POST['villeE']);
+        $codePostal = htmlspecialchars($_POST['codePostal']);
+        $IdEntreprise = $_POST["IdEntreprise"];
+
+        // checkboxes -> booléens
+        $presenceMaitreStage = isset($_POST["maitreStage"]) ? 1 : 0;
+        $confidentiel        = isset($_POST["confidentiel"]) ? 1 : 0;
+        $alternance          = isset($_POST["alternanceBUT3"]) ? 1 : 0;  
+
+        // ------------------------
+        // 1) Update evalstage
+        // ------------------------
+        $dataEval = [
+            "presenceMaitreStageApp" => $presenceMaitreStage,
+            "confidentiel"           => $confidentiel,
+            "date_h"                 => $date_h,
+            "IdSalle"                => htmlspecialchars($_POST["IdSalle"]),
+            "IdEnseignantTuteur"     => $IdEnseignantTuteur,
+            "IdSecondEnseignant"     => $IdSecondEnseignant,
+            "IdEvalStage"            => $_POST['IdEval']
+        ];
+
+        $stmt1 = $this->m_pdo->prepare("
+            UPDATE evalstage 
+            SET presenceMaitreStageApp = :presenceMaitreStageApp,
+                confidentiel = :confidentiel,
+                date_h = :date_h,
+                IdEnseignantTuteur = :IdEnseignantTuteur,
+                IdSecondEnseignant = :IdSecondEnseignant,
+                IdSalle = :IdSalle
+            WHERE IdEvalStage = :IdEvalStage
+        ");
+        $stmt1->execute($dataEval);
+
+        // ------------------------
+        // 2) Update anneestage
+        // ------------------------
+        $dataAnnee = [
+            "Alternance"     => $alternance,
+            "NomMaitreStage" => $nomMaitreStage,
+            "Sujet"          => $sujet,
+            "AnneeDebut"     => $anneeDebut,
+            "IdEtudiant"     => $IdEtudiant
+        ];
+
+        $stmt2 = $this->m_pdo->prepare("
+            UPDATE anneestage 
+            SET alternanceBUT3 = :Alternance,
+                nomMaitreStageApp = :NomMaitreStage,
+                sujet = :Sujet
+            WHERE anneeDebut = :AnneeDebut 
+              AND IdEtudiant = :IdEtudiant
+        ");
+        $stmt2->execute($dataAnnee);
+
+        // ------------------------
+        // 3) Update entreprises
+        // ------------------------
+        $dataEntreprise = [
+            "NomEntreprise" => $nomEntreprise,
+            "VilleE"        => $villeE,
+            "CodePostal"    => $codePostal,
+            "IdEntreprise"  => $IdEntreprise
+        ];
+
+        $stmt3 = $this->m_pdo->prepare("
+            UPDATE entreprises 
+            SET nom = :NomEntreprise,
+                villeE = :VilleE,
+                codePostal = :CodePostal
+            WHERE IdEntreprise = :IdEntreprise
+        ");
+        $stmt3->execute($dataEntreprise);
+    }
+}
 
 //modifier des soutenances d'anglais
         public function modifyEnglishDefense() {
@@ -364,7 +445,8 @@
                                               entreprises.nom as EntrepriseNom,entreprises.villeE as EntrepriseVille,entreprises.codePostal as EntrepriseCode,
                                               second.IdEnseignant as EnseignantSecond,
                                               tuteur.IdEnseignant as EnseignantTuteur,
-                                              anneestage.alternanceBUT3 as Alternance
+                                              anneestage.alternanceBUT3 as Alternance,
+                                              entreprises.IdEntreprise as IdEntreprise
                                      from evalstage
                                      inner join etudiantsbut2ou3 on etudiantsbut2ou3.IdEtudiant = evalstage.IdEtudiant
                                      inner join anneestage on anneestage.IdEtudiant = evalstage.IdEtudiant

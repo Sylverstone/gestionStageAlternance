@@ -86,18 +86,21 @@
             }            
         }
 
-        public function deletePlannedDefense() {
-            if ($_SERVER["REQUEST_METHOD"] == "POST")
+        public function deletePlannedDefense() 
+        {
+            if ($_SERVER["REQUEST_METHOD"] == "GET")
             {
-                if (!empty($_POST["defenseType"])) {
-                    $defenseType = htmlspecialchars($_POST["defenseType"]);
-                    if ($defenseType == "stage") {
-                        $this->m_model->removeStageDefense();
+               
+                if (!empty($_GET["defenseType"])) {
+                    
+                    $defenseType = $_GET["defenseType"];
+                    if ($defenseType == "AllStage") {
+                        $this->m_model->removeStageDefense($_GET['idEtu']);
                     } else {
                         $this->m_model->removeEnglishDefense();
                     }
 
-                    header("Location: ?action=SupprimerSoutenance");
+                    header("Location:?action=PlanifierSoutenances&defenseType=$defenseType");
                     exit;
                 }
                 header("Location:/");
@@ -112,13 +115,13 @@
             {
                 if (!empty($_POST["defenseType"])) {
                     $defenseType = htmlspecialchars($_POST["defenseType"]);
-                    if ($defenseType == "stage") {
+                    if ($defenseType == "Stage") {
                         $this->m_model->modifyStageDefense();
                     } else {
                         $this->m_model->modifyEnglishDefense();
                     }
 
-                    header("Location:?action=ModifierSoutenance");
+                    header("Location:?action=PlanifierSoutenances&defenseType=$defenseType");
                     exit;
                 }
                 header("Location:/");
@@ -129,7 +132,7 @@
                 $salle_p = $this->m_model->GetAllSalles();
                 $professeur = $this->m_model->GetAllProfesseurs();
 
-                if($_GET["defenseType"]=="AllStage")
+                if($_GET["defenseType"] =="AllStage")
                 {
                     $temp = $this->m_model-> GetAllSoutenanceStage(1);
                     $result = $temp['soutenances'];

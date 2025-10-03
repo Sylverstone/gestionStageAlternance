@@ -35,15 +35,15 @@
                     <li>
                         <p class="etudiants"><?= strtoupper(htmlspecialchars($student['nom'])), " ", htmlspecialchars($student['prenom']) ?></p>
                         <?php if ($defenseType == "Stage"): ?>
-                                <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">Ajouter une soutenance de stage</a>
+                                <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?= $defenseType?>">Ajouter une soutenance de stage</a>
                         <?php elseif ($defenseType == "Anglais"): ?>
-                                <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">Ajouter une soutenance d'anglais</a>
+                                <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?= $defenseType?>">Ajouter une soutenance d'anglais</a>
                         <?php elseif ($defenseType == "AllStage"): ?>
-                                <a class="btnAjoutSoutenance" href="?action=ModifierSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">Modifier la soutenance de stage</a>
-                                <a class="btnAjoutSoutenance" href="?action=SupprimerSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">Supprimer la soutenance de stage</a>
+                                <a class="btnAjoutSoutenance" href="?action=ModifierSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?= $defenseType?>">Modifier la soutenance de stage</a>
+                                <a class="btnAjoutSoutenance" href="?action=SupprimerSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?= $defenseType?>" onclick="return confirm('Voulez-vous vraiment retirer cette soutenance ?');">Supprimer la soutenance de stage</a>
                         <?php else :?>
-                                 <a class="btnAjoutSoutenance" href="?action=ModifierSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">Modifier la soutenance d'anglais</a>
-                                 <a class="btnAjoutSoutenance" href="?action=SupprimerSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">Supprimer la soutenance d'anglais</a>
+                                 <a class="btnAjoutSoutenance" href="?action=ModifierSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?= $defenseType?>">Modifier la soutenance d'anglais</a>
+                                 <a class="btnAjoutSoutenance" href="?action=SupprimerSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?= $defenseType?>" onclick="return confirm('Voulez-vous vraiment retirer cette soutenance ?');">Supprimer la soutenance d'anglais</a>
                         <?php endif; ?>
                     </li>
                 <?php endforeach; ?>

@@ -70,12 +70,12 @@
                 <div class="row">
                     <!-- Date -->
                     <div class="cell">
-                        <input type="date" name="date" value=<?= $info['date'] ?>>
+                        <input type="date" name="date" value= "<?= $info['date'] ?>">
                     </div>
                 
                     <!-- Heure -->
                     <div class="cell">
-                    <label> Heure de début <input type="time" value=<?=$info["heure"] ?> name="heure"></label>
+                    <label> Heure de début <input type="time" value= "<?= $info["heure"] ?>" name="heure"></label>
                     </div>
                 
                     <!-- Salle -->
@@ -91,38 +91,41 @@
                 
                     <!-- Ligne 2 -->
                      <div class="cell">
-                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="confidentiel" <?= ($info["Confidentiel"]) ? 'checked' : '' ?>> Confidentiel ?</label>
+                        <label><input type="checkbox" value= 1  name="confidentiel" <?= ($info["Confidentiel"]) ? 'checked' : '' ?>> Confidentiel ?</label>
                     </div>
                     <div class="cell">
-                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="maitreStage" <?= ($info["PresenceMaitre"]) ? 'checked' : '' ?>> Presence du maitre de stage ?</label>
+                        <label><input type="checkbox" value= 1   name="maitreStage" <?= ($info["PresenceMaitre"]) ? 'checked' : '' ?>> Presence du maitre de stage ?</label>
                     </div>
                     <div class="cell">
-                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="alternanceBUT3" <?= ($info["Alternance"]) ? 'checked' : '' ?>> Cocher si alternant</label>
+                        <label><input type="checkbox" value= 1  name="alternanceBUT3" <?= ($info["Alternance"]) ? 'checked' : '' ?>> Cocher si alternant</label>
                     </div>
                 
                     <div class="cell">
-                        <input type="text" placeholder= <?=$info['Sujet']?> name="Sujet">
+                        <input type="text" value= <?=$info['Sujet']?> name="Sujet">
                     </div>
                 </div>
                 <div class="row">
                     <div class="cell">
-                        <input type="text" placeholder= <?=$info['MaitreStage']?> name="nomMaitreStageApp">
+                        <input type="text"   name="nomMaitreStageApp" value= <?= ($info['Sujet']) ?>>
                     </div>
                     <div class="cell">
-                        <input type="text" placeholder= <?=$info['EntrepriseNom']?> name="nomEntreprise">
+                        <input type="text" value= <?=$info['EntrepriseNom']?> name="nomEntreprise">
                     </div>
                     <div class="cell">
-                        <input type="text" placeholder= <?=$info['EntrepriseVille']?> name="villeE">
+                        <input type="text" value= <?=$info['EntrepriseVille']?> name="villeE">
                     </div>
                     <div class="cell">
-                        <input type="number" placeholder="Code postal" name="codePostal">
+                        <input type="number" value= <?= $info['EntrepriseCode'] ?> name="codePostal">
                     </div>
                 </div>
               
                 <input type="hidden" value="Stage" name="defenseType">
                 <input type="hidden" name="IdEtudiant" value="<?= htmlspecialchars($_GET['idEtu'] ?? '') ?>">
+                <input type="hidden" name ="IdEval" value= <?= $info["IdStage"]?>>
+                <input type="hidden" name ="IdEntreprise" value= <?= $info["IdEntreprise"] ?>>
+
                 <div id="button">
-                  <button type="submit" id="ajouter">Ajouter</button>
+                  <button type="submit" id="ajouter">Modifier</button>
                 </div>
               </form>
              
