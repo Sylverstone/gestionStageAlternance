@@ -16,13 +16,6 @@
     </header>
     <main>
         <section>
-        
-	<div class="boutons">
-            <a href="?action=PlanifierSoutenances&defenseType=Stage">Affichez les élèves sans Stage</a>
-            <a href="?action=PlanifierSoutenances&defenseType=Anglais">Affichez les élèves sans Anglais</a>
-            <a href="?action=PlanifierSoutenances&defenseType=AllStage">Modifier ou supprimer un stage</a>
-            <a href="?action=PlanifierSoutenances&defenseType=AllAnglais">Modifier ou supprimer une soutenance d'anglais</a>
-	</div>
              <?php if($defenseType == "Stage")
                         echo "<h1>Soutenance de Stage</h1>";
                    elseif ($defenseType=="Anglais") 
@@ -31,26 +24,35 @@
                         echo "<h1>Tout les élèves</h1>";
                    ?>
            
-            
-            <div class="liste">
-            <ul>
-                <?php foreach ($students as $student): ?>
-                    <li>
-                        <p class="etudiants"><?= strtoupper(htmlspecialchars($student['nom'])), " ", htmlspecialchars($student['prenom']) ?></p>
-                        <?php if ($defenseType == "Stage"): ?>
-                                <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">Ajouter une soutenance de stage</a>
-                        <?php elseif ($defenseType == "Anglais"): ?>
-                                <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">Ajouter une soutenance d'anglais</a>
-                        <?php elseif ($defenseType == "AllStage"): ?>
-                                <a class="btnAjoutSoutenance" href="?action=ModifierSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">modifier la soutenance de stage</a>
-                                <a class="btnAjoutSoutenance" href="?action=SupprimerSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">supprimer la soutenance de stage</a>
-                        <?php else :?>
-                                 <a class="btnAjoutSoutenance" href="?action=ModifierSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">modifier la soutenance d'Anglais</a>
-                                 <a class="btnAjoutSoutenance" href="?action=SupprimerSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">supprimer la soutenance d'Anglais</a>
-                        <?php endif; ?>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
+            <div class="part">
+                <div class="liste">
+                <ul>
+                    <?php foreach ($students as $student): ?>
+                        <li>
+                            <p class="etudiants"><?= strtoupper(htmlspecialchars($student['nom'])), " ", htmlspecialchars($student['prenom']) ?></p>
+                            <?php if ($defenseType == "Stage"): ?>
+                                    <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">Ajouter une soutenance de stage</a>
+                            <?php elseif ($defenseType == "Anglais"): ?>
+                                    <a class="btnAjoutSoutenance" href="?action=AjouterSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">Ajouter une soutenance d'anglais</a>
+                            <?php elseif ($defenseType == "AllStage"): ?>
+                                    <a class="btnAjoutSoutenance" href="?action=ModifierSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">modifier la soutenance de stage</a>
+                                    <a class="btnAjoutSoutenance" href="?action=SupprimerSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">supprimer la soutenance de stage</a>
+                            <?php else :?>
+                                    <a class="btnAjoutSoutenance" href="?action=ModifierSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">modifier la soutenance d'Anglais</a>
+                                    <a class="btnAjoutSoutenance" href="?action=SupprimerSoutenance&idEtu=<?= urlencode($student['IdEtudiant']) ?>&defenseType=<?=$defenseType?>">supprimer la soutenance d'Anglais</a>
+                            <?php endif; ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+                </div>
+
+
+                <div class="boutons">
+                    <a href="?action=PlanifierSoutenances&defenseType=Stage">Affichez les élèves sans Stage</a>
+                    <a href="?action=PlanifierSoutenances&defenseType=Anglais">Affichez les élèves sans Anglais</a>
+                    <a href="?action=PlanifierSoutenances&defenseType=AllStage">Modifier ou supprimer un stage</a>
+                    <a href="?action=PlanifierSoutenances&defenseType=AllAnglais">Modifier ou supprimer une soutenance d'anglais</a>
+                </div>
             </div>
         </section>
         

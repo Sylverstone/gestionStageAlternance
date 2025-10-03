@@ -8,6 +8,7 @@ body{
     display: flex;
     flex-direction: column;
     margin: 0;
+    color:#4be852;
 
     background-color: black;
     background-image: url("../Images/Fond.webp");
@@ -17,14 +18,16 @@ body{
 
 
 main{
-    
     place-items: center;
-    height: 400px;
+    height: 100%;
     width: 100%;
 
+    .part{
+        display: flex;
+        width: 95em;
+    }
     .boutons{
         height: 100%;
-        margin-top: 15%;
         display: flex;
         flex-direction: column;
 
@@ -35,12 +38,45 @@ main{
             border-radius: 20px;
             border: 2px solid #4be852;
             background-color: #040d04;
-            margin-top: 2em;
+            margin-bottom: 2em;
         }
+        a:hover{
+            background-color: #162218;
+            transform: scale(1.05);
+        }
+    }
+    .liste {
+        color: white;
+        background-color: black;
+        height: 24em;
+        width: 30em;
+        margin-left: 14em;
+        margin-right: 6em;
+        border : 1px solid #4be852;
+        overflow-y: scroll;
 
-        & a:first-of-type
-        {
-            margin-top: none !important;
+        & ul{
+            list-style: none;
+
+            & li{
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                color:#4be852;
+                & a{
+                    flex-grow: 2;
+                    text-align: right;
+                    margin-right: 1em;
+                    color:#4be852;
+                    text-decoration: underline;
+                }
+                & a:hover{
+                    color:#3a7a3e;
+                }
+                & p{
+                    flex-grow: 5;
+                }
+            }
         }
     }
 }
