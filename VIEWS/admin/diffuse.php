@@ -74,11 +74,6 @@
     <script>
         function diffuse(e,id)
         {
-            const submitter = e.submitter;
-            if(!(submitter instanceof HTMLButtonElement))
-                return;
-
-            submitter.setAttribute("disabled","true");
             window.location.href="?action=sendmail&IdEtudiant=" + id;
         }
 
