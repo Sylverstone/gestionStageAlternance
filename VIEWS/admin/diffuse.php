@@ -15,40 +15,6 @@
         <main>
             <section id="top-soutenances">
                 <aside>
-                    <h2>Les grilles a diffuser</h2>
-                    <table id="soutenance-to-diffuse">
-                        <thead>
-                            <tr>
-                                <th>
-                                    Candidat
-                                </th>
-                                <th>
-                                    Tuteur
-                                </th>
-                                <th>
-                                    Second
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach($EvalWhoCanBeDiffuse as $key => &$value) :?>
-                                <tr>
-                                    <td><?=$value["candidat"]?></td>
-                                    <td><?=$value["Tuteur"]?></td>
-                                    <td><?=$value["Second"]?></td>
-                                    <td><button class="action-btn">Diffuser</button></td>
-                                </tr>
-                                
-                            <?php endforeach ; ?>
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <td><button class="action-btn">Diffuser tout</button></td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </aside>
-                <aside>
                     <h2>Les grilles en retard</h2>
                     <table id="soutenance-late">
                         <thead>
@@ -66,14 +32,14 @@
                                     <td><?=$value["Tuteur"]?></td>
                                     <td><?=$value["Second"]?></td>
                                     <td><?=$value["date"]?></td>
-                                </tr>
-                                
+                                </tr>                                
                             <?php endforeach ; ?>
                         </tbody>
                     </table>
                 </aside>
             </section>
             <section id="bottom-soutenances">
+                <h2>Les grilles remontées</h2>
                 <table id="soutenance-finish">
                     <thead>
                             <tr>
@@ -96,9 +62,9 @@
                             <td>
                                 <button class="action-btn" onclick="unblock(<?=$value['IdEtudiant']?>)">Débloquer</button>
                                 <button class="action-btn" onclick="dowload_csv(<?=$value['IdEtudiant']?>)">Télécharger</button>
+                                <button class="action-btn" onclick="diffuse(event,<?=$value['IdEtudiant']?>)">Diffuser</button>
                             </td>
-                        </tr>
-                        
+                        </tr>                        
                     <?php endforeach ; ?>
                 </table>
             </section>
@@ -106,6 +72,16 @@
 
     </body>
     <script>
+        function diffuse(e,id)
+        {
+            const submitter = e.submitter;
+            if(!(submitter instanceof HTMLButtonElement))
+                return;
+
+            submitter.setAttribute("disabled","true");
+            window.location.href="?action=sendmail&IdEtudiant=" + id;
+        }
+
         async function dowload_csv(id)
         {
             window.location.href="?action=getCSV&IdEtudiant=" + id;

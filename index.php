@@ -216,6 +216,9 @@
             break;
         /***********/
 
+        case "sendmail":
+            $adminController->sendmail();
+            break;
         case "getCSV":
             $adminController->exporterGrille();
             break;

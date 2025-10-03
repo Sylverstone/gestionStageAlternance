@@ -17,6 +17,12 @@
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
+        public function diffuseNote(int $id)
+        {
+            $stmt = $this->m_pdo->prepare("CALL DiffuseNote(?)");
+            $stmt->execute([$id]);
+        }
+        
         public function getSectionNoteMax($Grille,$id)
         {
             $note =0;

@@ -28,6 +28,19 @@
             return $stmt->fetchColumn();           
         }
 
+        public function GetNameByID(string $id)
+        {
+            $stmt = $this->m_pdo->prepare("SELECT e.nom FROM etudiantsbut2ou3 e WHERE e.IdEtudiant = ?");
+            $stmt->execute([$id]);
+            return $stmt->fetchColumn();           
+        }
+
+        public function GetMailByID(string $id)
+        {
+            $stmt = $this->m_pdo->prepare("SELECT e.mail FROM etudiantsbut2ou3 e WHERE e.IdEtudiant = ?");
+            $stmt->execute([$id]);
+            return $stmt->fetchColumn();           
+        }
         public function GetIDByMail(string $mail)
         {
             $stmt = $this->m_pdo->prepare("SELECT e.IdEtudiant FROM etudiantsbut2ou3 e WHERE e.mail = ?");

@@ -1,5 +1,5 @@
 <?php
-
+    use PHPMailer\PHPMailer\PHPMailer;
     require_once "./MODELS/EnseignantModel.php";
     require_once "./MODELS/EtudiantModel.php";
     require_once __DIR__ . "/../SCRIPTS/PHP/start_session.php";
@@ -30,6 +30,7 @@
             array_push($this->m_templateNewSection["Nouvelle section"], $this->m_templateNewCritere);
         }
 
+
         public function AdminIndex()
         {
             if(canAccessAdmin())
@@ -45,6 +46,64 @@
             $EvalWhoCanBeDiffuse = $this->m_modelGrille->GetEvalsWhoCanBeDiffuse();
 
             include __DIR__ . "/../VIEWS/admin/diffuse.php";
+
+        }
+
+        public function sendmail()
+        {
+            if(!isset($_GET["IdEtudiant"]))
+            {
+                header("Location:/");
+                exit;
+            }
+            $Id = $_GET["IdEtudiant"];
+            $this->m_modelGrille->diffuseNote($Id);
+            $nom = $this->m_etuModel->GetNameByID($Id);
+            $mailEtu = $this->m_etuModel->GetMailByID($Id);
+            $etudiant = $this->m_etuModel->GetEtudiantByID($Id);
+            $hash = password_hash($mailEtu . $Id . $nom, PASSWORD_DEFAULT);
+            $json = file_get_contents(__DIR__ . "/../config.json");
+
+            require __DIR__ . "/../vendor/autoload.php";
+            $jsonData = json_decode($json,true);
+            
+            try
+            {
+                $Email = $mailEtu;
+                $Objet = "Relevé de notes - $nom";
+                $Message = "Bonjour $etudiant,\nVeuillez *trouver ci-dessous votre relevé de notes* :\nhttp://localhost:8080/?action=lien&q=$hash&l=$mailEtu\nCe document récapitule vos résultats. Vous pourrez le consulter et le conserver pour vos dossiers personnels.\n\nCordialement,\nL’équipe pédagogique :)";
+
+                $mail = new PHPMailer(true);
+
+                $mail->isSMTP();
+                $mail->SMTPAuth = true;
+
+                $mail->Host = "smtp.gmail.com";
+                $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+                $mail->Port = 587; 
+
+
+                $mail->Username = $jsonData["USER"];
+                $mail->Password = $jsonData["MDP"];
+
+                $mail->setFrom($jsonData["USER"], "B2 bizz");
+                $mail->addAddress("$mailEtu","$etudiant");
+
+                $mail->Subject = $Objet;
+                $mail->Body = $Message;
+
+                $mail->CharSet="UTF-8";
+                $mail->Encoding="base64";
+                $mail->send();
+
+
+                header("Location: /");
+            }
+            catch(Exception $e)
+            {
+                echo $e;
+                echo "Une erreur à eu lieu";
+            }
 
         }
 

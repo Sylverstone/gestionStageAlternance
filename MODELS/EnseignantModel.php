@@ -24,6 +24,8 @@
             $anneGroup = "";
             $pcvGroup = "";
             $datetimeGroup = "";
+
+            $search = $post["search"] ?? " ";
             foreach($post as $key => $value)
             {
                 
@@ -120,7 +122,7 @@
             $typeGroup = $this->convert($typeGroup);
             $anneGroup = $this->convert($anneGroup);
 
-            $whereClause .= " {$pcvGroup} AND ($datetimeGroup) AND ($typeGroup) AND ($anneGroup)";
+            $whereClause .= " {$pcvGroup} AND ($datetimeGroup) AND ($typeGroup) AND ($anneGroup) AND (enseignant LIKE '%" . htmlspecialchars($search) . "%' OR candidat LIKE '%" . htmlspecialchars($search) . "%')";
 
             error_log($whereClause);
             $stmt = $this->m_pdo->query("SELECT * FROM tmpGrille $whereClause;");
