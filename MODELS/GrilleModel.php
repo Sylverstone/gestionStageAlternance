@@ -172,7 +172,7 @@
             return true;
         }
 
-        public function isValidee($idSoutenance, $type)
+        public function canModify($idSoutenance, $type)
         {
             switch ($type) {
                 case "ANGLAIS":
@@ -201,7 +201,7 @@
             $stmt->execute([$idSoutenance]);
             $statut = $stmt->fetchColumn();
 
-            if ($statut === 'BLOQUEE' || $statut === 'VALIDEE' || $statut === 'REMONTEE')
+            if ($statut === 'BLOQUEE' || $statut === 'REMONTEE')
                 return true;
             return false;
         }
@@ -292,6 +292,8 @@
                     break;
                 }
 
+            error_log("UPDATE $tableEval SET Statut = 'SAISIE' WHERE $ideval = $idSoutenance");
+
             $stmt = $this->m_pdo->prepare("UPDATE $tableEval SET Statut = 'SAISIE' WHERE $ideval = ?");
             $stmt->execute([$idSoutenance]);
         }
@@ -327,9 +329,9 @@
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
-        public function GetPastSoutanceeRmontee()
+        public function GetEvalWhoCanBeRemonte()
         {
-            $stmt = $this->m_pdo->query("CALL GetPastSoutenanceRemontee()");
+            $stmt = $this->m_pdo->query("CALL GetEvalsWhoCanBeRemonte()");
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
@@ -340,18 +342,19 @@
         }
         
 
-        public function remonteGrille(int $IdEvalStage, int $IdEvalPortfolio, int $IdEvalAnglais)
+        public function remonteGrille(array $IdEvalStage, array $IdEvalPortfolio, array $IdEvalAnglais)
         {
-            $stmt = $this->m_pdo->prepare("UPDATE evalstage SET Statut = 'REMONTEE' WHERE IdEvalStage = ?");
-            $stmt->execute([$IdEvalStage]);
+            $placeholders = implode(', ', array_fill(0, count($IdEvalStage), '?'));
+            $stmt = $this->m_pdo->prepare("UPDATE evalstage SET Statut = 'REMONTEE' WHERE IdEvalStage IN ($placeholders)");
+            $stmt->execute($IdEvalStage);
 
-            $stmt = $this->m_pdo->prepare("UPDATE evalportfolio SET Statut = 'REMONTEE' WHERE IdEvalPortfolio = ?");
-            $stmt->execute([$IdEvalPortfolio]);
+            $stmt = $this->m_pdo->prepare("UPDATE evalportfolio SET Statut = 'REMONTEE' WHERE IdEvalPortfolio IN ($placeholders)");
+            $stmt->execute($IdEvalPortfolio);
 
             if($IdEvalAnglais != -1)
             {
-                $stmt = $this->m_pdo->prepare("UPDATE evalanglais SET Statut = 'REMONTEE' WHERE IdEvalAnglais = ?");
-                $stmt->execute([$IdEvalAnglais]);                
+                $stmt = $this->m_pdo->prepare("UPDATE evalanglais SET Statut = 'REMONTEE' WHERE IdEvalAnglais IN ($placeholders)");
+                $stmt->execute($IdEvalAnglais);                
             }
         }
 
@@ -359,26 +362,31 @@
         {
             switch ($type) {
                 case "ANGLAIS":
+                    $newStatut = "BLOQUEE";
                     $tableCritere = "lescriteresnotesanglais";
                     $ideval = "IdEvalAnglais";
                     $tableEval = "evalanglais"; 
                     break;
                 case "PORTFOLIO":
+                    $newStatut = "BLOQUEE";
                     $tableCritere = "lescriteresnotesportfolio";
                     $ideval = "IdEvalPortfolio";
                     $tableEval = "evalportfolio";
                     break;
                 case "RAPPORT":
+                    $newStatut = "VALIDEE";
                     $tableCritere = "lescriteresnotesrapport";
                     $ideval = "IdEvalRapport";
                     $tableEval = "evalrapport";
                     break;
                 case "SOUTENANCE":
+                    $newStatut = "VALIDEE";
                     $tableCritere = "lescriteresnotessoutenance";
                     $ideval = "IdEvalSoutenance";
                     $tableEval = "evalsoutenance";
                     break;
                 case "STAGE":
+                    $newStatut = "BLOQUEE";
                     $tableCritere = "lescriteresnotesstage";
                     $ideval = "IdEvalStage";
                     $tableEval = "evalstage";
@@ -412,8 +420,9 @@
             }
             elseif ($isValide == 1)
             {
-                $stmt = $this->m_pdo->prepare("UPDATE $tableEval SET note = ?, commentaireJury = ?, Statut = 'VALIDEE' WHERE $ideval = ?");
-                $stmt->execute([$note, $commentaire, $idSoutenance]);
+                error_log("UPDATE $tableEval SET note = $note, commentaireJury = $commentaire, Statut = $newStatut WHERE $ideval = $idSoutenance");
+                $stmt = $this->m_pdo->prepare("UPDATE $tableEval SET note = ?, commentaireJury = ?, Statut = ? WHERE $ideval = ?");
+                $stmt->execute([$note, $commentaire,$newStatut, $idSoutenance]);
             }
             elseif ($isValide == 2)
             {

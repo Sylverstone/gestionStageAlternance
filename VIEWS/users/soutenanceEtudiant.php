@@ -293,16 +293,6 @@
                             <?php endif; ?>
                         <?php endif; ?>
                     </section>
-                    <?php if($canRemonteNote) : ?>
-                        <form method="POST" id="remonte-form">
-                            <input type="hidden" name="remonte" value=""/>
-                            <input type="hidden" name="IdEtudiant" value="<?=htmlspecialchars($IdStudent)?>" />
-                            <input type="hidden" name="IdEvalPortfolio" value="<?=htmlspecialchars($IdEvalPortfolio)?>" />
-                            <input type="hidden" name="IdEvalAnglais" value="<?= $EnglishExist ? htmlspecialchars($IdEvalAnglais) : "-1" ?>" />
-                            <input type="hidden" name="IdEvalStage" value="<?=htmlspecialchars($IdEvalStage)?>"  />
-                            <input type="submit" onclick="return confirm('Vous voulez-vraiment remonter les notes ?')" value="Remonter les notes" class="action-btn" /> 
-                        </form>
-                    <?php endif; ?>
                 <?php else:?>
                     <p class="no-presentation">Aucune soutenance passée...</p>
                 <?php endif;?>
@@ -384,6 +374,13 @@
         </div>
 
         <script>
+            window.addEventListener("pageshow", function(event) {
+                // L'événement est déclenché même quand la page vient du cache
+                if (event.persisted) {
+                    // Si persisted = true => page chargée depuis le cache
+                    window.location.reload();
+                }
+            });
             const popup = document.getElementById("popup");
             const openBtn = document.getElementById("openPopup");
             const closeBtn = document.querySelector(".close-btn");

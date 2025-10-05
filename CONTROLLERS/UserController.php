@@ -148,7 +148,7 @@
             }
 
             $data = $this->m_studentModel->GetGrille((int)$id, $_SESSION["mail"] ?? "mail");
-
+            error_log("fetch");
             $IdStudent = $data["IdEtudiant"];
             $IdEvalPortfolio = $data["IdEvalPortfolio"];
             $IdEvalStage = $data["IdEvalStage"];
@@ -217,7 +217,10 @@
             $hasPastEnglish = $StudentDataEnglish != NULL ? strtotime($StudentDataEnglish->getPresentationDate()) < $CurrentDate : false;
             $hasPast = $hasPastInternship || $hasPastPortfolio || $hasPastEnglish;
 
-            $canRemonteNote = $StageStatus === ENoteStatus::Bloquee && $PortfolioStatus === ENoteStatus::Bloquee && (($EnglishExist && $StatusAnglais === ENoteStatus::Bloquee) || !$EnglishExist);
+            $param = $this->m_teacherModel->GetParametrage();
+
+            $canRemonteNote = $param["remonteManuelle"] && $StageStatus === ENoteStatus::Bloquee && $PortfolioStatus === ENoteStatus::Bloquee && (($EnglishExist && $StatusAnglais === ENoteStatus::Bloquee) || !$EnglishExist);
+            
             include __DIR__ . "/../VIEWS/users/soutenanceEtudiant.php";
         }
 
@@ -344,7 +347,7 @@
                 {
                     //On essaie de connecter l'utilisateur
                     $mail = $_POST["mail"];
-                    $password = $_POST["mdp"];
+                    $password = $_POST["password"];
                     
                     $data = $this->m_model->GetStatusInBDD($mail);
 
@@ -420,6 +423,60 @@
         }
 
 
+        public function reloadGrille()
+        {
+            $eType = ETypePresentation::tryFrom($_SESSION["type"] ?? 0);
+            if(!$eType)
+            {
+                error_log("exit 3");
+                header("Location:/");
+                exit;
+            }
+            $type = ETypePresentationToStr($eType);
+
+            $idEtu = $_SESSION["IdEtudiant"];
+            $idEval = $_SESSION["idType"];
+            $canModif = $_SESSION["modification"];
+
+            switch ($eType)
+            {
+                case ETypePresentation::EvaluationStage:
+                    $Grille = $this->m_gridModel->getModelGrille($type);
+
+                    $notesStage = $this->m_gridModel->getSoutenanceRapportNote($idEval);                    
+                    $noteMaxRapp = $this->m_gridModel->getNoteMaxModel($notesStage["modelEvalRapport"]);
+                    $noteMaxSout = $this->m_gridModel->getNoteMaxModel($notesStage["modelEvalSoutenance"]);
+                    $noteRapp = $notesStage['noteRapport'];
+                    $noteSout = $notesStage['noteSoutenance'];
+                    include __DIR__ . "/../VIEWS/users/pageC.php";
+                    break;
+                    
+                case ETypePresentation::Portfolio:
+                    $Grille = $this->m_gridModel->getModelGrille($type);
+                    include __DIR__ . "/../VIEWS/users/pageC.php";
+                    break;
+
+                case ETypePresentation::RapportInternship:
+                    $Grille = $this->m_gridModel->getModelGrille($type);
+                    include __DIR__ . "/../VIEWS/users/pageC.php";
+                    break;
+
+                case ETypePresentation::DefenseInternship:
+                    // $type = ETypePresentationToStr(ETypePresentation::tryFrom($_GET["type"]));
+                    $Grille = $this->m_gridModel->getModelGrille($type);
+                    include __DIR__ . "/../VIEWS/users/pageC.php";
+                    break;
+                
+                case ETypePresentation::English:
+                    $Grille = $this->m_gridModel->getModelGrille($type);
+                    include __DIR__ . "/../VIEWS/users/pageC.php";
+                    break;
+
+                default:
+                    $this->index();
+            }
+        }
+
         public function afficherGrilles()
         {
             
@@ -467,7 +524,7 @@
                 exit;
             }
             $afficherRemonte = $this->m_gridModel->isRemonteManuelle();
-            if ($this->m_gridModel->isValidee($idEval,$type))
+            if ($this->m_gridModel->canModify($idEval,$type))
                 $canModif = 0;
             $candidat = $this->m_studentModel->GetEtudiantByID($idEtu);
 
@@ -522,9 +579,7 @@
                 $type = $_POST["type"];
                 $note = $_POST["total"];
 
-                if ($_POST['submitAction'] === "debloquer")
-                        $this->m_gridModel->debloquerEval($idEval,$type);
-                elseif ($_POST['submitAction'] === "valider") 
+                if ($_POST['submitAction'] === "valider") 
                 {
                     $this->m_gridModel->saveGrille($notes, $idEval, $idEtu, $type, $note, $commentaire,1);
                 } 
@@ -538,8 +593,8 @@
                 $idEval = $_POST["idEval"];
                 $type = $_POST["type"];
 
-                if ($_POST['submitAction'] === "remonter")
-                $this->m_gridModel->RemonterNotes($idEval,$type);
+                if ($_POST['submitAction'] === "debloquer")
+                    $this->m_gridModel->debloquerEval($idEval,$type);
             }
             
             //header("Location: /index.php?action=pageC&id=4");

@@ -31,13 +31,13 @@
         <p id="titre-form">Centre d'authentification</p>
 
         <!-- On ne met pas d'action comme ça l'action se fait au même endroit, mais en method post, dans le UserController on joue sur ça pour savoir si faut afficher la page login, ou faire le traitement des données -->
-        <form method="POST">
+        <form method="POST" autocomplete="on">
             <did id="mail-field">
                 <input type="text" name="mail" id="mail" placeholder=" " autocomplete="username" value="<?=$mail?>" required>
                 <label for="mail">Identifiant</label>
             </did>
             <div id="password-field">
-                <input type="password" name="mdp" placeholder=" " autocomplete="current-password" id="password">
+                <input type="password" name="password" placeholder=" " autocomplete="current-password" id="password">
                 <label for="password">Mot de passe</label>
                 <aside id="password-icon">
                     <button type="button" role="button" onclick="toggleButton(this)">

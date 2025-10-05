@@ -254,7 +254,7 @@
 
                 // Requête pour récupérer l'id du ModeleEval le plus récent
                 //attention stage à un espace
-                $stmt = $this->m_pdo->prepare("SELECT IdModeleEval FROM modelesgrilleeval where modelesgrilleeval.natureGrille=' STAGE' ORDER BY anneeDebut DESC LIMIT 1;");
+                $stmt = $this->m_pdo->prepare("SELECT IdModeleEval FROM modelesgrilleeval where modelesgrilleeval.natureGrille='STAGE' ORDER BY anneeDebut DESC LIMIT 1;");
                 $stmt->execute();
                 $IdModeleEval = $stmt->fetchColumn();
                 //envoyer une erreur si vide 

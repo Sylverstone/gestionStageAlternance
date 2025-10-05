@@ -108,7 +108,10 @@
         const button = e.submitter;
         console.log(button);
         const formData = new FormData(form);
+        console.table(formData);
+        
         formData.set(button.getAttribute("name"), button.getAttribute("value"));
+        console.log(button.getAttribute("name"));
         const loading = document.querySelector("#loading");
         if(!(loading instanceof HTMLElement))
             return;
@@ -120,7 +123,14 @@
         });
 
         loading.style.display = "none";
-        window.location.href = "?action=SoutenanceEtudiant";
+
+       
+        if(button.getAttribute("value") === "enregistrer")
+            window.location.href = "?action=grille";
+        else
+            window.location.href = "?action=SoutenanceEtudiant";
+        
+        
     })
 
     const inputs = document.querySelectorAll("input[type=number]:not([name=total])");

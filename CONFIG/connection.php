@@ -27,7 +27,7 @@ function getPDO() {
         $pwd = $jsonData["pwd"] ?? "r";
         $host = $jsonData["host"] ?? "host";
 
-        $pdo = new PDO("mysql:host=$host;dbname=railway;charset=utf8mb4", "root", $pwd,
+        $pdo = new PDO("mysql:host=localhost;dbname=railway;charset=utf8mb4", "root", "",
         [
                     PDO::ATTR_PERSISTENT => true,
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION

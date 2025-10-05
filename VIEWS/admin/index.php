@@ -42,9 +42,9 @@
             </div>
             <div class="field-bottom">
 
-            <a href="?action=RetirerEtu">Ajouter/Retirer un étudiant</a>
-            <a href="/index.php?action=RetirerProf">Ajouter/Retirer un enseignant</a>
-            <a href="?action=Salles">Ajouter/Retirer une salle</a>
+            <a href="?action=RetirerEtu">Gestion des étudiants</a>
+            <a href="/index.php?action=RetirerProf">Gestion des enseignants</a>
+            <a href="?action=Salles">Gestion des salles</a>
 
 
             </div>

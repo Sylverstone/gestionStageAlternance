@@ -1,5 +1,7 @@
 <?php
     
+
+
     session_start();
     function session_is_valid()
     {
@@ -42,13 +44,13 @@
         error_log("no connection");
     }
 
-
     /*
     $crypt = password_hash("sylvio8.pm@gmail.com51PELAGE MAXIME", PASSWORD_DEFAULT);
     echo $crypt;
     exit;*/
-    if(!session_is_valid() && $action != "login" && !($action == "noConnection"))
+    if(!session_is_valid() && $action != "login" && $action !== "noConnection" && $action !== "lien" && $action != "getCSV")
     {
+        error_log($action);
         header("Location: ?action=login");
         exit;
     }
@@ -216,16 +218,10 @@
             break;
         /***********/
 
-        case "sendmail":
-            $adminController->sendmail();
-            break;
         case "getCSV":
-            $adminController->exporterGrille();
+            $adminController->downloadGrille();
             break;
 
-        case "DebloqueGrille":
-            $adminController->debloqueGrille();
-            break;
         default:
             
             if($_SESSION["mode"] == "Admin")

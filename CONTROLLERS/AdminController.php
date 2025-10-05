@@ -30,7 +30,6 @@
             array_push($this->m_templateNewSection["Nouvelle section"], $this->m_templateNewCritere);
         }
 
-
         public function AdminIndex()
         {
             if(canAccessAdmin())
@@ -39,39 +38,106 @@
                 header("Location: /");
         }
 
+        private function remonteGrille(array $idsAnglais, array $idsPortfolio, array $idsStage)
+        {
+            $IdEvalAnglais =  $idsAnglais;
+            $IdEvalPortfolio = $idsPortfolio;
+            $IdEvalStage = $idsStage;
+
+            $this->m_modelGrille->remonteGrille($IdEvalStage, $IdEvalPortfolio, $IdEvalAnglais);
+        }
+
+        private function toArray(array | int $arr)
+        {
+            return is_array($arr) ? $arr : [$arr];
+        }
+
         public function diffusion()
         {
-            $PastSoutenanceSaisie = $this->m_modelGrille->GetPastSoutanceSaisie();
-            $PastSoutenanceRemontee = $this->m_modelGrille->GetPastSoutanceeRmontee();
-            $EvalWhoCanBeDiffuse = $this->m_modelGrille->GetEvalsWhoCanBeDiffuse();
+            if($_SERVER["REQUEST_METHOD"] === "POST")
+            {
+                if(!isset($_POST["submitAction"]))
+                {
+                    header("Location:/");
+                    exit;
+                }
 
+                switch($_POST["submitAction"])
+                {
+                    case "Remonter":
+                    case "Remonter tout":
+                        if(!isset($_POST["IdEvalAnglais"]) || !isset($_POST["IdEvalStage"]) || !isset($_POST["IdEvalPortfolio"]))
+                        {
+                            header("Location:/");
+                            exit;
+                        }
+                        $this->remonteGrille($this->toArray($_POST["IdEvalAnglais"]),$this->toArray($_POST["IdEvalPortfolio"]),$this->toArray($_POST["IdEvalStage"]));
+
+                        header("Location:?action=Diffusion");
+                        exit;
+                    
+                    case "Diffuser tout":
+                    case "Diffuser":
+                        if(!isset($_POST["IdEtudiant"]))
+                        {
+                            header("Location:/");
+                            exit;
+                        }
+                        $this->sendmail($this->toArray($_POST["IdEtudiant"]));
+                        header("Location:?action=Diffusion");
+                        break;
+
+                    case "Télécharger":
+                        if(!isset($_POST["IdEtudiant"]))
+                        {
+                            header("Location:/");
+                            exit;
+                        }
+                        $this->downloadGrille();
+                        header("Location?action=Diffusion");
+                        break;
+
+                    case "Débloquer":
+                        if(!isset($_POST["IdEtudiant"]))
+                        {
+                            header("Location:/");
+                            exit;
+                        }
+                        $this->debloqueGrille();
+                        header("Location:?action=Diffusion");
+                        break;
+
+                    case "Envoyer":
+                        $this->sendMailToEnseignant();
+                        header("Location:?action=Diffusion");
+                        break;
+
+                }
+
+            }
+
+            $PastSoutenanceSaisie = $this->m_modelGrille->GetPastSoutanceSaisie();
+            $EvalWhoCanBeRemonte = $this->m_modelGrille->GetEvalWhoCanBeRemonte();
+            $EvalWhoCanBeDiffuse = $this->m_modelGrille->GetEvalsWhoCanBeDiffuse();
             include __DIR__ . "/../VIEWS/admin/diffuse.php";
 
         }
 
-        public function sendmail()
+        private function sendMailToEnseignant()
         {
-            if(!isset($_GET["IdEtudiant"]))
-            {
-                header("Location:/");
-                exit;
-            }
-            $Id = $_GET["IdEtudiant"];
-            $this->m_modelGrille->diffuseNote($Id);
-            $nom = $this->m_etuModel->GetNameByID($Id);
-            $mailEtu = $this->m_etuModel->GetMailByID($Id);
-            $etudiant = $this->m_etuModel->GetEtudiantByID($Id);
-            $hash = password_hash($mailEtu . $Id . $nom, PASSWORD_DEFAULT);
-            $json = file_get_contents(__DIR__ . "/../config.json");
+            $message = $_POST["message"];
+            $mailTuteur = $_POST["mail"];
+            $TuteurName = $_POST["nom"];
 
             require __DIR__ . "/../vendor/autoload.php";
+            $json = file_get_contents(__DIR__ . "/../config.json");
             $jsonData = json_decode($json,true);
-            
+
             try
             {
-                $Email = $mailEtu;
-                $Objet = "Relevé de notes - $nom";
-                $Message = "Bonjour $etudiant,\nVeuillez *trouver ci-dessous votre relevé de notes* :\nhttp://localhost:8080/?action=lien&q=$hash&l=$mailEtu\nCe document récapitule vos résultats. Vous pourrez le consulter et le conserver pour vos dossiers personnels.\n\nCordialement,\nL’équipe pédagogique :)";
+                $Objet = "Retard de la saisie des notes pour l'étudiant " . $TuteurName;
+
+                $Message = $message;
 
                 $mail = new PHPMailer(true);
 
@@ -82,12 +148,11 @@
                 $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
                 $mail->Port = 587; 
 
-
                 $mail->Username = $jsonData["USER"];
                 $mail->Password = $jsonData["MDP"];
 
-                $mail->setFrom($jsonData["USER"], "B2 bizz");
-                $mail->addAddress("$mailEtu","$etudiant");
+                $mail->setFrom($jsonData["USER"], "{$_SESSION['nom']}");
+                $mail->addAddress($mailTuteur,$TuteurName);
 
                 $mail->Subject = $Objet;
                 $mail->Body = $Message;
@@ -95,31 +160,79 @@
                 $mail->CharSet="UTF-8";
                 $mail->Encoding="base64";
                 $mail->send();
-
-
-                header("Location: /");
             }
             catch(Exception $e)
             {
                 echo $e;
                 echo "Une erreur à eu lieu";
             }
-
         }
 
-        public function debloqueGrille()
+        public function sendmail(array $Ids)
         {
-            $id = $_GET["IdEtudiant"];
+            foreach($Ids as $Id)
+            {
+                $this->m_modelGrille->diffuseNote($Id);
+                $nom = $this->m_etuModel->GetNameByID($Id);
+                $mailEtu = $this->m_etuModel->GetMailByID($Id);
+                $etudiant = $this->m_etuModel->GetEtudiantByID($Id);
+
+                $hash = password_hash($mailEtu . $Id . $nom, PASSWORD_DEFAULT);
+                $json = file_get_contents(__DIR__ . "/../config.json");
+
+                require __DIR__ . "/../vendor/autoload.php";
+                $jsonData = json_decode($json,true);
+                
+                try
+                {
+                    $Email = $mailEtu;
+                    $Objet = "Relevé de notes - $nom";
+
+                    $Message = "Bonjour $etudiant,\nVeuillez trouver ci-dessous votre relevé de notes :\nhttp://localhost:8080/?action=lien&q=$hash&l=$mailEtu\nCe document récapitule vos résultats. Vous pourrez le consulter et le conserver pour vos dossiers personnels.\n\nCordialement,\nL’équipe pédagogique :)";
+
+                    $mail = new PHPMailer(true);
+
+                    $mail->isSMTP();
+                    $mail->SMTPAuth = true;
+
+                    $mail->Host = "smtp.gmail.com";
+                    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+                    $mail->Port = 587; 
+
+                    $mail->Username = $jsonData["USER"];
+                    $mail->Password = $jsonData["MDP"];
+
+                    $mail->setFrom($jsonData["USER"], "{$_SESSION['nom']}");
+                    $mail->addAddress("$mailEtu","$etudiant");
+
+                    $mail->Subject = $Objet;
+                    $mail->Body = $Message;
+
+                    $mail->CharSet="UTF-8";
+                    $mail->Encoding="base64";
+                    $mail->send();
+                }
+                catch(Exception $e)
+                {
+                    echo $e;
+                    echo "Une erreur à eu lieu";
+                }
+            }
+        }
+
+        private function debloqueGrille()
+        {
+            $id = $_POST["IdEtudiant"];
             $this->m_modelGrille->debloquerEvalWithId($id);
 
-            header("Location:/");
+            header("Location:?action=Diffusion");
             exit;
         }
 
-        public function exporterGrille()
+        public function downloadGrille()
         {
             //recup l'id de l'etudiant
-            $idEtu = $_GET["IdEtudiant"];
+            $idEtu = $_POST["IdEtudiant"];
 
             $nomPrenom = $this->m_modelGrille->getNom($idEtu);
 
