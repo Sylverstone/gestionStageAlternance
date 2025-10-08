@@ -15,7 +15,7 @@
     </header>
     <main>
         <section>
-            <!--tableau -->
+            <!--tableau
             <table>
             <tr>
                 <th>Heure</th>
@@ -40,9 +40,10 @@
             </tr>
             <?php endforeach; ?>
             </table>
+             -->
 
             <!--formulaire -->
-            <div id="title">Ajouter une soutenance de stage</div>
+            <div id="title">Ajouter la soutenance de stage de <?=$candidat?></div>
             <form method="POST" class="form-grid">
                 <div class="row">
                     <!-- Enseignant tuteur -->
@@ -59,8 +60,11 @@
                     <div class="cell">
                         <label> Second Enseignant :
                             <select name="SecondEnseignant">
-                                <?php foreach($professeur as $p): ?>
-                                    <option value= <?=$p['Nom'] . $p['Prenom']?>> <?= $p['Nom'] .' '. $p['Prenom']?> </option>
+                                <?php 
+                                $i = 0;
+                                foreach($professeur as $p): ?>
+                                    <option value= <?=$p['Nom'] . $p['Prenom']?> <?=$i === 1 ? "selected" : ""?>> <?= $p['Nom'] .' '. $p['Prenom']?> </option>
+                                    <?php $i++?>
                                 <?php endforeach; ?>
                             </select>
                         </label>      
@@ -98,12 +102,16 @@
                         <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="maitreStage"> Presence du maitre de stage ?</label>
                     </div>
                     <div class="cell">
-                        <label><input type="checkbox" value="false" onchange="this.value=this.checked" name="alternanceBUT3"> Cocher si alternant</label>
-
+                        <label><input type="checkbox" value="false" onchange="changeAlternant(this)" name="but3" value="1"> Cocher si but3</label>
                     </div>
-                
                     <div class="cell">
-                        <input type="text" placeholder="Sujet" name="sujet">
+                        <label><input  id="alternant" type="checkbox" value="false" name="alternanceBUT3" disabled> Cocher si alternant</label>
+                    </div>
+
+         
+
+                    <div class="cell">
+                        <input type="text" placeholder="Sujet (non obligatoire)" name="sujet">
                     </div>
                 </div>
                 <div class="row">
@@ -130,7 +138,17 @@
              
         </section>
     </main>
-    
+    <script>
+        function changeAlternant(elt)
+        {
+            const value = elt.checked;
+            console.log(value);
+            const alternant = document.querySelector("#alternant");
+            alternant.disabled = !(value === true)
+            if(alternant.disabled)
+                alternant.checked = false;
+        }
+    </script>
     <!--<script>
         document.getElementsByClassName('form-grid').addEventListener('submit', function(event) {
             //les checkbox ne renvoient plus true ou null, mais true ou false

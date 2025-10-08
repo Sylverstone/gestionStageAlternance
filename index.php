@@ -210,7 +210,6 @@
             $userController->grilleElevePublic();
             break;
 
-
         /*Diffusion*/
     
         case "Diffusion":
@@ -222,6 +221,15 @@
             $adminController->downloadGrille();
             break;
 
+        /*ENTREPRISE*/
+        case "Entreprise":
+            $adminController->gestionEntreprise();
+            break;
+
+        case "reloadForm":
+            $adminController->reloadForm();
+            break;
+            
         default:
             
             if($_SESSION["mode"] == "Admin")

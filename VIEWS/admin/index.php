@@ -41,14 +41,15 @@
 
             </div>
             <div class="field-bottom">
-
-            <a href="?action=RetirerEtu">Gestion des étudiants</a>
-            <a href="/index.php?action=RetirerProf">Gestion des enseignants</a>
-            <a href="?action=Salles">Gestion des salles</a>
-
-
+                <a href="?action=Entreprise">Gestion des entreprises</a>
             </div>
         </section>
+        
     </main>
+    <div class="field-out">
+        <a href="?action=RetirerEtu">Gestion des étudiants</a>
+        <a href="/index.php?action=RetirerProf">Gestion des enseignants</a>
+        <a href="?action=Salles">Gestion des salles</a>
+    </div>
 </body>
 </html>

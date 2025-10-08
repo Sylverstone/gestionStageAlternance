@@ -52,6 +52,71 @@
             return is_array($arr) ? $arr : [$arr];
         }
 
+        public function reloadForm()
+        {
+            if(!isset($_GET["id"]))
+            {
+                echo "";
+                exit;
+            }
+
+            $entreprise = $this->m_defenseModel->getEntrepriseByID($_GET["id"]);
+            include __DIR__ . "/../VIEWS/admin/GestionEntreprise/utils/reload.php";
+        }
+
+        public function gestionEntreprise()
+        {
+            if($_SERVER["REQUEST_METHOD"] === "POST")
+            {
+                if((!isset($_POST["submitAction"]) || !isset($_POST["ville"]) || !isset($_POST["codePostal"])) && $_POST["submitAction"] !== "Supprimer")
+                {
+                    header("Location:/");
+                    exit;
+                }
+
+                $action = $_POST["submitAction"];
+
+                switch ($action) {
+                    case "Ajouter l'entreprise":
+                        $entrepriseAlreadyExist = $this->m_defenseModel->entrepriseExist($_POST["nom"]);
+                        if($entrepriseAlreadyExist)
+                        {
+                            header("Location:?action=Entreprise&errorCode=" .errorCode::EntrepriseAlreadyExist->value . "&entreprise=" . $_POST["nom"]);
+                            exit;
+                        }
+
+                        $this->m_defenseModel->addEntreprise($_POST["nom"], $_POST["ville"], $_POST["codePostal"]);
+                        # code...
+                        break;
+                    
+                    case "Modifier l'entreprise":
+                        $this->m_defenseModel->updateEntreprise($_POST["nom"],$_POST["ville"], $_POST["codePostal"], $_POST["entreprise"]);
+
+                        break;
+
+                    case "Supprimer":
+                        if(!isset($_POST["id"]))
+                        {
+                            header("Location:/");
+                            exit;
+                        }
+                        $this->m_defenseModel->deleteEntreprise($_POST["id"]);
+                        break;
+                        
+                    default:
+                        # code...
+                        break;
+                }
+
+                header("Location:?action=Entreprise&errorCode=" . errorCode::sucess->value);
+                exit;
+            }
+            $entreprises = $this->m_defenseModel->getEntreprise();
+            $errorCode = errorCode::tryFrom($_GET["errorCode"] ?? 0) ?? errorCode::NoError;
+            $nomEntreprise = $_GET["entreprise"] ?? "";
+            include __DIR__ . "/../VIEWS/admin/GestionEntreprise/index.php";
+        }
+
         public function diffusion()
         {
             if($_SERVER["REQUEST_METHOD"] === "POST")

@@ -6,10 +6,12 @@
     {
 
         private CModelDefenseScheduling $m_model;
+        private CModelStudent $m_etuModel;
 
         public function __construct(PDO $pdo)
         {
             $this->m_model = new CModelDefenseScheduling($pdo);
+            $this->m_etuModel = new CModelStudent($pdo);
         }
 
         //passage d'un fichier à l'autre
@@ -49,7 +51,6 @@
 
             $salle_p = $this->m_model->GetAllSalles();
             $professeur = $this->m_model->GetAllProfesseurs();
-            
             if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
                 if (!empty($_POST["defenseType"])) 
@@ -69,6 +70,8 @@
             }
             else
             {
+                $candidat = $this->m_etuModel->GetEtudiantByID($_GET["idEtu"]);
+                
                 if($_GET['defenseType'] == "Stage")
                 {
                     $temp = $this->m_model-> GetAllSoutenanceStage(1);
@@ -114,6 +117,7 @@
             if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
                 if (!empty($_POST["defenseType"])) {
+                    $candidat = $this->m_etuModel->GetEtudiantByID($_GET["idEtu"]);
                     $defenseType = htmlspecialchars($_POST["defenseType"]);
                     if ($defenseType == "Stage") {
                         $this->m_model->modifyStageDefense();
@@ -132,11 +136,13 @@
                 $salle_p = $this->m_model->GetAllSalles();
                 $professeur = $this->m_model->GetAllProfesseurs();
 
+                $candidat = $this->m_etuModel->GetEtudiantByID($_GET["idEtu"]);
                 if($_GET["defenseType"] =="AllStage")
                 {
                     $temp = $this->m_model-> GetAllSoutenanceStage(1);
                     $result = $temp['soutenances'];
                     $salleTest = $temp['salles'];
+                    
                     $info = $this->m_model->GetSoutenance($_GET['idEtu']);
                     include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenance.php";
                 }

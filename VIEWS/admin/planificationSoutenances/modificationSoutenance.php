@@ -15,7 +15,7 @@
     </header>
     <main>
         <section>
-            <!--tableau -->
+            <!--tableau 
             <table>
             <tr>
                 <th>Heure</th>
@@ -39,10 +39,10 @@
                 <?php endforeach; ?>
             </tr>
             <?php endforeach; ?>
-            </table>
+            </table>-->
 
             <!--formulaire -->
-            <div id="title">Modifier une soutenance de stage</div>
+            <div id="title">Modifier la soutenance de stage de <?=$candidat?></div>
             <form method="POST" class="form-grid">
                 <div class="row">
                     <!-- Enseignant tuteur -->
@@ -97,9 +97,12 @@
                         <label><input type="checkbox" value= 1   name="maitreStage" <?= ($info["PresenceMaitre"]) ? 'checked' : '' ?>> Presence du maitre de stage ?</label>
                     </div>
                     <div class="cell">
-                        <label><input type="checkbox" value= 1  name="alternanceBUT3" <?= ($info["Alternance"]) ? 'checked' : '' ?>> Cocher si alternant</label>
+                        <label><input type="checkbox" value= 1 onclick="changeAlternant(this)"  name="but3" <?= ($info["but3"]) ? 'checked' : '' ?>> Cocher si BUT3</label>
+                    </div> 
+                    <div class="cell">
+                        <label><input type="checkbox" value= 1 id="alternant" name="alternanceBUT3" <?= ($info["Alternance"]) ? 'checked' : ''?> <?= ($info["but3"]) ? '' : 'disabled' ?> > Cocher si alternant</label>
                     </div>
-                
+              
                     <div class="cell">
                         <input type="text" value= <?=$info['Sujet']?> name="Sujet">
                     </div>
@@ -131,5 +134,16 @@
              
         </section>
     </main>
+    <script>
+        function changeAlternant(elt)
+        {
+            const value = elt.checked;
+            console.log(value);
+            const alternant = document.querySelector("#alternant");
+            alternant.disabled = !(value === true)
+            if(alternant.disabled)
+                alternant.checked = false;
+        }
+    </script>
 </body>
 </html>

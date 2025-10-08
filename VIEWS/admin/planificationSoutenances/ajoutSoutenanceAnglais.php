@@ -15,7 +15,7 @@
     </header>
     <main>
         <section>
-            <div id="title">Ajouter une soutenance d'anglais</div>
+            <div id="title">Ajouter la soutenance d'anglais de <?=$candidat?></div>
             <form method="post" class="form-grid">
                 <div class="row">
                 

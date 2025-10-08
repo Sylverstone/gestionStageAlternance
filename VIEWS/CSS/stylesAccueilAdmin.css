@@ -27,7 +27,7 @@ aside#link
 
 /*width: clamp(50em,80vw,80em);*/
 
-main {
+main, .field-out {
   
   display: grid;
   place-items: center;
@@ -74,6 +74,7 @@ main {
     color: black;
     box-shadow: 0px 0px 20px #4be852 ;
   }
+
   & aside {
     display: grid;
     grid-template-columns: auto auto;
@@ -147,3 +148,27 @@ a:visited {
   
 }
 
+.field-bottom
+{
+  display: flex;
+  width: 100%;
+
+  & a 
+  {
+    flex-grow: 1;
+    text-align: center;
+  }
+}
+
+
+
+.field-out
+{
+  margin-top: 1.5rem;
+  font-size: clamp(1rem,2vw,1.5em) ;
+
+  & a 
+  {
+    font-size: .7em;
+  }
+}

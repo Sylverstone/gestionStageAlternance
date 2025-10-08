@@ -90,6 +90,43 @@
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
+        public function entrepriseExist(string $nom): int | false
+        {
+            $stmt = $this->m_pdo->prepare("CALL entrepriseExist(?)");
+            $stmt->execute([$nom]);
+            return $stmt->fetchColumn();
+        }
+
+        public function addEntreprise(string $nom, string $ville, int $codePostal)
+        {
+            $stmt = $this->m_pdo->prepare("INSERT INTO entreprises(nom,villeE,codePostal) VALUES(?,?,?)");
+            $stmt->execute([$nom,$ville,$codePostal]);
+        }
+
+        public function getEntrepriseByID(int $id)
+        {
+            $stmt = $this->m_pdo->prepare("SELECT * FROM entreprises WHERE IdEntreprise = ?");
+            $stmt->execute([$id]);
+            return $stmt->fetch();            
+        }
+        public function getEntreprise()
+        {
+            $stmt = $this->m_pdo->query("CALL GetEntreprises()");
+            //récupère les données de l'entreprises + si elle a été utilisé ou non
+            return $stmt->fetchAll();
+        }
+
+        public function deleteEntreprise(int $id)
+        {
+            $stmt = $this->m_pdo->prepare("DELETE FROM entreprises WHERE IdEntreprise = ?");
+            $stmt->execute([$id]);
+        }
+        public function updateEntreprise(string $nom, string $ville, int $codePostal, int $id)
+        {
+            $stmt = $this->m_pdo->prepare("UPDATE entreprises SET nom = ?, villeE = ?, codePostal = ? WHERE IdEntreprise = ?");
+            $stmt->execute([$nom,$ville,$codePostal,$id]);
+        }
+
         public function SaveNewModele(array $body, ETypePresentation $type, int $anneeDebut, int $modeleEval, bool $modification)
         {
 
@@ -277,16 +314,26 @@
                 $stmt->execute($data);
                 
                 //Ajout d'une entreprise
-                $stmt = $this->m_pdo->prepare("INSERT INTO entreprises(nom,villeE,codePostal) 
-                                               VALUES (?,?,?);"
-                                             );
-                $stmt->execute([htmlspecialchars($_POST['nomEntreprise']),htmlspecialchars($_POST['villeE']),htmlspecialchars($_POST['codePostal'])]);
-                $IdEntreprise = $this->m_pdo->lastInsertId();
-                
+                $stmt = $this->m_pdo->prepare("CALL entrepriseExist(?)");
+                $stmt->execute([$_POST["nomEntreprise"]]);
+                $exist = $stmt->fetchColumn();
+
+                if(!$exist)
+                {
+                    $stmt = $this->m_pdo->prepare("INSERT INTO entreprises(nom,villeE,codePostal) 
+                                                VALUES (?,?,?);");
+                    $stmt->execute([htmlspecialchars($_POST['nomEntreprise']),htmlspecialchars($_POST['villeE']),htmlspecialchars($_POST['codePostal'])]);
+                    $IdEntreprise = $this->m_pdo->lastInsertId();
+                }
+                else
+                {
+                    $stmt = $this->m_pdo->prepare("SELECT IdEntreprise FROM entreprises WHERE nom = ?");
+                    $stmt->execute([$_POST["nomEntreprise"]]);
+                    $IdEntreprise = $stmt->fetchColumn();
+                }                
                 //liaison dans la table anneeStage
-                $stmt = $this->m_pdo->prepare("select IsBut3(?)"); 
-                $stmt->execute([$IdEtudiant]);           
-                $but3sinon2 = $stmt->fetchColumn();
+                  
+                $but3sinon2 = isset($_POST["but3"]) ? 1 : 0;
 
                 $stmt = $this->m_pdo->prepare("INSERT INTO anneestage(anneeDebut,IdEtudiant,IdEntreprise,but3sinon2,alternanceBUT3,nomMaitreStageApp,sujet) 
                                                VALUES (?,?,?,?,?,?,?);"
@@ -314,7 +361,7 @@
                 // Requête pour récupérer l'id du ModeleEval le plus récent
                 $stmt = $this->m_pdo->prepare("SELECT IdModeleEval FROM modelesgrilleeval where modelesgrilleeval.natureGrille='ANGLAIS' ORDER BY anneeDebut DESC LIMIT 1;");
                 $stmt->execute();
-                $IdModeleEval = $stmt->fetch(PDO::FETCH_ASSOC); // si null erreur
+                $IdModeleEval = $stmt->fetchColumn() ;// si null erreur;
 
                 $data = ["dateS"=>$dateS, 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
                         'IdEnseignant'=>$IdEnseignant, 'IdEtudiant'=>$IdEtudiant, 'anneeDebut'=>$anneeDebut,
@@ -500,15 +547,13 @@
         }
         public function GetStudentWithoutEnglish()
         {
+            //IsBut3
            $stmt = $this->m_pdo->query("SELECT etudiantsbut2ou3.nom, etudiantsbut2ou3.prenom, etudiantsbut2ou3.IdEtudiant
                                         FROM etudiantsbut2ou3 
-                                        WHERE NOT EXISTS (
-                                                            SELECT 1
-                                                            FROM evalanglais 
+                                        WHERE (SELECT COUNT(*) FROM evalanglais 
                                                             WHERE evalanglais.IdEtudiant = etudiantsbut2ou3.IdEtudiant
-                                                            AND evalanglais.anneeDebut = EXTRACT(YEAR FROM CURRENT_DATE)
-                                                         ) and IsBut3(IdEtudiant) = 1;"
-                                      );
+                                                            AND evalanglais.anneeDebut = YEAR(curdate())) <= 0 and IsBut3(etudiantsbut2ou3.IdEtudiant) = 1 ");
+                                      
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
@@ -628,7 +673,8 @@
                                               second.IdEnseignant as EnseignantSecond,
                                               tuteur.IdEnseignant as EnseignantTuteur,
                                               anneestage.alternanceBUT3 as Alternance,
-                                              entreprises.IdEntreprise as IdEntreprise
+                                              entreprises.IdEntreprise as IdEntreprise,
+                                              anneestage.but3sinon2 as but3
                                      from evalstage
                                      inner join etudiantsbut2ou3 on etudiantsbut2ou3.IdEtudiant = evalstage.IdEtudiant
                                      inner join anneestage on anneestage.IdEtudiant = evalstage.IdEtudiant

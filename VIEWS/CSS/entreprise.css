@@ -1,0 +1,157 @@
+body
+{
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: #4be852;
+    margin: 0;
+    background-color: black;
+    background-image: url("../Images/Fond.webp");
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
+}
+
+main
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+
+    & a {
+        cursor: pointer;
+        color: #4be852;
+        margin: 20px;
+        padding: 20px;
+        font-size: clamp(1rem,2vw,1.5em) ;
+        border-style: solid;
+        border-radius: 20px;
+        border-color: #4be852;
+        background-color: #040d04;
+        transition: .3s;
+        box-shadow: 0px 0px 10px #4be852 ;
+    }
+
+    & a:hover{
+        background-color: #4be852;
+        color: black;
+        box-shadow: 0px 0px 20px #4be852 ;
+    }
+
+    & a:nth-child(1)
+    {
+        margin-bottom: 3em;
+        margin-top: 0;
+        align-items: flex-end;
+
+    }
+}
+
+
+section a 
+{
+    all : unset;
+    cursor: pointer;
+}
+
+section
+{
+    height: 50vh;
+    padding: 2em;
+    overflow-y: scroll;
+    border-radius: 1em;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    box-shadow: 0px 0px 5px #4be852;
+    border: 1px solid #4be852;
+    & div 
+    {
+        margin-bottom: 1em;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        & p 
+        {
+            margin-right: 2em;
+        }
+
+        & form 
+        {
+            & input
+            {
+                margin-right: 1em !important;
+            }
+
+            &input:last-child
+            {
+                margin-right: 0 !important;
+            }
+        }
+
+
+    }
+}
+
+
+#popup-container
+{
+    color: #4be852;
+    display: none;
+    place-items: center;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    -webkit-backdrop-filter: blur(2em);
+    backdrop-filter: blur(10px);
+
+    #ajouterEntreprise, #modifierEntreprise 
+    {
+        padding: 2em;
+        display: none;
+        flex-direction: column;
+        border: 1px solid rgb(51, 124, 8);
+        background-color: rgba(0, 0, 0, 0.521);
+        width: 30em;
+        border-radius: .3em;
+        animation: fadeIn 500ms ease;
+
+        & [class $= field]
+        {
+            margin-top: 2em;
+            align-self: center;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 70%;
+            
+            & input 
+            {
+                color: #4be852;
+                border: .05em solid #4be852;
+                background-color: rgb(4, 13, 4);
+                border-radius: .5em;
+                padding: 1em;
+            }
+        }
+
+        [type=submit]
+        {
+            margin-top: 2em;
+            align-self: center;
+        }
+
+
+    }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
