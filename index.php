@@ -44,6 +44,27 @@
         error_log("no connection");
     }
 
+    /*
+
+    ///Décommentez cette section si vous souhaitez réintialiser tout les mots de passes des utilisateurs a leur nom de famille
+    $stmt = $pdo->query("SELECT * FROM enseignants");
+    $enseignants = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    foreach($enseignants as $enseignant)
+    {
+        $stmt = $pdo->prepare("UPDATE enseignants SET mdp = ? WHERE IdEnseignant = ?");
+        $stmt->execute([password_hash(strtolower($enseignant["nom"]), PASSWORD_DEFAULT), $enseignant["IdEnseignant"]]);
+    }
+
+    $stmt = $pdo->query("SELECT * FROM utilisateursbackoffice");
+    $enseignants = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    foreach($enseignants as $enseignant)
+    {
+        $stmt = $pdo->prepare("UPDATE utilisateursbackoffice SET mdp = ? WHERE Identifiant = ?");
+        $stmt->execute([password_hash(strtolower($enseignant["nom"]), PASSWORD_DEFAULT), $enseignant["Identifiant"]]);
+    }   
+    exit;
+    */
+
     if(!session_is_valid() && $action != "login" && $action !== "noConnection" && $action !== "lien" && $action != "getCSV")
     {
         error_log($action);

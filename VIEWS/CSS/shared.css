@@ -66,47 +66,6 @@
 .text-orange { color: #f0ad4e; font-weight: bold; }
 .text-black { color: #333; font-weight: bold; }
 
-.action-btn {
-    cursor: pointer;
-    background-color: black;
-    color: var(--color-active);
-    border: 2px solid var(--color-active);
-    border-radius: .7em;
-    padding: .5em 1em;
-    box-shadow: 0 0 10px var(--color-active);
-    transition: background-color 400ms ease, color 400ms ease;
-    font-size: 1.3em;
-}
-
-
-
-@property --color-disabled
-{
-  syntax: "<color>";
-  inherits: false;
-  initial-value: rgb(255, 0, 0);
-}
-
-@property --color-active
-{
-  syntax: "<color>";
-  inherits: false;
-  initial-value: rgb(14, 173, 54);
-}
-
-.action-btn[disabled]
-{
-  cursor: not-allowed;
-  color: var(--color-disabled);
-  border-color: var(--color-disabled);
-  box-shadow: 0 0 10px var(--color-disabled);
-}
-
-.action-btn:not([disabled]):hover {
-  background: var(--color-active);
-  color: black;
-  transform: scale(1.02);
-}
 
 [class^="close-"]
 {

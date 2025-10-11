@@ -278,7 +278,9 @@
                 $i++;
             }
             $mdp = $mdp . rand(0,100);
-            $mdp = password_hash($mdp, PASSWORD_DEFAULT);
+            
+            //Consigne de mr sauvage, le mdp est le nom maintenant
+            $mdp = password_hash(strtolower($nom), PASSWORD_DEFAULT);
 
 
             $stmt = $this->m_pdo->prepare("INSERT INTO enseignants (nom,prenom,mail,mdp) VALUES (?,?,?,?)");

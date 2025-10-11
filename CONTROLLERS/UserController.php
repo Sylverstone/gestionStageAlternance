@@ -148,6 +148,7 @@
             }
 
             $data = $this->m_studentModel->GetGrille((int)$id, $_SESSION["mail"] ?? "mail");
+            $isBut3 = $data["but3"];
             error_log("fetch");
             $IdStudent = $data["IdEtudiant"];
             $IdEvalPortfolio = $data["IdEvalPortfolio"];
