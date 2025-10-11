@@ -515,21 +515,50 @@
 //modifier des soutenances d'anglais
         public function modifyEnglishDefense() {
             //récupération infos soutenance
-            if (!empty($_POST['IdEvalAnglais']) && !empty($_POST['dateS']) && !empty($_POST["IdSalle"]) && !empty($_POST["nomEnseignant"]) && !empty($_POST["prenomEnseignant"]) && !empty($_POST["nomEtudiant"]) && !empty($_POST["prenomEtudiant"]))
+            if (!empty($_POST['IdEvalAnglais']) && !empty($_POST['date']) && !empty($_POST['heure']) && !empty($_POST["IdSalle"]) && !empty($_POST["Enseignant"]))
             {
-                $IdEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['nomEnseignant']), htmlspecialchars($_POST['prenomEnseignant']));
-                $IdEtudiant = $this->getStudentByName(htmlspecialchars($_POST['nomEtudiant']), htmlspecialchars($_POST['prenomEtudiant']));
+                echo "\nVisca Barça";
+                $IdEnseignant = $this->getTeacherByName(htmlspecialchars($_POST['Enseignant']));
+                $IdEtudiant = $_POST['IdEtudiant'];
 
-                $data = ['dateS'=>htmlspecialchars($_POST["dateS"]), 'IdSalle'=>htmlspecialchars($_POST["IdSalle"]),
-                        'IdEnseignant'=>$IdEnseignant, 'IdEtudiant'=>$IdEtudiant, 'IdEvalAnglais'=>htmlspecialchars($_POST['IdEvalAnglais'])];
-            
-                $IdEnseignant = $this->getTeacherByName($data['nomEnseignant'], $data['prenomEnseignant']);
-                $IdEtudiant = $this->getStudentByName($data['nomEtudiant'], $data['prenomEtudiant']);
+                // format date + heure
+                echo $_POST['date'] . ' ' . $_POST["heure"]."<br>";
+                $dateStr = $_POST["date"] . ' ' . $_POST["heure"];
+
+
+                $dateStr = str_replace('T', ' ', $dateStr);
+
+                // Essaie plusieurs formats
+                $formats = ['Y-m-d H:i:s', 'Y-m-d H:i', 'Y-m-d\TH:i:s', 'Y-m-d\TH:i'];
+
+                foreach ($formats as $fmt) {
+                    $dateObj = DateTime::createFromFormat($fmt, $dateStr);
+                    if ($dateObj !== false) 
+                    {
+                        echo $fmt;
+                        break;
+                    }
+                }
+
+                if (!$dateObj) {
+                    throw new Exception("Erreur de format de date/heure : $dateStr");
+                }
+
+                $date_h = $dateObj->format('Y-m-d H:i:s');
+
+
+                $data = [   'dateS'         =>  $date_h, 
+                            'IdSalle'       =>  htmlspecialchars($_POST["IdSalle"]),
+                            'IdEnseignant'  =>  $IdEnseignant,
+                            'IdEtudiant'    =>  $IdEtudiant,
+                            'IdEvalAnglais' =>  htmlspecialchars($_POST['IdEvalAnglais'])];
+
                 //préparation requête
-                $stmt = $this->m_pdo->prepare("UPDATE evalanglais SET 'dateS' = :dateS, 'IdSalle' = :IdSalle,  'IdEnseignant' = :IdEnseignant, 'IdEtudiant' = :IdEtudiant WHERE 'IdEvalAnglais' = :IdEvalAnglais");
+                $stmt = $this->m_pdo->prepare("UPDATE evalanglais SET dateS = :dateS, IdSalle = :IdSalle,  IdEnseignant = :IdEnseignant, IdEtudiant = :IdEtudiant WHERE IdEvalAnglais = :IdEvalAnglais");
                 //exécution de la requête
                 $stmt->execute($data);
             }
+            echo "\nAllez les verts";
         }
 
         public function GetStudentWithoutStage()
@@ -683,6 +712,21 @@
                                      inner join enseignants second on second.IdEnseignant = evalstage.IdSecondEnseignant
                                      Where evalstage.IdEtudiant = ?
                                      order by evalstage.anneeDebut DESC
+                                     limit 1;
+                                    ");
+        $stmt->execute([$idEtu]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    function GetSoutenanceAnglais($idEtu)
+    {
+        $stmt = $this->m_pdo->prepare("SELECT evalanglais.IdEvalAnglais as IdAnglais,DATE(evalanglais.dateS) AS date,TIME(evalanglais.dateS) AS heure, evalanglais.IdSalle as IdSalle,
+                                              enseignants.IdEnseignant as Enseignant
+                                     from evalanglais
+                                     inner join etudiantsbut2ou3 on etudiantsbut2ou3.IdEtudiant = evalanglais.IdEtudiant
+                                     inner join enseignants on enseignants.IdEnseignant = evalanglais.IdEnseignant
+                                     Where evalanglais.IdEtudiant = ?
+                                     order by evalanglais.anneeDebut DESC
                                      limit 1;
                                     ");
         $stmt->execute([$idEtu]);
