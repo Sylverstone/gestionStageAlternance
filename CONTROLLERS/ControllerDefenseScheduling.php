@@ -100,7 +100,7 @@
                     if ($defenseType == "AllStage") {
                         $this->m_model->removeStageDefense($_GET['idEtu']);
                     } else {
-                        $this->m_model->removeEnglishDefense();
+                        $this->m_model->removeEnglishDefense($_GET['idAnglais']);
                     }
 
                     header("Location:?action=PlanifierSoutenances&defenseType=$defenseType");
