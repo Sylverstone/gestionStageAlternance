@@ -120,6 +120,10 @@ li
   
 }
 
+#error
+{
+  text-decoration: none;
+}
 li p 
 {
   width: 100%;

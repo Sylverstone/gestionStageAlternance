@@ -36,7 +36,8 @@ class CSalleController {
                     throw new Exception("Aucune ligne insérée.");
                 }
             } catch (Exception $e) {
-                echo '<div class="text-red"><strong>Erreur insertion :</strong> ' . htmlspecialchars($e->getMessage()) . '</div>';
+                header("Location:?action=Salles");
+                exit;
             }
         } else {
             include 'VIEWS/Admin/formulaire de salle.php';

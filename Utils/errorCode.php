@@ -20,6 +20,8 @@
         case NoModification = 69;
         case EntrepriseAlreadyExist = 8;
 
+        case mailAlreadyExist = 16;
+
     }
 
     function stringToErrorCode(string $code)

@@ -146,7 +146,8 @@
                 
 
 
-        <table>
+        <table id="next-soutenance">
+            <tbody>
             <tr id="help" class="<?= count($ExpiredSoutenances) == 0 ? "border-bottom" : ""?>">
                 <td>Nom étudiant</td>
                 <td>Votre role</td>              
@@ -165,6 +166,7 @@
                     <?php $expired = true ?>
                     <?php include __DIR__ . "/Utils/affichageSoutenance.php"; ?>
                 <?php endforeach; ?>
+                </tbody>
                 </table>
             <?php endif ; ?>        
 
