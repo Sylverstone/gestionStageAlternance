@@ -8,6 +8,8 @@
     require_once "./Utils/admin.php";
     require_once __DIR__ . "/ControllerDefenseScheduling.php";
     require_once "./Utils/remonte.php";
+    require_once "./Utils/calendar.php";
+
     class CAdminController
     {
         private CModelTeacher $m_model;
@@ -595,6 +597,54 @@
 
         }
 
+        public function increaseMonth()
+        {
+            if(!isset($_SESSION["calendar"]))
+            {
+                echo "";
+                exit;
+            }
+
+            /**@var Calendar $calendar */
+            $calendar = $_SESSION["calendar"];
+
+            $date = new DateTime($calendar->dateFormat());
+            $date = $date->add(new DateInterval("P1M"));
+            
+            echo $calendar->increaseMonth();
+            $_SESSION["calendar"] = $calendar;
+        }
+
+        public function actualiseCalendar()
+        {
+            $calender = new Calendar();
+            echo $calender;
+            $_SESSION["calendar"] = $calender;
+        }
+
+        public function decreaseMonth()
+        {
+            if(!isset($_SESSION["calendar"]))
+            {
+                echo "";
+                exit;
+            }
+
+            /**@var Calendar $calendar */
+            $calendar = $_SESSION["calendar"];
+            $date = new DateTime($calendar->dateFormat());
+
+            $date = $date->modify("-1 month");
+            
+            echo $calendar->decreaseMonth();   
+            $_SESSION["calendar"] = $calendar;
+        }
+
+        public function showCalendar()
+        {
+            include __DIR__ . "/../VIEWS/admin/Calendrier/calendrier.php";
+        }   
+        
         public function RetirerProf()
         {
 

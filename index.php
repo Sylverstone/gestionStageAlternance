@@ -1,7 +1,7 @@
 <?php
     
 
-
+    require_once "./Utils/calendar.php";
     session_start();
     function session_is_valid()
     {
@@ -84,6 +84,31 @@
 
     switch($action)
     {
+
+        /**CALENDRIER */
+        case "Calendrier":
+            $adminController->showCalendar();
+            break;
+
+        case "r":
+            unset($_SESSION["calendar"]);
+            header("Location:?action=Calendrier");
+            break;
+
+        case "increaseMonth":
+            $adminController->increaseMonth();
+            break;
+
+        case "decreaseMonth":
+            $adminController->decreaseMonth();
+            break;
+
+        case "actualiseCalendar":
+            $adminController->actualiseCalendar();
+            break;
+
+        /***************/
+
 
         /**GESTION GRILLE */
         case "Grille":

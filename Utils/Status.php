@@ -21,6 +21,7 @@
             ETypePresentation::English => "ANGLAIS",
             ETypePresentation::EvaluationStage => "STAGE",
             ETypePresentation::Portfolio => "PORTFOLIO",
+            ETypePresentation::Internship => "STAGE",
             default => null
         };
     }
