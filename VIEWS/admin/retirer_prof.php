@@ -32,6 +32,10 @@
             case errorCode::CannotDeleteTeacher:
                 error("Vous ne pouvez pas supprimer ce professeur !");
                 break;
+
+            case errorCode::mailAlreadyExist:
+                error("Le mail $mail est déjà enregistrée dans la BDD");
+                break;
         } 
     ?>
     <main>

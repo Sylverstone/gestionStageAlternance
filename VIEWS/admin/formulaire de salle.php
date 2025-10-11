@@ -83,7 +83,7 @@
             <h2>Ajouter une salle</h2>
             <form method="post" action="index.php?action=AjouterSalle">
               <input type="text" name="nom_text" placeholder="Insérer un nom" class="input-field" required>
-              <button type="submit" class="Btn">Confirmer</button>
+              <button type="submit" onclick="return confirm('Vous confirmez l\'ajout de la salle ?')" class="Btn">Confirmer</button>
             </form>
         </div>
     </div>

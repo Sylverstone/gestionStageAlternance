@@ -48,7 +48,7 @@
                         <form method="POST">
                             <input type="hidden" name="id" value="<?=$entreprise["IdEntreprise"]?>">
 
-                            <input type="submit" class="action-btn" <?=$entreprise["used"] ? "disabled" : ""?>
+                            <input type="submit" onclick="return confirm('Vous confirmez la suppression de l\'entreprise <?=$entreprise["nom"]?> ?')" class="action-btn" <?=$entreprise["used"] ? "disabled" : ""?>
                             name="submitAction" value="Supprimer">
 
                             <input type="button" class="action-btn" value="Modifier">
@@ -104,7 +104,7 @@
                         required/>
                     </div>
                 </aside>
-                <input name="submitAction" class="action-btn" type="submit" onclick="return confirm('Vous confirmez l\'envoie du mail ?')" value="Modifier l'entreprise" />
+                <input name="submitAction" class="action-btn" type="submit" onclick="return confirm('Vous confirmez la modification de l\'entreprise ?')" value="Modifier l'entreprise" />
             </form>
         </section>
 

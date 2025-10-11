@@ -68,6 +68,7 @@ section
     backdrop-filter: blur(2px);
     box-shadow: 0px 0px 5px #4be852;
     border: 1px solid #4be852;
+    margin-bottom: 2em;
     & div 
     {
         margin-bottom: 1em;

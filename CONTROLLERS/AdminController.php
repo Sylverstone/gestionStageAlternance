@@ -710,6 +710,7 @@
                     $search = empty($_GET["search"]) ? "" : $_GET["search"];
                     $profs = $this->m_model->GetAllEnseignants($search);
                     $errorCode = errorCode::from((int)($_GET["errorCode"] ?? 0)) ?? errorCode::NoError;
+                    $mail = $_GET["mail"] ?? "mail inconnu";
                     include __DIR__ . "/../VIEWS/admin/retirer_prof.php";
                 }
             }
@@ -726,13 +727,20 @@
 
                 if($_SERVER["REQUEST_METHOD"] === "POST")
                 {
-                    if (!empty($_POST['nom']) && !empty($_POST['prenom']) && !empty($_POST['mail']))
+                    try
                     {
-                        $this->m_model->AddEnseignant($_POST['nom'],$_POST['prenom'],$_POST['mail']);
-                        header("Location: index.php?action=RetirerProf");
-                        exit;
+                        if (!empty($_POST['nom']) && !empty($_POST['prenom']) && !empty($_POST['mail']))
+                        {
+                            $this->m_model->AddEnseignant($_POST['nom'],$_POST['prenom'],$_POST['mail']);
+                            header("Location:?action=RetirerProf");
+                            exit;
+                        }
                     }
-                    
+                    catch(Exception $e)
+                    {
+                        header("Location:?action=RetirerProf&errorCode=" . errorCode::mailAlreadyExist->value . "&mail=" . $_POST["mail"]);
+                        exit;
+                    }                    
                     header("Location:/");
                     exit;
                     
@@ -774,7 +782,7 @@
                     $search = empty($_GET["search"]) ? "" : $_GET["search"];
                     $etus = $this->m_etuModel->GetAllEtudiants($search);
                     $errorCode = errorCode::from((int)($_GET["errorCode"] ?? 0)) ?? errorCode::NoError;
-
+                    $mail = $_GET["mail"] ?? "mail inconnu";
                     include __DIR__ . "/../VIEWS/admin/SupprimerEtudiant.php";
                 }
             }
@@ -790,16 +798,28 @@
             {
                 if($_SERVER["REQUEST_METHOD"] == "POST")
                 {
-                    if (!empty($_POST['nom']) && !empty($_POST['prenom']) && !empty($_POST['mail']))
+                    try 
                     {
-                        $this->m_etuModel->AddEtudiant($_POST['nom'],$_POST['prenom'],$_POST['mail']);
-                        header("Location: ?action=RetirerEtu");
+                        if (!empty($_POST['nom']) && !empty($_POST['prenom']) && !empty($_POST['mail']))
+                        {
+                            $this->m_etuModel->AddEtudiant($_POST['nom'],$_POST['prenom'],$_POST['mail']);
+                            header("Location: ?action=RetirerEtu");
+                            exit;
+                        }
+                        header("Location:/");
                         exit;
                     }
-                    header("Location:/");
-                    exit;
+                    catch(Exception $e)
+                    {
+                        header("Location:?action=RetirerEtu&errorCode=" . errorCode::mailAlreadyExist->value . "&mail=" . $_POST["mail"]);
+                        exit;
+                    }
+
                 }
                 //Affichage
+
+                $erroCode = errorCode::tryFrom($_GET["errorCode"] ?? 0) ?? errorCode::NoError;
+                
                 include __DIR__ . "/../VIEWS/admin/AjouterEtudiant.php";
             }
             else

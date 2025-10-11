@@ -21,14 +21,14 @@
     $action = $_GET["action"] ?? $_POST["action"] ?? "";
     if($action == "noConnection")
         $action = "";
-    
+
     try
     {
         $start = time();
         error_log("getting pdo");
         $pdo = DB::connect();
         error_log("havepdo");
-        $time = (time() - $start);
+        $time = time() - $start;
         error_log("Get PDO in $time seconds");
 
         $userController = new CUserController($pdo);
@@ -44,10 +44,6 @@
         error_log("no connection");
     }
 
-    /*
-    $crypt = password_hash("sylvio8.pm@gmail.com51PELAGE MAXIME", PASSWORD_DEFAULT);
-    echo $crypt;
-    exit;*/
     if(!session_is_valid() && $action != "login" && $action !== "noConnection" && $action !== "lien" && $action != "getCSV")
     {
         error_log($action);

@@ -15,6 +15,12 @@
     display : flex ;
 }
 
+#next-soutenance tbody
+{
+  max-height: 50vh !important;
+  overflow-y: scroll;
+}
+
 .link{
   margin-top: auto;
   margin-right: 5%;

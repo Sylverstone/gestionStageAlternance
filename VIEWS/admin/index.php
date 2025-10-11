@@ -49,7 +49,7 @@
     </main>
     <div class="field-out">
         <a href="?action=RetirerEtu">Gestion des étudiants</a>
-        <a href="/index.php?action=RetirerProf">Gestion des enseignants</a>
+        <a href="?action=RetirerProf">Gestion des enseignants</a>
         <a href="?action=Salles">Gestion des salles</a>
     </div>
 </body>
