@@ -122,12 +122,14 @@
                     if ($defenseType == "Stage") {
                         $this->m_model->modifyStageDefense();
                     } else {
+                        echo $defenseType;
                         $this->m_model->modifyEnglishDefense();
                     }
-
-                    header("Location:?action=PlanifierSoutenances&defenseType=$defenseType");
+                    
+                    header("Location:?action=PlanifierSoutenances&defenseType=All$defenseType");
                     exit;
                 }
+                
                 header("Location:/");
                 exit;
             }
@@ -151,6 +153,8 @@
                     $temp = $this->m_model-> GetAllSoutenanceAnglais(1);
                     $result = $temp['soutenances'];
                     $salleTest = $temp['salles'];
+
+                    $info = $this->m_model->GetSoutenanceAnglais($_GET['idEtu']);
                     include __DIR__ . "/../VIEWS/admin/planificationSoutenances/modificationSoutenanceAnglais.php";
                 }
             }
