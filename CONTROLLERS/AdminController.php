@@ -608,16 +608,22 @@
             /**@var Calendar $calendar */
             $calendar = $_SESSION["calendar"];
 
+            $calendar->resetEvent();
+            
             $date = new DateTime($calendar->dateFormat());
             $date = $date->add(new DateInterval("P1M"));
             
-            echo $calendar->increaseMonth();
+            $calendar->increaseMonth();
+            $this->addEventsInCalendar($calendar, $calendar->getYear(),$calendar->getMonth());
+
+            echo $calendar;
             $_SESSION["calendar"] = $calendar;
         }
 
         public function actualiseCalendar()
         {
             $calender = new Calendar();
+            $this->addEventsInCalendar($calender, (int)date("Y"), (int)date("m"));
             echo $calender;
             $_SESSION["calendar"] = $calender;
         }
@@ -632,16 +638,48 @@
 
             /**@var Calendar $calendar */
             $calendar = $_SESSION["calendar"];
+
+            $calendar->resetEvent();
+
             $date = new DateTime($calendar->dateFormat());
 
             $date = $date->modify("-1 month");
             
-            echo $calendar->decreaseMonth();   
+            $calendar->decreaseMonth();   
+            $this->addEventsInCalendar($calendar, $calendar->getYear(),$calendar->getMonth());
+
+            echo $calendar;
             $_SESSION["calendar"] = $calendar;
+        }
+
+        private function addEventsInCalendar(Calendar &$calendar, int $year, int $month)
+        {
+            $events = $this->m_model->getEvenement($year, $month);
+            //print_r($events);
+            foreach($events as $event)
+            {
+                $type = ETypePresentation::tryFrom($event["type"]);
+                $calendar->add_event("",$event["fulldate"],1,$type,
+                            $event["Enseignants"],$event["candidat"], 
+                            $event["IdSalle"], $event["date"]);
+            }
         }
 
         public function showCalendar()
         {
+            
+            
+            
+            if(!isset($_SESSION["calendar"]))
+            {
+                $calendar = new Calendar();
+                $this->addEventsInCalendar($calendar, (int)date("Y"), (int)date("m"));
+                $_SESSION["calendar"] = $calendar;
+            }
+            else
+            {
+                $calendar = $_SESSION["calendar"];
+            }
             include __DIR__ . "/../VIEWS/admin/Calendrier/calendrier.php";
         }   
         

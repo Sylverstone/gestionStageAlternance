@@ -12,15 +12,19 @@ class Calendar {
         $this->active_day = $date != null ? (int)date('d', strtotime($date)) : (int)date('d');
     }
 
-    private function eventExist(string $txt, string $date, int $days)
+    public function resetEvent()
     {
-        foreach($this->events as $event)
-        {
-            if($event["texte"] === $txt && $event["date"] === $date && $event["duration"] === $days)
-                return true;
-        }
+        $this->events = [];
+    }
 
-        return false;
+    public function getYear()
+    {
+        return $this->active_year;
+    }
+
+    public function getMonth()
+    {
+        return $this->active_month;
     }
 
     public function add_event($txt, $date, $days = 1, ETypePresentation $eType, string $enseignants, string $candidat, string $salle, string $heure) {
@@ -83,12 +87,24 @@ class Calendar {
         $num_days = date('t', strtotime($this->active_day . '-' . $this->active_month . '-' . $this->active_year));
         $num_days_last_month = date('j', strtotime('last day of previous month', strtotime($this->active_day . '-' . $this->active_month . '-' . $this->active_year)));
         $days = [0 => 'Sun', 1 => 'Mon', 2 => 'Tue', 3 => 'Wed', 4 => 'Thu', 5 => 'Fri', 6 => 'Sat'];
+        $daysfr = [0 => "Dimanche", 1 => "Lundi", 2 => "Mardi", 3 => "Mercredi", 4 => "Jeudi", 5 => "Vendredi", 6 => "Samedi"];
         $first_day_of_week = array_search(date('D', strtotime($this->active_year . '-' . $this->active_month . '-1')), $days);
+       
+
+       $formatter = new IntlDateFormatter(
+            'fr_FR', 
+            IntlDateFormatter::NONE, 
+            IntlDateFormatter::NONE,
+            null,
+            null,
+            'MMMM yyyy'
+        );
+
         $html = '<div class="calendar">';
         $html .= '<div class="header">';
         $html .= '<div class="month-year">';
         $html .= '<button id="decreaseMonth" onclick="decreaseMonth()"> - </button>';
-        $html .= date('F Y', strtotime($this->active_year . '-' . $this->active_month . '-' . $this->active_day));
+        $html .= $formatter->format( strtotime($this->active_year . '-' . $this->active_month . '-' . $this->active_day));
         $html .= '<button id="increaseMonth" onclick="increaseMonth()"> + </button>';
         $html .= '<button id="actualiseCalendar" onclick="actualiseCalendar()"> Revenir a la date actuelle </button>';
         $html .= '</div>';
@@ -96,7 +112,7 @@ class Calendar {
         
         $html .= '<div class="days">';
         $html .= '<section id="days-container">';
-        foreach ($days as $day) {
+        foreach ($daysfr as $day) {
             $html .= '
                 <div class="day_name">
                     ' . $day . '
@@ -135,7 +151,7 @@ class Calendar {
                                         <p class="candidat-name">Candidat :<br />{$event["candidat"]}</p>
                                     </div>
                                     <div class="info">
-                                        <p class="heure">heure</p>
+                                        <p class="heure">{$event["heure"]}</p>
                                         <p class="salle">{$event["salle"]}</p>
                                     </div>
                                 </aside>

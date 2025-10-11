@@ -21,7 +21,7 @@
     $action = $_GET["action"] ?? $_POST["action"] ?? "";
     if($action == "noConnection")
         $action = "";
-
+    
     try
     {
         $start = time();

@@ -42,6 +42,7 @@
             </div>
             <div class="field-bottom">
                 <a href="?action=Entreprise">Gestion des entreprises</a>
+                <a href="?action=Calendrier">Voir le calendrier</a>
             </div>
         </section>
         

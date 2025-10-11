@@ -1,16 +1,4 @@
-<?php
-    require_once "./Utils/calendar.php";
-    require_once "./Utils/calendar.php";
 
-    $calendar = new Calendar();
-    if(!isset($_SESSION["calendar"]))
-        $_SESSION["calendar"] = $calendar;
-    if(isset($_SESSION["calendar"]))
-        $calendar = $_SESSION["calendar"];
-
-    $calendar->add_event("", "2025-10-11", 1, ETypePresentation::Internship, "Moi", "Sulvio", "B67","16h27");
-    $calendar->add_event("", "2025-10-11", 1, ETypePresentation::English, "Moi", "Sulvio", "B67","16h27");
-?>
 
 <!DOCTYPE html>
 <html lang="en">

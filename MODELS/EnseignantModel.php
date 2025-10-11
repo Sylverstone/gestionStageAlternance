@@ -240,6 +240,12 @@
             return $stmt->fetch(PDO::FETCH_ASSOC);
         }
 
+        public function getEvenement(int $year, int $month)
+        {
+            $stmt = $this->m_pdo->prepare("CALL getEvenements(?,?)");
+            $stmt->execute([$month,$year]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
         public function GetStatusInBDD(string $mail)
         {
             $stmt = $this->m_pdo->prepare("CALL GetStatusInBDD(?)");
