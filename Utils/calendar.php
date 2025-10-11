@@ -91,20 +91,13 @@ class Calendar {
         $first_day_of_week = array_search(date('D', strtotime($this->active_year . '-' . $this->active_month . '-1')), $days);
        
 
-       $formatter = new IntlDateFormatter(
-            'fr_FR', 
-            IntlDateFormatter::NONE, 
-            IntlDateFormatter::NONE,
-            null,
-            null,
-            'MMMM yyyy'
-        );
+       
 
         $html = '<div class="calendar">';
         $html .= '<div class="header">';
         $html .= '<div class="month-year">';
         $html .= '<button id="decreaseMonth" onclick="decreaseMonth()"> - </button>';
-        $html .= $formatter->format( strtotime($this->active_year . '-' . $this->active_month . '-' . $this->active_day));
+        $html .= date('F Y', strtotime($this->active_year . '-' . $this->active_month . '-' . $this->active_day));
         $html .= '<button id="increaseMonth" onclick="increaseMonth()"> + </button>';
         $html .= '<button id="actualiseCalendar" onclick="actualiseCalendar()"> Revenir a la date actuelle </button>';
         $html .= '</div>';
