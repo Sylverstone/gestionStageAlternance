@@ -6,9 +6,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/VIEWS/CSS/calendar.css">
+    <link rel="stylesheet" href="/VIEWS/CSS/_navAdmin.css">
+    <link rel="stylesheet" href="/VIEWS/CSS/nav.css">
     <title>Calendrier</title>
 </head>
 <body>
+    <header>
+        <?php $nav = true; ?>
+        <?php include __DIR__ . "/../../Template/nav.php" ?>
+    </header>
     <section id="calendar-container">
         <?=$calendar?>
     </section>    

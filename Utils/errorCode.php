@@ -22,6 +22,9 @@
 
         case mailAlreadyExist = 16;
 
+        case cannotDeleteSoutenance = 22;
+        case cannotModifySoutenance = 23;
+
     }
 
     function stringToErrorCode(string $code)

@@ -1,3 +1,8 @@
+<?php require_once "./Utils/errorCode.php"; 
+    require_once "./VIEWS/Template/error.php";
+?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,6 +12,7 @@
     <!-- <link rel="stylesheet" href="VIEWS/CSS/stylesAccueilAdmin.css"> -->
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
+    <link rel="stylesheet" href="VIEWS/CSS/shared.css">
     <title>Planification soutenances</title>
 </head>
 <body>
@@ -16,13 +22,29 @@
     </header>
     <main>
         <section>
+
+            <?php
+                switch ($errorCode) {
+                    case errorCode::cannotDeleteSoutenance:
+                        error("Vous ne pouvez pas supprimer cette soutenance");
+                        break;
+                    
+                    case errorCode::cannotModifySoutenance:
+                        error("Vous ne pouvez pas modifier cette soutenance");
+                        break;
+                        
+                    default:
+                        # code...
+                        break;
+                }
+            ?>
              <?php if($defenseType == "Stage")
                         echo "<h1>Sans soutenance de stage</h1>";
                    elseif ($defenseType=="Anglais") 
                         echo "<h1>Sans soutenance d'anglais</h1>";
                    else 
                         echo "<h1>Tous les élèves</h1>";
-                   ?>
+            ?>
         
             <div class="part">
                 <div class="liste">

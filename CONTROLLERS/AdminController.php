@@ -599,6 +599,12 @@
 
         public function increaseMonth()
         {
+            if(!canAccessAdmin())
+            {
+                echo "";
+                exit;
+            }
+
             if(!isset($_SESSION["calendar"]))
             {
                 echo "";
@@ -622,6 +628,11 @@
 
         public function actualiseCalendar()
         {
+            if(!canAccessAdmin())
+            {
+                header("Location:/");
+                exit;
+            }
             $calender = new Calendar();
             $this->addEventsInCalendar($calender, (int)date("Y"), (int)date("m"));
             echo $calender;
@@ -630,6 +641,12 @@
 
         public function decreaseMonth()
         {
+            if(!canAccessAdmin())
+            {
+                echo "";
+                exit;
+            }
+
             if(!isset($_SESSION["calendar"]))
             {
                 echo "";
@@ -667,9 +684,11 @@
 
         public function showCalendar()
         {
-            
-            
-            
+            if(!canAccessAdmin())
+            {
+                header("Location:/");
+                exit;
+            }
             if(!isset($_SESSION["calendar"]))
             {
                 $calendar = new Calendar();

@@ -37,6 +37,7 @@
                     $search = empty($_GET["search"]) ? "" : $_GET["search"];
                     $students = $this->m_model->GetAllStudentWithEnglish($search);
                 }
+                $errorCode = errorCode::tryFrom($_GET["errorCode"] ?? 0) ?? errorCode::NoError;
                 include __DIR__ . "/../VIEWS/admin/planificationSoutenances/planifierSoutenances.php";
             } 
             else
@@ -95,16 +96,23 @@
             {
                
                 if (!empty($_GET["defenseType"])) {
-                    
                     $defenseType = $_GET["defenseType"];
-                    if ($defenseType == "AllStage") {
-                        $this->m_model->removeStageDefense($_GET['idEtu']);
-                    } else {
-                        $this->m_model->removeEnglishDefense();
+                    try {
+                        
+                        if ($defenseType == "AllStage") {
+                            $this->m_model->removeStageDefense($_GET['idEtu']);
+                        } else {
+                            $this->m_model->removeEnglishDefense();
+                        }
+
+                        header("Location:?action=PlanifierSoutenances&defenseType=$defenseType");
+                        exit;
+                    } catch (Exception $e) {
+                        //throw $th;
+                        header("Location:?action=PlanifierSoutenances&defenseType=$defenseType&errorCode=" . errorCode::cannotDeleteSoutenance-> value);
+                        exit;
                     }
 
-                    header("Location:?action=PlanifierSoutenances&defenseType=$defenseType");
-                    exit;
                 }
                 header("Location:/");
                 exit;
@@ -117,17 +125,23 @@
             if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
                 if (!empty($_POST["defenseType"])) {
-                    $candidat = $this->m_etuModel->GetEtudiantByID($_GET["idEtu"]);
                     $defenseType = htmlspecialchars($_POST["defenseType"]);
-                    if ($defenseType == "Stage") {
-                        $this->m_model->modifyStageDefense();
-                    } else {
-                        echo $defenseType;
-                        $this->m_model->modifyEnglishDefense();
+                    try {
+                        $candidat = $this->m_etuModel->GetEtudiantByID($_GET["idEtu"]);
+                       
+                        if ($defenseType == "Stage") {
+                            $this->m_model->modifyStageDefense();
+                        } else {
+                            echo $defenseType;
+                            $this->m_model->modifyEnglishDefense();
+                        }
+                        
+                        header("Location:?action=PlanifierSoutenances&defenseType=All$defenseType");
+                        exit;                        //code...
+                    } catch (Exception $e) {
+                        header("Location:?action=PlanifierSoutenances&defenseType=All$defenseType&errorCode=" . errorCode::cannotModifySoutenance->value);
                     }
-                    
-                    header("Location:?action=PlanifierSoutenances&defenseType=All$defenseType");
-                    exit;
+
                 }
                 
                 header("Location:/");
