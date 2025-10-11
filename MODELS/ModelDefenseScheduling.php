@@ -399,17 +399,10 @@
         }
 
         //suppression d'une soutenance d'anglais
-        public function removeEnglishDefense() {
-            //récupération infos soutenance
-            if (!empty($_POST['IdEvalAnglais']))
-            {
-                $data = htmlspecialchars($_POST["IdEvalAnglais"]);
-                
-                //préparation requête
-                $stmt = $this->m_pdo->prepare("DELETE FROM evalanglais WHERE 'evalanglais'.'IdEvalAnglais' = ?");
-                //exécution de la requête
-                $stmt->execute([$data]);
-            }
+        public function removeEnglishDefense($idAnglais) {
+            
+                $stmt = $this->m_pdo->prepare("DELETE FROM evalanglais WHERE IdEvalAnglais = ?");
+                $stmt->execute([$idAnglais]);
         }
 
         //modifier des soutenances de stage
