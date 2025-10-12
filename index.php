@@ -98,6 +98,10 @@
         unset($_SESSION["typeGrille"]);
     }
         
+    if($action != "Calendrier" && $action != "increaseMonth" && $action != "decreaseMonth" && $action != "actualiseCalendar")
+    {
+        unset($_SESSION["calendar"]);
+    }
 
     switch($action)
     {
@@ -106,6 +110,7 @@
         case "Calendrier":
             $adminController->showCalendar();
             break;
+
 
         case "r":
             unset($_SESSION["calendar"]);

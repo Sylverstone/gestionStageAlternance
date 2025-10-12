@@ -1,3 +1,4 @@
+/*
 const popup = document.getElementById("popup");
 const openBtn = document.getElementById("openPopup");
 const closeBtn = document.querySelector(".close-btn");
@@ -37,3 +38,4 @@ window.addEventListener("click", (e) => {
         filtre.style.display = "none";
     }
 });  
+*/

@@ -21,10 +21,11 @@
         <h2 id = "pS">Les prochaines soutenances</h2> 
 
     <!-- Bouton popup légende -->
+     <!--
         <div class="link">
             <span><a href="#" id="openPopup">Voir détails des couleurs</a></span>
             <span><a href="#" id="openFiltre"><img src="VIEWS/Images/filtre.png" alt="logo de filtre" class="filtre-button"></a></span>
-        </div>
+        </div>-->
     </div>
     <div id="popup" class="popup">
         <div class="popup-content">
@@ -107,10 +108,11 @@
 
     <div class="tempo">
         <h2 id = "Sp">Les soutenances passées</h2>
+        <!--
         <div class="link">
                 <span><a href="#" id="openPopup">Voir détails des couleurs</a></span>
                 <span><a href="#" id="openFiltre"><img src="VIEWS/Images/filtre.png" alt="logo de filtre" class="filtre-button"></a></span>
-        </div>
+        </div>-->
     </div>
 
 

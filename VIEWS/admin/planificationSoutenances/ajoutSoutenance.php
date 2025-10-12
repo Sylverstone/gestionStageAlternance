@@ -1,3 +1,9 @@
+
+<?php 
+    require_once "./Utils/errorCode.php";
+    require_once "./VIEWS/Template/error.php";
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,6 +12,7 @@
     <link rel="stylesheet" type="text/css" href="VIEWS/CSS/planifierSoutenances.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
+    <link rel="stylesheet" href="VIEWS/CSS/shared.css">
     <title>Ajout de soutenance Stage</title>
 </head>
 <body>
@@ -14,6 +21,14 @@
         <?php include __DIR__ . "/../../Template/nav.php" ?>
     </header>
     <main>
+        <?php
+            switch($errorCode)
+            {
+                case errorCode::UnknowError:
+                    error("Une erreur a eu lieu<br />L'un des enseignants est peut-être prit sur ce créneau, ou l'enseignant tuteur est le même que le second");
+                    break;
+            } 
+        ?>
         <section>
             <!--tableau
             <table>
@@ -45,6 +60,7 @@
             <!--formulaire -->
             <div id="title">Ajouter la soutenance de stage de <?=$candidat?></div>
             <form method="POST" class="form-grid">
+                <input type="hidden" name="idEtudiant" value="<?=$id?>"/>
                 <div class="row">
                     <!-- Enseignant tuteur -->
                     <div class="cell">

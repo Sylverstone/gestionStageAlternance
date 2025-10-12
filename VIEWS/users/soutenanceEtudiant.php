@@ -59,6 +59,8 @@
                                         $CellInternshipStatusClass = 'text-orange';
                                         if($isBut3 && $StudentDataEnglish != NULL && $StudentDataEnglish->getNoteStatus() === ENoteStatus::Bloquee)
                                             $TextInternshipStatus = 'Note validée - À REMONTER';
+                                        else if(!$isBut3)
+                                            $TextInternshipStatus = 'Note validée - À REMONTER';
                                         else
                                             $TextInternshipStatus = 'Note validée - Anglais à valider';
                                         break;
@@ -81,6 +83,8 @@
                                     case ENoteStatus::Validee:
                                         $CellInternshipStatusClass = 'text-orange';
                                         if($isBut3 && $StudentDataEnglish != NULL && $StudentDataEnglish->getNoteStatus() === ENoteStatus::Bloquee)
+                                            $TextInternshipStatus = 'Note validée - À REMONTER';
+                                        else if(!$isBut3)
                                             $TextInternshipStatus = 'Note validée - À REMONTER';
                                         else
                                             $TextInternshipStatus = 'Note validée - Anglais à valider';

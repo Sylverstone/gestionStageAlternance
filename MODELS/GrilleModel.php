@@ -385,7 +385,7 @@
                     $ideval = "IdEvalSoutenance";
                     $tableEval = "evalsoutenance";
                     break;
-                case "STAGE":
+                                    case "STAGE":
                     $newStatut = "BLOQUEE";
                     $tableCritere = "lescriteresnotesstage";
                     $ideval = "IdEvalStage";

@@ -54,25 +54,38 @@
             $professeur = $this->m_model->GetAllProfesseurs();
             if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
+
                 if (!empty($_POST["defenseType"])) 
                 {
+                    $idEtu = $_POST["idEtudiant"];
                     $defenseType = htmlspecialchars($_POST["defenseType"]);
-                    if ($defenseType == "Stage") 
+                    try 
                     {
-                        $this->m_model->addStageDefense();
-                    } else {
-                        $this->m_model->addEnglishDefense();
+                        
+                        if ($defenseType == "Stage") 
+                        {
+                            $this->m_model->addStageDefense();
+                        } else {
+                            $this->m_model->addEnglishDefense();
+                        }
+                        header("Location:?action=PlanifierSoutenances&defenseType=$defenseType");
+                        exit;
                     }
-                    header("Location:?action=PlanifierSoutenances&defenseType=$defenseType");
-                    exit;
+                    catch(Exception $e)
+                    {
+                        header("Location:?action=AjouterSoutenance&idEtu=$idEtu&defenseType=$defenseType&errorCode=" . errorCode::UnknowError->value);
+                        exit;
+                    }
+
                 }
                 header("Location:/"); // ?
                 exit;
             }
             else
             {
-                $candidat = $this->m_etuModel->GetEtudiantByID($_GET["idEtu"]);
-                
+                $candidat = $this->m_etuModel->GetEtudiantByID((int)$_GET["idEtu"]);
+                $errorCode = errorCode::tryFrom($_GET["errorCode"] ?? 0) ?? errorCode::NoError;
+                $id = (int)$_GET["idEtu"]; 
                 if($_GET['defenseType'] == "Stage")
                 {
                     $temp = $this->m_model-> GetAllSoutenanceStage(1);

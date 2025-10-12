@@ -1,3 +1,8 @@
+<?php 
+    require_once "./Utils/errorCode.php";
+    require_once "./VIEWS/Template/error.php";
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,6 +11,7 @@
     <link rel="stylesheet" type="text/css" href="VIEWS/CSS/planifierSoutenances.css">
     <link rel="stylesheet" href="VIEWS/CSS/nav.css">
     <link rel="stylesheet" href="VIEWS/CSS/_navAdmin.css">
+    <link rel="stylesheet" href="VIEWS/CSS/shared.css">
     <title>Ajout de soutenance Anglais</title>
 </head>
 <body>
@@ -14,11 +20,19 @@
         <?php include __DIR__ . "/../../Template/nav.php" ?>
     </header>
     <main>
+        <?php
+            switch($errorCode)
+            {
+                case errorCode::UnknowError:
+                    error("Une erreur a eu lieu.<br/> L'un des enseignants est peut-être prit sur ce créneau, ou l'enseignant tuteur est le même que le second");
+                    break;
+            } 
+        ?>
         <section>
             <div id="title">Ajouter la soutenance d'anglais de <?=$candidat?></div>
             <form method="post" class="form-grid">
+                <input type="hidden" name="idEtudiant" value="<?=$id?>"/>
                 <div class="row">
-                
                     <!-- Enseignant tuteur -->
                     <div class="cell">
                        <label> Enseignant :
@@ -54,7 +68,7 @@
                     </div>
                 </div>
               
-                <input type="hidden" value="anglais" name="defenseType">
+                <input type="hidden" value="Anglais" name="defenseType">
                 <input type="hidden" name="IdEtudiant" value="<?= htmlspecialchars($_GET['idEtu'] ?? '') ?>">
                 <div id="button">
                   <button type="submit" id="ajouter">Ajouter</button>

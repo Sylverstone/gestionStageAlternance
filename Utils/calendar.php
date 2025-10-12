@@ -83,6 +83,25 @@ class Calendar {
         return $this->__toString();
     }
 
+    private function getJour(int $jour)
+    {
+        $timestamp = mktime(0, 0, 0, $this->active_month, $jour, $this->active_year);
+        $jourSemaineAnglais = date("l", $timestamp); // "Sunday", "Monday", etc.
+
+        // Traduction vers le français
+        $joursFrancais = [
+            "Monday"    => "lundi",
+            "Tuesday"   => "mardi",
+            "Wednesday" => "mercredi",
+            "Thursday"  => "jeudi",
+            "Friday"    => "vendredi",
+            "Saturday"  => "samedi",
+            "Sunday"    => "dimanche"
+        ];
+
+        return $joursFrancais[$jourSemaineAnglais];
+    }
+
     public function __toString() {
         $num_days = date('t', strtotime($this->active_day . '-' . $this->active_month . '-' . $this->active_year));
         $num_days_last_month = date('j', strtotime('last day of previous month', strtotime($this->active_day . '-' . $this->active_month . '-' . $this->active_year)));
@@ -126,7 +145,7 @@ class Calendar {
                 $selected = ' selected';
             }
             $html .= '<div class="day_num' . $selected . '">';
-            $html .= '<span>' . $i . '</span>';
+            $html .= '<span>' . $i . " - " . $this->getJour($i) . '</span>';
             foreach ($this->events as $event) {
                 for ($d = 0; $d <= ($event["duration"]-1); $d++) {
                     if (date('y-m-d', strtotime($this->active_year . '-' . $this->active_month . '-' . $i . ' -' . $d . ' day')) == date('y-m-d', strtotime($event["date"]))) {
