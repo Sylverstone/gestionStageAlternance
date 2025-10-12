@@ -24,7 +24,9 @@ class DB
 function getPDO() {
         $json = file_get_contents(__DIR__ . "/../config.json",true);
         $jsonData = json_decode($json,true);
-        $pdo = new PDO("mysql:host=localhost;dbname=railway;charset=utf8mb4", "root", "",
+        $host = $jsonData["host"];
+        $pwd = $jsonData["pwd"];
+        $pdo = new PDO("mysql:host=localhost;dbname=railway;charset=utf8mb4", "root", $pwd,
         [
                     PDO::ATTR_PERSISTENT => true,
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION

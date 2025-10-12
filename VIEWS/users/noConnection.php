@@ -6,6 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Vous n'avez pas de connection :(</h1>
+    <h1>La connection n'a pas pu être établie :(</h1>
 </body>
 </html>
